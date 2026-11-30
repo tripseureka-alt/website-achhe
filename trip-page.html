@@ -16,6 +16,17 @@
   @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
   @font-face{font-family:'Apfel Grotesk';font-weight:400;font-style:normal;font-display:swap;}
   @font-face{font-family:'Apfel Grotesk';font-weight:500;font-style:normal;font-display:swap;}
+/* ── MOBILE FOOTER ACCORDION — Company & Explore collapse to tap-to-expand ──
+   Desktop default: chevron hidden, no collapse behavior — the link lists
+   just render normally as before, exactly as on every other page. ── */
+.ft-col-chev{display:none}
+@media(max-width:768px){
+  .ft-col-h-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+  .ft-col-chev{display:block;width:16px;height:16px;flex-shrink:0;transition:transform .25s ease}
+  .ft-col-h-toggle.open .ft-col-chev{transform:rotate(180deg)}
+  .ft-col-h-toggle ~ .ft-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease;margin-bottom:0}
+  .ft-col-h-toggle.open ~ .ft-col-links{max-height:400px;margin-top:.75rem}
+}
 </style>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap"></noscript>
@@ -42,6 +53,8 @@ img{display:block;max-width:100%}
   --teal:#02A9A2;
   --teal-d:#027A74;
   --teal-l:#e8f8f4;
+  --primary-hover:#027A74;
+  --heading:#3A3B3B;
   --dark:#3A3B3B;
   --body:#6B7575;
   --border:#e5e7eb;
@@ -56,7 +69,7 @@ img{display:block;max-width:100%}
    NAVBAR — transparent glass-pill overlay on hero
 ───────────────────────────────────────── */
 .navbar{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
+  position:absolute;top:0;left:0;right:0;z-index:1000;
   height:84px;
   background:transparent;
   display:flex;align-items:center;
@@ -72,44 +85,31 @@ img{display:block;max-width:100%}
   box-shadow:0 1px 12px rgba(0,0,0,.06);
 }
 .nav-logo{flex-shrink:0;text-decoration:none;display:flex;align-items:center}
-.nav-logo-img{height:76px;width:auto;object-fit:contain;flex-shrink:0;display:block;transition:height .3s}
-.navbar.solid .nav-logo-img{height:60px}
+.nav-logo-img{height:82px;width:auto;object-fit:contain;flex-shrink:0;display:block;transition:height .3s}
+.navbar.solid .nav-logo-img{height:66px}
 
-.nav-pill{
-  display:flex;align-items:center;justify-content:center;
-  gap:clamp(1rem,2vw,2rem);
-  flex:1;
-  background:rgba(40,50,55,.45);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1.5px solid rgba(255,255,255,.55);
-  border-radius:50px;
-  padding:.75rem clamp(1.5rem,3vw,2.5rem);
-  max-width:760px;margin:0 auto;
-  transition:background .3s,border-color .3s,backdrop-filter .3s;
-}
-.navbar.solid .nav-pill{
-  background:transparent;border-color:transparent;backdrop-filter:none;
-  padding:.5rem 0;
-}
-.nav-pill a{
-  font-size:14px;font-weight:600;color:#fff;white-space:nowrap;
-  text-decoration:none;transition:color .2s;letter-spacing:.1px;
-  display:flex;align-items:center;gap:4px;
-}
-.nav-pill a:hover{color:#02A9A2}
+.nav-pill{display:flex;align-items:center;justify-content:center;gap:clamp(1.1rem,1.8vw,2.15rem);position:absolute;left:50%;transform:translateX(-50%);width:fit-content;min-width:0;flex:none;background:linear-gradient(90deg,rgba(114,106,94,.62),rgba(76,88,101,.62));backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 28px rgba(0,0,0,.18);border-radius:50px;padding:.72rem clamp(1.8rem,2.8vw,3rem);max-width:calc(100vw - 520px);margin:0;transition:background .3s,border-color .3s,backdrop-filter .3s,box-shadow .3s}
+.navbar.solid .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:.5rem 0}
+.nav-pill a{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;text-decoration:none;position:relative;padding:.25rem 0;transition:opacity .2s;letter-spacing:.1px;display:flex;align-items:center;gap:4px}
+.nav-pill a::after{content:"";position:absolute;left:50%;bottom:-5px;width:100%;height:2px;background:currentColor;border-radius:999px;opacity:0;transform:translateX(-50%) scaleX(0);transform-origin:center;transition:transform .24s ease,opacity .18s ease}
+.nav-pill a:hover{color:#fff}
+.nav-pill a.active{color:#fff}
 .navbar.solid .nav-pill a{color:#6B7575}
-.navbar.solid .nav-pill a:hover{color:#02A9A2}
+.nav-pill a:hover::after{opacity:1;transform:translateX(-50%) scaleX(1)}
+
+.navbar.solid .nav-pill a:hover{color:#6B7575}
+
 .nav-plus{font-size:16px;font-weight:400;opacity:.7}
 
-.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
 .nav-soc{
-  width:38px;height:38px;border-radius:50%;
+  width:34px;height:34px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);
   color:#fff;transition:all .25s;flex-shrink:0;
 }
 .nav-soc:hover{background:rgba(0,0,0,.55)}
-.nav-soc svg{width:16px;height:16px;fill:currentColor}
+.nav-soc svg{width:15px;height:15px;fill:currentColor}
 .navbar.solid .nav-soc{background:#fff;border-color:#e5e7eb;color:#6B7575}
 .navbar.solid .nav-soc:hover{background:#f3f4f6}
 
@@ -119,6 +119,7 @@ img{display:block;max-width:100%}
 .hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hbg.open span:nth-child(2){opacity:0}
 .hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:1024px){.nav-pill,.nav-soc{display:none}.hbg{display:flex}}
 
 /* ─────────────────────────────────────────
    MOBILE DRAWER
@@ -137,44 +138,22 @@ img{display:block;max-width:100%}
 /* ─────────────────────────────────────────
    TRIP HERO
 ───────────────────────────────────────── */
-.trip-hero{height:90vh;min-height:640px;max-height:960px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--dark)}
+.trip-hero{height:90vh;min-height:640px;max-height:960px;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--dark)}
+@media(max-width:768px){
+  .trip-hero{height:63vh;min-height:448px;max-height:672px}
+}
 .trip-hero-img{position:absolute;inset:0;z-index:0}
 .trip-hero-img img{width:100%;height:100%;object-fit:cover;display:block;animation:kz 16s ease-in-out infinite alternate}
 @keyframes kz{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-.trip-hero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.45) 100%)}
-.trip-hero-content{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:0 1.5rem 3.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.trip-hero-h1{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(30px,5.5vw,58px);color:#fff;line-height:1.15;letter-spacing:.2px;font-weight:700;margin-bottom:1rem;text-shadow:0 2px 14px rgba(0,0,0,.25)}
-.trip-hero-route{font-family:'Poppins',sans-serif;font-size:clamp(12px,1.3vw,15px);color:#fff;letter-spacing:.5px;font-weight:600;text-transform:uppercase;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.trip-hero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.6) 100%)}
+.trip-hero-content{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:0 1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.trip-hero-h1{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:60px;color:#fff;line-height:1.15;font-weight:500;font-style:normal;margin-bottom:0;text-shadow:0 2px 14px rgba(0,0,0,.25);width:100%!important;text-align:center!important}
+/* Keep the route available for the trip data, but do not show it in the private-trip hero. */
+.trip-hero-route{display:none}
 .trip-hero-route .sep{opacity:.75;font-weight:400}
 
-/* ─────────────────────────────────────────
-   STICKY SUB-NAV (teal action bar)
-───────────────────────────────────────── */
-.trip-subnav{
-  position:sticky;top:0;z-index:900;
-  background:var(--teal);
-  padding:.6rem clamp(1rem,4vw,3rem);
-  display:flex;align-items:center;justify-content:center;
-  gap:14px;flex-wrap:wrap;
-}
-.subnav-pill{
-  display:inline-flex;align-items:center;justify-content:center;
-  background:#fff;color:var(--dark);
-  padding:11px 38px;border-radius:50px;
-  font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;
-  letter-spacing:.3px;white-space:nowrap;
-  transition:transform .2s,box-shadow .2s;
-}
-.subnav-pill:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.15)}
-.subnav-pill.book{
-  background:#F5A623;color:#fff;
-}
-.subnav-pill.book:hover{background:#e5981a}
-
 @media(max-width:640px){
-  .trip-subnav{gap:8px;padding:.85rem 1rem}
-  .subnav-pill{padding:10px 18px;font-size:12.5px}
-  .trip-hero-content{padding-bottom:2.25rem}
+  .trip-hero-content{padding:0 1.25rem}
 }
 
 /* ─────────────────────────────────────────
@@ -194,57 +173,71 @@ img{display:block;max-width:100%}
 ───────────────────────────────────────── */
 .trip-detail-wrap{
   max-width:1400px;margin:0 auto;
-  padding:3.5rem clamp(1.5rem,4vw,4rem) 5rem;
+  padding:2rem clamp(1.5rem,4vw,4rem) 5rem;
   display:grid;grid-template-columns:1fr 360px;
   gap:clamp(1.25rem,2.5vw,2rem);
   align-items:start;
 }
 .trip-main{min-width:0}
-.trip-title{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(22px,2.6vw,32px);color:#111;font-weight:700;line-height:1.3;margin-bottom:1.25rem}
-.trip-desc{font-family:'Poppins',sans-serif;font-size:14.5px;line-height:1.9;color:var(--body);margin-bottom:2rem}
+.trip-title{font-family:'IT ApfelGrotezk-Regular','Poppins',sans-serif;font-size:32px;color:#3A3B3B;font-weight:600;font-style:normal;line-height:1.25;letter-spacing:0.2px;margin-bottom:1.25rem}
+.trip-desc{font-family:'Poppins',sans-serif;font-size:15px;line-height:1.5;letter-spacing:-0.2px;color:#3A3B3B;margin-bottom:2rem}
 
 /* Ratings grid — uniform size bars */
 .trip-ratings{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem;margin-bottom:2.5rem}
-.rating-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px}
-.rating-label{display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--dark);white-space:nowrap}
-.rating-label .ic{font-size:20px;line-height:1}
-.rating-track{width:100%;height:8px;border-radius:6px;background:#ececec;overflow:hidden}
-.rating-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#F5A623,#F7B84B)}
-
-/* Auto-sliding photo strip */
-.trip-slider{position:relative;overflow:hidden;border-radius:12px;margin-bottom:2.5rem}
-.trip-slider-track{display:flex;gap:12px;will-change:transform}
-.trip-slider-track img{
-  height:299px;width:170px;object-fit:cover;border-radius:12px;flex-shrink:0;display:block;
-}
-@media(max-width:640px){
-  .trip-slider-track img{height:160px;width:160px}
-}
+.rating-row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px}
+.rating-label{display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:18px;font-weight:500;color:var(--dark);white-space:nowrap}
+.rating-label .ic{font-size:26px;line-height:1}
+.rating-track{width:100%;height:10px;border-radius:20px;background:#ececec;overflow:hidden}
+.rating-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#F5A623,#F7B84B)}
 
 /* Accordion — header is a standalone fully-rounded bar; body is plain, borderless */
 .acc{margin-bottom:1.1rem}
 .acc-head{
-  background:var(--off2);color:var(--dark);
+  background:#F1F9F9;color:var(--dark);
   display:flex;align-items:center;justify-content:space-between;
   padding:1.15rem 1.6rem;cursor:pointer;
   border-radius:14px;
-  font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;
+  font-family:'Proxima Nova Light','Poppins',sans-serif;font-weight:600;font-size:16px;
   transition:background .25s,color .25s,border-radius .25s;
 }
-.acc-head .chev{transition:transform .3s;font-size:15px;color:inherit;line-height:1}
-.acc.open .acc-head{background:var(--teal);color:#fff;border-radius:14px 14px 0 0}
+.acc-head:hover{background:#02A9A2;color:#fff}
+.acc-head .chev{transition:transform .3s;font-size:15px;color:inherit;line-height:1;display:flex;align-items:center}
+.acc-head .chev svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none}
+.acc.open .acc-head{background:#02A9A2;color:#fff;border-radius:14px 14px 0 0}
 .acc.open .acc-head .chev{transform:rotate(180deg)}
+/* The three accordion headers (What's Included / Not Included / Accommodation)
+   share one typography tag (tp_acc_heading), so whatever text color is picked
+   for it gets forced onto all three as an inline style — including the two
+   that start closed on a light background, making that color invisible there.
+   Locking color to always inherit from .acc-head keeps it correctly matching
+   the closed (dark) vs open (white) state regardless of what color the
+   typography style sets, while still allowing font/size customization. */
+.acc-head span[data-ts]{color:inherit!important}
 .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
 .acc.open .acc-body{max-height:700px}
-.acc-body-inner{padding:1.25rem 1.6rem 1.5rem;font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--dark)}
+.acc-body-inner{padding:1.25rem 1.6rem 1.5rem;font-family:'Poppins',sans-serif;font-size:0.9rem;font-weight:500;color:#3A3B3B}
 .acc-body-inner li{list-style:none;display:flex;align-items:center;gap:14px;padding:.5rem 0}
+.incl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
+@media(max-width:640px){ .incl-grid{grid-template-columns:1fr} }
 .acc-body-inner li .li-ic{
-  width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--teal);
+  width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#027A74;
 }
-.acc-body-inner li .li-ic svg{width:22px;height:22px;fill:none;stroke:var(--teal);stroke-width:1.6}
+.acc-body-inner li .li-ic svg{width:22px;height:22px;fill:none;stroke:#027A74;stroke-width:1.6}
+.acc-body-inner li .li-ic img{width:22px;height:22px;object-fit:contain;display:block}
+.acc-body-inner li.tp-list-hidden{display:none}
+.tp-inc-more-wrap{margin-top:.6rem;text-align:left;padding-left:28px}
+.tp-inc-more{
+  border:0;background:transparent;color:#027A74;padding:0;
+  font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;
+  cursor:pointer;text-decoration:none;line-height:1.25;
+}
+.tp-inc-more:hover{color:#02A9A2;text-decoration:underline}
+@media(max-width:640px){
+  .tp-inc-more{font-size:14px;line-height:20px}
+}
 
 /* Headed bullet lists (What's Not Included style) */
-.acc-subhead{font-weight:700;color:var(--dark);font-size:15px;margin:1.1rem 0 .6rem}
+.acc-subhead{font-family:'Poppins',sans-serif;font-weight:500;font-size:15px;line-height:1.5;color:#3A3B3B;margin:1.1rem 0 .6rem}
 .acc-subhead:first-child{margin-top:0}
 .acc-bullets{padding-left:1.3rem;margin-bottom:.25rem}
 .acc-bullets li{list-style:disc;display:list-item;padding:.15rem 0;line-height:1.6;color:var(--dark)}
@@ -253,7 +246,9 @@ img{display:block;max-width:100%}
 
 /* Accommodation: text + image carousel */
 .accom-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
-.accom-text p{color:var(--dark);line-height:1.8;margin-bottom:.75rem}
+.accom-text p{color:var(--dark);line-height:1.8;margin:0 0 .75rem}
+.accom-text p:empty{display:none}
+.accom-text .acc-bullets{margin-top:0;padding-top:0}
 .accom-gallery{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--sh2);cursor:pointer}
 .accom-gallery img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .4s ease}
 .accom-gallery:hover img{transform:scale(1.04)}
@@ -266,11 +261,8 @@ img{display:block;max-width:100%}
 .gal-arrow:hover{background:#fff}
 .gal-prev{left:12px}
 .gal-next{right:12px}
-.accom-zoom-hint{
-  position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;
-  font-family:'Poppins',sans-serif;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:20px;
-  display:flex;align-items:center;gap:5px;pointer-events:none;
-}
+.accom-expand-icon{position:absolute;right:12px;bottom:12px;width:30px;height:30px;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
+.accom-expand-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Accommodation lightbox */
 .accom-lightbox{position:fixed;inset:0;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center}
@@ -289,39 +281,83 @@ img{display:block;max-width:100%}
 }
 
 /* Sidebar */
-.trip-sidebar{position:sticky;top:calc(76px + 1.5rem);display:flex;flex-direction:column;gap:1.5rem}
+.trip-sidebar{position:sticky;top:15px;display:flex;flex-direction:column;gap:1rem}
 .confidence-box{
-  background:#fff;border:2px solid #d1d5db;border-radius:12px;padding:1.5rem;
+  background:#fff;border:2px solid #d1d5db;border-radius:16px;padding:.5rem 1rem;
 }
-.confidence-box h3{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:.6rem}
-.confidence-box p{font-family:'Poppins',sans-serif;font-size:13.5px;color:var(--body);line-height:1.8;margin-bottom:.75rem}
-.confidence-box a{color:var(--teal);font-weight:600;font-size:13.5px;text-decoration:underline}
+.confidence-box h3{font-family:'Poppins',sans-serif;font-size:25px;font-weight:600;font-style:normal;letter-spacing:0.2px;color:#3A3B3B;margin-bottom:.35rem}
+.confidence-box p{font-family:'Poppins',sans-serif;font-size:14px;color:#454A4A;line-height:1.5;letter-spacing:-0.2px;margin-bottom:.4rem}
+.confidence-box a{font-family:'Poppins',sans-serif;font-size:12px;color:#02A9A2;line-height:1.5;letter-spacing:-0.2px;text-decoration:underline}
 
-.form-card{background:#fff;border:2px solid #d1d5db;border-radius:12px;padding:1.5rem;box-shadow:none}
-.form-card-head{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
-.form-card-head img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
-.form-card-head span{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:15px;font-weight:700;color:var(--dark);line-height:1.35}
+.trip-sidebar .form-card{background:#fff;border:2px solid #d1d5db;border-radius:16px;padding:1rem;box-shadow:none}
+.trip-sidebar .form-card-head{display:flex;align-items:center;gap:12px;margin-bottom:.65rem}
+.trip-sidebar .form-card-head img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.trip-sidebar .form-card-head span{font-family:'Proxima Nova Regular','Poppins',sans-serif;font-size:16px;font-weight:600;line-height:19px;color:#3A3B3B}
+
+/* Booking form popup — appears automatically after the page has been open a while */
+.booking-popup-overlay{
+  position:fixed;inset:0;z-index:99999;
+  background:rgba(0,0,0,.55);
+  display:none;align-items:center;justify-content:center;
+  padding:1.25rem;
+  animation:bpFadeIn .25s ease;
+}
+.booking-popup-overlay.show{display:flex}
+@keyframes bpFadeIn{from{opacity:0}to{opacity:1}}
+.booking-popup-card{
+  position:relative;background:#fff;border-radius:18px;
+  padding:2rem 1.75rem 1.75rem;
+  max-width:440px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  animation:bpSlideUp .3s ease;
+}
+@keyframes bpSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.booking-popup-close{
+  position:absolute;top:14px;right:14px;
+  width:32px;height:32px;border-radius:50%;border:none;background:#f3f4f6;
+  display:flex;align-items:center;justify-content:center;color:#3A3B3B;
+  cursor:pointer;transition:background .2s;
+}
+.booking-popup-close:hover{background:#e5e7eb}
+.booking-popup-close svg{width:16px;height:16px}
+.booking-popup-h3{font-family:'Proxima Nova Regular','Poppins',sans-serif;font-size:24px;font-weight:600;color:#3A3B3B;margin-bottom:.4rem}
+.booking-popup-sub{font-family:'Poppins',sans-serif;font-size:14px;color:#6B7575;margin-bottom:1.25rem;line-height:1.4}
 .form-field{
   width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;
-  font-family:'Poppins',sans-serif;font-size:13.5px;color:var(--dark);margin-bottom:.9rem;background:#fff;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:400;color:var(--dark);margin-bottom:.9rem;background:#fff;
   transition:border-color .2s,box-shadow .2s;
 }
 .form-field:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(2,169,162,.15)}
 .form-field::placeholder{color:#9aa3a3}
 .form-row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 .form-row2 .form-field{margin-bottom:.9rem}
-.form-check{display:flex;align-items:flex-start;gap:8px;font-family:'Poppins',sans-serif;font-size:12.5px;color:var(--body);margin-bottom:1.1rem}
+.form-check{display:flex;align-items:flex-start;gap:8px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:400;color:#3A3B3B;margin-bottom:1.1rem}
 .form-check input{margin-top:2px}
 .form-submit{
-  width:100%;background:#F5A623;color:#fff;padding:14px;border-radius:50px;
-  font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;transition:background .2s;
+  width:100%;background:#FFA43B;color:#ffffff;padding:20px;border-radius:50px;border:none;
+  font-family:'Poppins',sans-serif;font-weight:500;font-size:16px;transition:background .2s;
 }
 .form-submit:hover{background:#e5981a}
+.booking-form-actions{display:flex;align-items:stretch;gap:10px}
+.booking-call-btn{display:none}
+/* Match the compact group-trip form without changing the separate booking popup. */
+.trip-sidebar .form-field{padding:10px 14px;border-width:1px;margin-bottom:.5rem}
+.trip-sidebar .form-row2{gap:.6rem}
+.trip-sidebar .form-row2 .form-field{margin-bottom:.5rem}
+.trip-sidebar .form-check{gap:6px;line-height:1.3;margin-bottom:.3rem}
+.trip-sidebar .form-check input{margin-top:1px}
+.trip-sidebar .form-submit{padding:12px;font-size:15px}
 
 @media(max-width:980px){
   .trip-detail-wrap{grid-template-columns:1fr}
   .trip-sidebar{position:static}
   .trip-ratings{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .rating-row{grid-template-columns:130px 1fr}
+  .rating-label{font-size:14px}
+  .rating-label .ic{font-size:20px}
 }
 
 /* ─────────────────────────────────────────
@@ -332,15 +368,18 @@ img{display:block;max-width:100%}
   overflow:hidden;
   padding:1.25rem 0;
   background:#fff;
+  position:relative;
 }
-.sg-row{overflow:hidden;margin-bottom:12px}
+.sg-row{overflow-x:auto;overflow-y:hidden;margin-bottom:12px;cursor:grab;touch-action:auto;user-select:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-inline:contain}
+.sg-row::-webkit-scrollbar{display:none}
+.sg-row.is-dragging{cursor:grabbing}
 .sg-row:last-child{margin-bottom:0}
-.sg-track{display:flex;gap:12px;width:max-content;will-change:transform}
+.sg-track{display:flex;gap:12px;width:max-content}
 .sg-track img{
-  height:315px;width:238px;object-fit:cover;border-radius:10px;flex-shrink:0;display:block;
+  height:315px;width:238px;object-fit:cover;border-radius:10px;flex-shrink:0;display:block;pointer-events:none;
 }
 @media(max-width:768px){
-  .sg-track img{height:170px;width:170px}
+  .sg-track img{height:204px;width:170px}
 }
 
 /* ─────────────────────────────────────────
@@ -348,13 +387,15 @@ img{display:block;max-width:100%}
 ───────────────────────────────────────── */
 .highlights-sec{padding:4rem 0 5rem;background:#fff}
 .highlights-inner{max-width:1300px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
-.highlights-h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;color:#111;text-align:center;margin-bottom:.75rem}
-.highlights-sub{font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--body);text-align:center;max-width:640px;margin:0 auto 2.25rem;line-height:1.8}
+.highlights-h2{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;text-align:center;margin-bottom:.75rem}
+.highlights-sub{text-align:center;font-family:'Poppins',sans-serif;font-size:16px;line-height:1.5;letter-spacing:-0.2px;color:#454A4A;max-width:640px;margin:0 auto 2.25rem}
 
-.day-tabs{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:2.5rem}
+.day-tabs{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:2.5rem}
+.day-tabs-wrap{position:relative}
+.day-tabs-next{display:none}
 .day-tab{
   font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;letter-spacing:.3px;
-  padding:11px 30px;border-radius:50px;border:1.5px solid var(--teal);color:var(--teal);
+  padding:13px 34px;border-radius:50px;border:1.5px solid var(--teal);color:var(--teal);
   background:#fff;transition:all .25s;
 }
 .day-tab:hover{background:var(--teal-l)}
@@ -366,9 +407,13 @@ img{display:block;max-width:100%}
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,3rem);
   align-items:start;
 }
-.day-eyebrow{font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.6px;color:var(--teal);margin-bottom:.9rem}
-.day-title{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(20px,2.2vw,28px);font-weight:700;color:#111;margin-bottom:1.1rem}
-#dayParas p{font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;line-height:1.85;color:var(--body);margin-bottom:1rem}
+.day-eyebrow{
+  text-align:start;display:inline-block;background:#F1F9F9;padding:6px 14px;border-radius:8px;
+  font-family:'Proxima Nova Light','Poppins',sans-serif;font-size:15px;font-weight:600;
+  text-transform:uppercase;line-height:1.6;letter-spacing:0.2px;color:#016D68;margin-bottom:.9rem;
+}
+.day-title{font-family:'Proxima Nova Light','Poppins',sans-serif;font-size:25px;font-weight:600;font-style:normal;letter-spacing:0.9px;color:#3A3B3B;margin-bottom:1.1rem}
+#dayParas p{font-family:'Poppins',sans-serif;font-size:14px;line-height:1.5;letter-spacing:0.2px;color:#3A3B3B;margin-bottom:1rem}
 #dayParas p:last-child{margin-bottom:0}
 
 .day-photos{
@@ -384,71 +429,146 @@ img{display:block;max-width:100%}
   .day-card{grid-template-columns:1fr}
   .day-photos{min-height:280px}
 }
-@media(max-width:560px){
-  .day-photos{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px}
+@media(max-width:768px){
+  .day-photos{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:none;
+    min-height:0;
+  }
+  .day-photos img{
+    height:auto;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    object-position:center;
+  }
+  .day-photos img:nth-child(n+3){display:none}
+  .dp-tall,.dp-a,.dp-b{
+    grid-row:auto;
+    grid-column:auto;
+  }
 }
-
 /* ─────────────────────────────────────────
    REVIEWS
 ───────────────────────────────────────── */
-.trip-reviews-sec{padding:4rem 0 5rem;background:#fff;position:relative}
-.trip-reviews-inner{max-width:1300px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem);position:relative}
-.reviews-doodle{position:absolute;top:-6px;left:clamp(1.5rem,4vw,4rem);width:74px;height:74px}
-.trip-reviews-hdr{text-align:center;margin-bottom:2.5rem}
-.trip-reviews-hdr h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;color:var(--dark);margin-bottom:.75rem}
-.trip-reviews-hdr p{font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--body);max-width:640px;margin:0 auto;line-height:1.8}
+.trip-reviews-sec{background:#fff;padding:clamp(1.25rem,2.5vw,1.75rem) clamp(1.25rem,4vw,3rem)}
+.trip-reviews-inner{background:#EDF8F8;border-radius:32px;max-width:1320px;margin:0 auto;padding:clamp(1.1rem,2vw,1.5rem) clamp(1.5rem,4vw,4rem) clamp(1.25rem,2.5vw,1.75rem);position:relative}
+.reviews-doodle{display:none}
+.trip-reviews-hdr{text-align:center;margin-bottom:clamp(1rem,2vw,1.5rem)}
+.trip-reviews-hdr h2{font-family:'ITApfelGrotezk-Regular','Apfel Grotesk','Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;line-height:1.15;letter-spacing:-1px;margin-bottom:.35rem}
+.trip-reviews-hdr p{font-family:'Poppins',sans-serif;font-size:16px;color:#454A4A;font-weight:400;max-width:none;margin:0;line-height:1.5;letter-spacing:-0.2px}
 
-.trip-rev-carousel{position:relative;padding:0 44px}
+.trip-rev-carousel{position:relative;overflow:hidden;width:100%;padding:0 48px}
 .trip-rev-track{
-  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth;padding:6px 0 8px;
+  display:flex;gap:14px;overflow-x:scroll;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth;padding:4px 0 6px;
 }
 .trip-rev-track::-webkit-scrollbar{display:none}
 
 .trc-arrow{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-  width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.1);
-  color:var(--dark);transition:background .2s,opacity .2s;
+  position:absolute;top:50%;transform:translateY(-50%);
+  z-index:10;width:46px;height:46px;
+  background:#3A3B3B;border-radius:50%;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+  transition:background .25s,opacity .25s;
 }
-.trc-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
-.trc-arrow:hover{background:var(--teal-l)}
-.trc-prev{left:0}
-.trc-next{right:0}
+.trc-arrow:hover{background:#02A9A2}
+.trc-arrow.disabled{opacity:.25;pointer-events:none}
+.trc-arrow svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
+.trc-prev{left:4px}
+.trc-next{right:4px}
+
+.trip-rev-dots{display:flex;justify-content:center;gap:6px;margin-top:.6rem}
+.trip-rev-dots .cdot{width:8px;height:8px;border-radius:50%;background:#d1d5db;border:none;cursor:pointer;padding:0;transition:all .28s}
+.trip-rev-dots .cdot.active{background:#02A9A2;width:24px;border-radius:4px}
+.trip-reviews-empty{margin:0;text-align:center;font-family:'Poppins',sans-serif;font-size:15px;color:#454A4A}
+
+/* Book with confidence strip — matched to the home page reviews box */
+.reviews-confidence{text-align:center;margin-top:.75rem;overflow:hidden}
+.reviews-confidence h3{
+  font-family:'Apfel Grotezk','Poppins',sans-serif;
+  font-size:42px;font-weight:700;color:#3A3B3B;
+  margin-bottom:.6rem;letter-spacing:.2px;
+}
+.confidence-marquee{position:relative;max-width:760px;margin:0 auto;padding:.15rem 0;overflow:hidden}
+.confidence-marquee::before,.confidence-marquee::after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
+.confidence-marquee::before{left:0;background:linear-gradient(90deg,#EDF8F8 0%,rgba(237,248,248,0) 100%)}
+.confidence-marquee::after{right:0;background:linear-gradient(270deg,#EDF8F8 0%,rgba(237,248,248,0) 100%)}
+.confidence-track{display:flex;width:max-content;animation:confidence-scroll 34s linear infinite}
+.confidence-marquee:hover .confidence-track{animation-play-state:paused}
+.confidence-set{display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.25rem);padding:0 clamp(.75rem,2vw,1.25rem)}
+.confidence-logo{height:clamp(42px,5vw,62px);width:auto;max-width:160px;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.04))}
+.confidence-logo.logo-wide{max-width:190px}
+.confidence-logo.logo-tall{height:clamp(50px,5.8vw,70px)}
+@keyframes confidence-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.confidence-track{animation:none;transform:none}}
 
 .rc{
-  background:#fff;border-radius:12px;border:1px solid var(--border);
-  padding:1rem 1.1rem;scroll-snap-align:start;
-  display:flex;flex-direction:column;gap:.5rem;
-  flex-shrink:0;width:270px;min-height:230px;
+  background:#fff;
+  border-radius:12px;
+  padding:.75rem .9rem .75rem;
+  scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:.4rem;
+  box-shadow:none;
+  border:1px solid #e5e7eb;
+  flex-shrink:0;
+  width:300px;
+  height:226px;
+  overflow:hidden;
   transition:transform .3s ease,box-shadow .3s;
+  cursor:default;
 }
 .rc:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .rc-top{display:flex;align-items:center;gap:.5rem}
-.rc-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;object-fit:cover;background:#e5e7eb;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.rc-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;object-fit:cover;background:#e5e7eb}
 .rc-who{flex:1;min-width:0}
-.rc-name{font-family:'Poppins',sans-serif;font-size:14.5px;color:#000;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rc-ago{font-family:'Poppins',sans-serif;font-size:11px;color:#333;font-weight:400}
-.rc-gicon{width:22px;height:22px;flex-shrink:0}
+.rc-name{font-family:'Poppins',sans-serif;font-size:13.5px;color:#000;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-ago{font-family:'Poppins',sans-serif;font-size:10.5px;color:#333;font-weight:400}
+.rc-gicon{width:19px;height:19px;flex-shrink:0}
 .rc-stars-row{display:flex;align-items:center;gap:5px}
-.rc-stars{color:#f5b400;font-size:16px;letter-spacing:1px;line-height:1}
-.rc-verified{width:18px;height:18px;flex-shrink:0;display:flex;align-items:center}
-.rc-q{font-family:'Poppins',sans-serif;font-size:12.8px;color:#111;line-height:1.65;font-weight:400;flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-.rc-more{font-family:'Poppins',sans-serif;font-size:11.5px;color:#888;font-weight:500;cursor:pointer;text-decoration:none;margin-top:auto}
-.rc-more:hover{color:#02A9A2}
-
-.trip-rev-more{text-align:center;margin-top:2.5rem}
-.trip-rev-more-btn{
-  display:inline-block;background:#F5A623;color:#fff;
-  padding:14px 34px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;
-  transition:background .2s;
+.rc-stars{color:#f5b400;font-size:15px;letter-spacing:1px;line-height:1}
+.rc-verified{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center}
+.rc-q{font-family:'Poppins',sans-serif;font-size:12px;color:#111;line-height:1.45;font-weight:500;flex:0 0 auto;overflow:visible;display:block}
+.rc-more{font-family:'Poppins',sans-serif;font-size:11px;color:#027A74;font-weight:600;cursor:pointer;text-decoration:none;margin-top:auto}
+.rc-more:hover{color:#02A9A2;text-decoration:underline}
+@media(min-width:769px){
+  .trip-reviews-sec .rc{
+    height:auto!important;
+    min-height:226px;
+    gap:.45rem;
+  }
+  .trip-reviews-sec .rc-q{
+    flex:0 0 auto;
+    height:auto;
+    line-height:1.45!important;
+    max-height:none;
+    overflow:visible;
+    display:block;
+  }
+  .trip-reviews-sec .rc-more{
+    flex-shrink:0;
+    line-height:1.25;
+    margin-top:.05rem;
+  }
 }
-.trip-rev-more-btn:hover{background:#e5981a}
 
-@media(max-width:640px){
-  .reviews-doodle{display:none}
-  .trip-rev-carousel{padding:0 8px}
-  .trc-arrow{width:32px;height:32px}
+@media(max-width:768px){
+  .trip-reviews-sec{padding:1.5rem 1.25rem}
+  .trip-reviews-inner{border-radius:20px;padding:1.25rem 1.25rem 1.5rem}
+  .trip-reviews-hdr{margin-bottom:1.75rem}
+  .trip-reviews-hdr h2{font-size:clamp(22px,5.5vw,28px)}
+  .trip-rev-carousel{padding:0 8px;margin-bottom:.5rem}
+  .trc-arrow{display:none}
+  .rc{width:calc(100vw - 66px);height:auto;min-height:220px;padding:1rem 1.1rem;gap:.6rem}
+  .rc-q{line-height:1.55}
+  .trip-rev-dots{margin-top:1.25rem}
+  .reviews-confidence{margin-top:2rem}
+  .confidence-marquee{max-width:100%;padding:.1rem 0}
+  .confidence-marquee::before,.confidence-marquee::after{width:34px}
+  .confidence-set{gap:1.15rem;padding:0 .55rem}
+  .confidence-logo{height:42px;max-width:128px}
+  .confidence-logo.logo-wide{max-width:150px}
+  .confidence-logo.logo-tall{height:50px}
 }
 
 /* ─────────────────────────────────────────
@@ -460,8 +580,8 @@ img{display:block;max-width:100%}
   display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(2rem,4vw,4rem);
   align-items:start;
 }
-.faq-left h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(26px,3vw,36px);font-weight:700;color:var(--dark);margin-bottom:1.1rem;line-height:1.2}
-.faq-left p{font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--body);line-height:1.8;margin-bottom:1.75rem;max-width:420px}
+.faq-left h2{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:1.1rem}
+.faq-left p{font-family:'Poppins',sans-serif;font-size:15px;color:#454A4A;line-height:1.5;letter-spacing:-0.1px;margin-bottom:1.75rem;max-width:420px}
 .faq-btns{display:flex;gap:14px;flex-wrap:wrap}
 .faq-btn{
   display:inline-block;padding:13px 28px;border-radius:50px;
@@ -477,7 +597,7 @@ img{display:block;max-width:100%}
 .faq-q{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding:1.2rem 1.6rem;cursor:pointer;
-  font-family:'Poppins',sans-serif;font-weight:700;font-size:15.5px;color:var(--dark);
+  font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;color:var(--dark);
 }
 .faq-plus{font-size:22px;font-weight:400;color:var(--dark);flex-shrink:0;line-height:1;transition:transform .3s}
 .faq-item.open .faq-plus{transform:rotate(135deg)}
@@ -494,46 +614,74 @@ img{display:block;max-width:100%}
 ───────────────────────────────────────── */
 .tribe-sec{padding:1rem 0 5.5rem;background:#fff}
 .tribe-inner{max-width:1400px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
-.tribe-h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;color:#111;text-align:center;margin-bottom:2.5rem}
+.tribe-h2{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;text-align:center;margin-bottom:2.5rem}
 
 .tribe-carousel{position:relative}
 .tribe-track{
-  display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth;
   padding:4px 4px 16px;
 }
 .tribe-track::-webkit-scrollbar{display:none}
 
-/* Card — same visual language as the homepage trip cards (.tc2) */
-.tribe-card{
-  position:relative;background:transparent;border-radius:16px;overflow:hidden;
-  flex:0 0 300px;height:440px;scroll-snap-align:start;
-  box-shadow:0 0 0 1.5px rgba(15,75,65,.22),0 8px 24px rgba(15,75,65,.14);
-  cursor:pointer;transition:transform .3s ease,box-shadow .3s;
+/* Card — genuinely shared with index.html's "Our featured tours" and
+   custom-trips.html's "Explore top destinations"/"More trips" (see
+   custom-tour-card.js). Kept byte-identical, not just similar, so this
+   page can't drift into its own separate copy again. */
+.ctc-card{
+  position:relative;background:#fff;border-radius:22px;
+  scroll-snap-align:start;overflow:hidden;
+  border:1.5px solid rgba(2,169,162,.45);
+  box-shadow:0 8px 20px rgba(15,75,65,.08);
+  cursor:pointer;flex-shrink:0;height:440px;width:300px;
+  display:flex;flex-direction:column;
+  transition:transform .3s ease,box-shadow .3s;
 }
-.tribe-card:hover{transform:translateY(-5px);box-shadow:0 0 0 1px rgba(15,75,65,.22),0 16px 36px rgba(15,75,65,.18)}
-.tribe-img{position:absolute;inset:0;overflow:hidden}
-.tribe-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.tribe-card:hover .tribe-img img{transform:scale(1.05)}
-.tribe-body{
-  position:absolute;left:4px;right:4px;bottom:4px;
-  padding:.6rem .875rem .75rem;
-  display:flex;flex-direction:column;gap:.3rem;
-  background:#fff;border-radius:14px;
-  box-shadow:0 4px 20px rgba(0,0,0,.15);
-  font-family:'Poppins',sans-serif;
+.ctc-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(15,75,65,.16)}
+.ctc-img{position:relative;height:236px;flex-shrink:0;overflow:hidden;border-radius:0 0 20px 20px}
+.ctc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ctc-card:hover .ctc-img img{transform:scale(1.05)}
+.ctc-gal-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.9);border:none;
+  display:flex;align-items:center;justify-content:center;
+  color:#111;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);
+  opacity:0;transition:opacity .2s;z-index:2;
 }
-.tribe-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.tribe-tag{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:5px 13px;border-radius:50px;font-size:12px;font-weight:500;
-  background:rgba(255,255,255,.92);color:#6B7575;border:1px solid rgba(2,169,162,.25);
+.ctc-img:hover .ctc-gal-arrow{opacity:1}
+.ctc-gal-arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6}
+.ctc-gal-prev{left:8px}
+.ctc-gal-next{right:8px}
+.ctc-gal-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:6px;z-index:2}
+.ctc-gal-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:all .2s}
+.ctc-gal-dot.active{background:var(--primary-hover);width:10px;height:10px}
+.ctc-gal-dot:last-child:not(.active){width:5px;height:5px;opacity:.8}
+.ctc-toprow{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-shrink:0}
+.ctc-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 3px;min-height:24px;box-sizing:border-box;border-radius:50px;font-size:var(--ctc-tag-size,11px);font-weight:var(--ctc-tag-weight,600);font-family:'Proxima Nova','Poppins',sans-serif;background:#e3f3f2;color:var(--primary-hover);white-space:nowrap}
+.ctc-tag-icon{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;font-size:10px;flex-shrink:0}
+.ctc-rating-inline{display:flex;align-items:center;gap:4px;color:var(--heading);font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;flex-shrink:0}
+.ctc-rating-inline svg{width:13px;height:13px;fill:#FFA43B;flex-shrink:0}
+.ctc-panel{
+  flex:1;display:flex;flex-direction:column;gap:.3rem;
+  padding:.7rem 1.1rem .75rem;
+  background:#fff;
+  min-height:0;
 }
-.tribe-dur{font-size:11px;font-weight:700;color:#027A74;letter-spacing:1.2px;text-transform:uppercase}
-.tribe-title{font-size:19px;font-weight:700;color:#0a0a0a;line-height:1.2;letter-spacing:-.2px;font-family:'Apfel Grotesk','Poppins',sans-serif}
-.tribe-desc{font-size:12.5px;color:var(--body);line-height:1.65;font-weight:400}
-.tribe-price{font-size:17px;font-weight:700;color:#E76F51;margin-top:.15rem}
-.tribe-price span{color:var(--body);font-weight:500;font-size:12.5px;margin-left:4px}
+.ctc-title{font-family:'Apfel Grotezk','Poppins',sans-serif;font-size:var(--ctc-title-size,18px);font-weight:var(--ctc-title-weight,700);color:#0a0a0a;line-height:1.22;height:calc(1.22em * 2);flex-shrink:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.ctc-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-top:auto;flex-shrink:0}
+.ctc-foot-left{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ctc-dur{font-family:'Outfit','Poppins',sans-serif;font-size:var(--ctc-dur-size,13px);font-weight:var(--ctc-dur-weight,700);color:#027A74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctc-route{font-family:'Poppins',sans-serif;font-size:var(--ctc-route-size,11px);font-weight:var(--ctc-route-weight,700);color:#8a8f8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctc-foot-right{flex-shrink:0;text-align:end}
+.ctc-price-lbl{text-align:end;font-family:'Poppins',sans-serif;font-size:var(--ctc-pricelbl-size,10px);color:#454A4A;font-weight:600;text-transform:lowercase;letter-spacing:.3px}
+.ctc-price{text-align:end;font-family:'Outfit','Poppins',sans-serif;font-size:var(--ctc-price-size,17px);font-weight:var(--ctc-price-weight,700);color:#FFA43B;white-space:nowrap}
+.ctc-actions{display:flex;gap:8px;margin-top:.5rem;flex-shrink:0}
+.ctc-call-icon{width:38px;height:38px;flex-shrink:0;border-radius:10px;border:1.5px solid rgba(255,164,59,.55);display:flex;align-items:center;justify-content:center;color:#FFA43B;transition:background .2s;text-decoration:none}
+.ctc-call-icon:hover{background:#FFF7ED}
+.ctc-call-icon svg{width:16px;height:16px}
+.ctc-callback-btn{flex:1;background:#027A74;color:#fff;border:none;border-radius:10px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;padding:9px}
+.ctc-callback-btn:hover{background:#02A9A2}
 
 .tribe-arrow{
   position:absolute;top:220px;transform:translateY(-50%);z-index:3;
@@ -547,7 +695,8 @@ img{display:block;max-width:100%}
 .tribe-next{right:-8px}
 
 @media(max-width:640px){
-  .tribe-card{flex:0 0 78vw;height:400px}
+  .tribe-track{padding-bottom:30px}
+  .ctc-card{flex:0 0 78vw;height:468px}
   .tribe-arrow{display:none}
 }
 
@@ -561,8 +710,8 @@ img{display:block;max-width:100%}
 }
 .final-cta-inner{max-width:1300px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4rem)}
 .final-cta-h2{
-  font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(22px,2.8vw,34px);
-  font-weight:700;color:var(--dark);text-align:center;margin-bottom:2.5rem;line-height:1.3;
+  font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;letter-spacing:-1px;
+  color:#3A3B3B;text-align:center;margin-bottom:2.5rem;line-height:1.15;
 }
 .final-cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center}
 .final-cta-img{border-radius:20px;overflow:hidden;box-shadow:var(--sh3)}
@@ -592,6 +741,7 @@ img{display:block;max-width:100%}
    FOOTER (shared — same as about-us.html)
 ───────────────────────────────────────── */
 .footer-wrap{position:relative;background:#013A38;overflow:hidden}
+.tp-mobile-bar{display:none}
 .footer-wrap-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
 .footer{
   position:relative;z-index:1;
@@ -600,7 +750,6 @@ img{display:block;max-width:100%}
   -webkit-backdrop-filter:blur(18px) saturate(1.4);
   border-radius:28px 28px 0 0;
   border:1px solid rgba(255,255,255,.08);
-  margin-top:clamp(220px,32vw,380px);
   padding:clamp(2rem,3vw,3rem) clamp(1.25rem,4vw,3rem) 1.5rem;
 }
 .footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -619,7 +768,7 @@ img{display:block;max-width:100%}
 .ft-contact-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8}
 .ft-contact-lbl{font-family:'Poppins',sans-serif;font-size:11px;color:rgba(255,255,255,.5);margin-bottom:2px}
 .ft-contact-val{font-family:'Poppins',sans-serif;font-size:13.5px;color:#fff;font-weight:500}
-.ft-badges{max-width:1280px;margin:1.5rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
+.ft-badges{max-width:1280px;margin:2.15rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
 .ft-badge{height:38px}
 .ft-pay-row{max-width:1280px;margin:1.25rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
 .footer-btm{max-width:1280px;margin:1.75rem auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
@@ -634,23 +783,146 @@ img{display:block;max-width:100%}
 @media(max-width:560px){
   .footer-grid{grid-template-columns:1fr}
 }
+
+/* ─────────────────────────────────────────
+   MOBILE TYPOGRAPHY — from Trip Page Typography Client Review (CR)
+   Client note: reuse the values already approved on the Group Trip page (CR),
+   matched here to this page's own class names/structure where the same
+   element exists. Desktop styles above are untouched; these only apply at ≤768px.
+───────────────────────────────────────── */
+@media(max-width:768px){
+  .trip-detail-wrap{padding-top:1.25rem;padding-bottom:1.25rem}
+  .day-card{padding:1rem}
+  /* 5. Trip Detail — Overview & Ratings (Trip title ~ Group Trip's "Trip title";
+     Trip description ~ Group Trip's "Detail paragraph") */
+  .trip-title{font-size:40px;line-height:1.1em}
+  .trip-desc{font-size:14.5px;line-height:1.5em}
+
+  /* 6. Accordion (~ Group Trip's Panels section) */
+  .acc-head{font-size:17px}
+  .acc-body-inner li{font-size:15px;line-height:30px}
+  .acc-bullets li{font-size:15px;line-height:30px}
+  .acc-body-inner li.mobile-list-hidden{display:none}
+  .mobile-list-read-more{justify-self:start;margin:.45rem 0 0;padding:0;border:0;background:none;color:var(--teal-d);font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;line-height:1.3;text-decoration:underline;text-underline-offset:2px}
+
+  /* 8. Trip Highlights (~ Group Trip's Itinerary section) */
+  .highlights-sec{padding:2rem 0 2.5rem}
+  .highlights-h2{font-size:28px;line-height:1.1em;margin-bottom:.5rem}
+  .highlights-sub{font-size:14px;line-height:23px;margin-bottom:1.25rem}
+  /* Day tabs — single scrollable row instead of wrapping to multiple lines */
+  .day-tabs-wrap{margin-bottom:1.5rem}
+  .day-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:10px;margin-bottom:0;padding:0 44px 4px 0;scrollbar-width:none}
+  .day-tabs::-webkit-scrollbar{display:none}
+  .day-tabs-next{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid rgba(2,169,162,.3);border-radius:50%;background:#fff;color:var(--teal-d);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:opacity .2s,visibility .2s}
+  .day-tabs-next.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .day-tabs-next svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  .day-tab{font-size:14px;padding:11px 22px;white-space:nowrap;flex-shrink:0}
+  .day-eyebrow{background:transparent;padding:0;border-radius:0;margin-bottom:.5rem}
+  .day-title{font-size:20px;line-height:22px}
+  #dayParas p{font-size:15px;line-height:24px}
+
+  /* 9. Reviews — matched to Group Trip / Home page values */
+  .trip-reviews-hdr h2{font-size:32px;line-height:35px}
+  .trip-reviews-hdr p{font-size:16px;line-height:24px}
+  .rc-name{font-size:15px;line-height:21px}
+  .rc-ago{font-size:13px;line-height:18px}
+  .rc-more{font-size:14px;line-height:20px}
+
+  /* 10. FAQ — matched to Group Trip / About Us values */
+  .faq-left h2{font-size:32px;line-height:35px}
+  .faq-left p{font-size:15px;line-height:23px}
+  .faq-q{font-size:18px;line-height:23px}
+  .faq-a p{font-size:15px;line-height:23px}
+
+  /* 11. Choose Your Travel Tribe — heading only; cards use their own fixed
+     style on this page and are left unchanged */
+  .tribe-h2{font-size:32px;line-height:35px}
+
+  /* 12. Final CTA */
+  .final-cta-sec{display:block;padding:2.5rem 0 6rem}
+  .final-cta-inner{padding:0 1.25rem}
+  .final-cta-h2{font-size:28px;line-height:32px;margin-bottom:1.5rem}
+  .final-cta-grid{gap:1.5rem}
+  .final-cta-img img{height:240px}
+  .final-cta-lead{font-size:15px;line-height:23px;margin-bottom:1rem}
+
+  /* 13. Footer — matched to Home page's mobile footer values */
+  .ft-col-h{font-size:18px;line-height:22px}
+  .ft-col-links a{font-size:16px;line-height:16px}
+  .ft-contact-lbl{font-size:18px;line-height:18px}
+  .ft-contact-val{font-size:15px;line-height:23px}
+  .ft-copy{font-size:16px;line-height:22px}
+  .ft-legal a{font-size:16px;line-height:16px}
+
+  /* 14. Sticky bottom bar — quick jump to Day By Day / Reviews / FAQs / Book Now */
+  body{padding-bottom:76px}
+  .tp-mobile-bar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;
+    background:#013A38;gap:6px;
+    padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+  .tp-mb-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:#fff;border-radius:50px;padding:8px 4px;text-decoration:none;
+    font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:#3A3B3B;
+  }
+  .tp-mb-item svg{width:18px;height:18px;stroke:#027A74;fill:none;stroke-width:2;flex-shrink:0}
+  .tp-mb-book{background:#FFA43B;color:#fff}
+  .tp-mb-book svg{stroke:#fff}
+
+  /* 15. Booking sidebar — hidden from the normal scroll on mobile; opens as a
+     slide-down panel only when "Book Now" is tapped in the sticky bar. */
+  .trip-sidebar{
+    position:fixed;top:0;left:0;right:0;bottom:0;z-index:1200;
+    background:#fff;overflow-y:auto;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+    transform:translateY(-100%);transition:transform .3s ease;
+  }
+  .trip-sidebar.tp-modal-open{transform:translateY(0)}
+  .trip-sidebar .booking-form-actions,.booking-popup-card .booking-form-actions{display:flex;align-items:stretch;gap:10px}
+  .trip-sidebar .booking-call-btn,.booking-popup-card .booking-call-btn{
+    display:flex;align-items:center;justify-content:center;flex:0 0 48px;
+    width:48px;min-height:48px;border:1.5px solid #FFA43B;border-radius:14px;
+    background:#fff;color:#FFA43B;
+  }
+  .trip-sidebar .booking-call-btn svg,.booking-popup-card .booking-call-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .trip-sidebar .booking-form-actions .form-submit,.booking-popup-card .booking-form-actions .form-submit{
+    width:auto;flex:1;min-height:48px;padding:12px;border-radius:14px;
+  }
+  .tp-modal-close{
+    display:flex;align-items:center;justify-content:center;
+    position:sticky;top:0;margin-left:auto;
+    width:36px;height:36px;border-radius:50%;background:#f1f5f5;border:none;
+    font-size:16px;color:#3A3B3B;cursor:pointer;margin-bottom:.75rem;
+  }
+}
+@media(min-width:769px){
+  .tp-modal-close{display:none}
+}
 </style>
+<script src="typography-engine.js"></script>
+<script src="custom-tour-card.js"></script>
+<link rel="stylesheet" href="mobile-header.css">
+<link rel="stylesheet" href="heading-spacing.css">
+<!-- Meta Pixel Code -->
+<script src="assets/js/meta-pixel.js"></script>
+<script src="assets/js/eureka-dm-track.js" defer></script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=222456587607172&ev=PageView&noscript=1" alt="" /></noscript>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <a href="index.html" class="nav-logo">
-    <img class="nav-logo-img" src="https://etrips.digitalgrowthtechnology.com/wp-content/uploads/2026/01/Eureka-Logo-1-02-scaled-e1769966688826.png" alt="Eureka Trips" onerror="this.style.display='none'">
+    <img class="nav-logo-img" id="navLogoImg" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips" onerror="this.onerror=null;this.src='assets/images/brand/eureka-logo.png';this.style.display='block'">
   </a>
     <div class="nav-pill">
     <a href="about-us.html">About Us</a>
-    <a href="index.html#trips">Our Trips <span class="nav-plus">+</span></a>
-    <a href="destinations.html">Destinations</a>
-    <a href="group-trip.html">Group Trip</a>
-    <a href="custom-trips.html">Build Your Adventure</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact-us.html">Contact Us</a>
+    <a href="destinations.html">Group Trips</a>
+    <a href="custom-trips.html">Private Tours</a>
+    <a href="blog.html">Blogs</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="contact-us.html">Contact us</a>
   </div>
 <div class="nav-right">
     <a href="https://www.facebook.com/profile.php?id=61550700038721" target="_blank" class="nav-soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
@@ -663,7 +935,7 @@ img{display:block;max-width:100%}
 <div class="mob-overlay" id="mobOverlay" onclick="closeDrawer()"></div>
 <div class="mob-drawer" id="mobDrawer">
   <div class="mob-drawer-head">
-    <span style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#111">eureka! <em style="color:#02A9A2;font-style:italic">trips</em></span>
+    <img class="mob-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips">
     <button class="mob-close" onclick="closeDrawer()">✕</button>
   </div>
     <nav class="mob-links">
@@ -684,12 +956,12 @@ img{display:block;max-width:100%}
 <!-- TRIP HERO -->
 <section class="trip-hero" id="tripHero">
   <div class="trip-hero-img">
-    <img fetchpriority="high" width="1920" height="1080" id="heroImgEl" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1920&q=85&auto=format&fm=webp&fit=crop" alt="El Nido Palawan Philippines aerial bay view">
+    <img fetchpriority="high" width="1920" height="1080" id="heroImgEl" src="" alt="El Nido Palawan Philippines aerial bay view">
   </div>
   <div class="trip-hero-ov"></div>
   <div class="trip-hero-content">
-    <h1 class="trip-hero-h1" id="heroTitleEl">Philippines Hop &amp; Chill</h1>
-    <div class="trip-hero-route" id="heroRouteEl">
+    <h1 class="trip-hero-h1" id="heroTitleEl" data-ts="tp_title"></h1>
+    <div class="trip-hero-route" id="heroRouteEl" data-ts="tp_route">
       <span>Manila</span><span class="sep">➾</span>
       <span>Cebu</span><span class="sep">➾</span>
       <span>Puerto Princesa</span><span class="sep">➾</span>
@@ -698,79 +970,56 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- STICKY SUB-NAV -->
-<div class="trip-subnav" id="tripSubnav">
-  <a href="#itinerary" class="subnav-pill">Itinerary</a>
-  <a href="#reviews" class="subnav-pill">Reviews</a>
-  <a href="#faqs" class="subnav-pill">FAQ's</a>
-  <a href="#book" class="subnav-pill book">Book Now</a>
-</div>
-
 <!-- TRIP DETAIL -->
 <div class="trip-detail-wrap" id="itinerary">
 
   <!-- LEFT: MAIN CONTENT -->
   <div class="trip-main">
-    <h2 class="trip-title" id="subheroTitleEl">Mezcal in Mexico City, Chichén Itzá at sunrise and a week on the Caribbean coast. 14 days through Mexico.</h2>
-    <p class="trip-desc" id="subheroDescEl">Blissful white-sand beaches, palm-lined shores, and crystal-blue waters, the Philippines' absolute paradise. Picture yourself canyoning through jungle swimming holes, tackling natural rock slides and cliff jumps, snorkeling the rare sardine run, and chasing unforgettable sunset hikes. In Palawan, arguably the best spot in the Philippines (some say the world!) Hop into a colourful Filipino jeepney, chase hidden waterfalls, explore magical underground rivers, and sail off on dreamy island-hopping trips.</p>
+    <h2 class="trip-title" id="subheroTitleEl" data-ts="tp_detail_title"></h2>
+    <p class="trip-desc" id="subheroDescEl" data-ts="tp_detail_desc">Blissful white-sand beaches, palm-lined shores, and crystal-blue waters, the Philippines' absolute paradise. Picture yourself canyoning through jungle swimming holes, tackling natural rock slides and cliff jumps, snorkeling the rare sardine run, and chasing unforgettable sunset hikes. In Palawan, arguably the best spot in the Philippines (some say the world!) Hop into a colourful Filipino jeepney, chase hidden waterfalls, explore magical underground rivers, and sail off on dreamy island-hopping trips.</p>
 
     <!-- RATINGS -->
     <div class="trip-ratings">
       <div class="rating-row">
-        <div class="rating-label"><span class="ic" id="joy1Icon">🕺</span> <span id="joy1Label">Night Life</span></div>
+        <div class="rating-label"><span class="ic" id="joy1Icon">🕺</span> <span id="joy1Label" data-ts="tp_joy_label">Night Life</span></div>
         <div class="rating-track"><div class="rating-fill" id="joy1Fill" style="width:70%"></div></div>
       </div>
       <div class="rating-row">
-        <div class="rating-label"><span class="ic" id="joy2Icon">🍽️</span> <span id="joy2Label">Foodie Trip</span></div>
+        <div class="rating-label"><span class="ic" id="joy2Icon">🍽️</span> <span id="joy2Label" data-ts="tp_joy_label">Foodie Trip</span></div>
         <div class="rating-track"><div class="rating-fill" id="joy2Fill" style="width:60%"></div></div>
       </div>
       <div class="rating-row">
-        <div class="rating-label"><span class="ic" id="joy3Icon">⛰️</span> <span id="joy3Label">Adventure</span></div>
+        <div class="rating-label"><span class="ic" id="joy3Icon">⛰️</span> <span id="joy3Label" data-ts="tp_joy_label">Adventure</span></div>
         <div class="rating-track"><div class="rating-fill" id="joy3Fill" style="width:80%"></div></div>
       </div>
       <div class="rating-row">
-        <div class="rating-label"><span class="ic" id="joy4Icon">🏔️</span> <span id="joy4Label">Physical Rating</span></div>
+        <div class="rating-label"><span class="ic" id="joy4Icon">🏔️</span> <span id="joy4Label" data-ts="tp_joy_label">Physical Rating</span></div>
         <div class="rating-track"><div class="rating-fill" id="joy4Fill" style="width:85%"></div></div>
-      </div>
-    </div>
-
-    <!-- AUTO SLIDING PHOTO STRIP -->
-    <div class="trip-slider" id="tripSlider">
-      <div class="trip-slider-track" id="tripSliderTrack">
-        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip photo 1">
-        <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip photo 2">
-        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip photo 3">
-        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip photo 4">
-        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip photo 5">
-        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip photo 6">
       </div>
     </div>
 
     <!-- WHAT'S INCLUDED ACCORDION -->
     <div class="acc open" id="acc1">
       <div class="acc-head" onclick="toggleAcc('acc1')">
-        <span>What's Included</span>
-        <span class="chev">▾</span>
+        <span data-ts="tp_acc_heading">What's Included</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="acc-body">
-        <ul class="acc-body-inner" id="inclusionsList">
+        <ul class="acc-body-inner incl-grid" id="inclusionsList" data-ts="tp_inclusions_list">
           <li><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6"/><path d="M3 18h18"/><path d="M5 9V6a2 2 0 012-2h3"/><circle cx="8" cy="12" r="1.4"/></svg></span>Accommodation 3 &amp; 4 Star Hotels</li>
-          <li><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6"/><path d="M3 18h18"/><path d="M5 9V6a2 2 0 012-2h3"/><circle cx="8" cy="12" r="1.4"/></svg></span>Accommodation 3 &amp; 4 Star Hotels</li>
-          <li><span class="li-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M6 20l3-6 2-2.5L14 14l4 6"/><path d="M9 12l2-4 3 1.5 3-1"/></svg></span>Activities 10 Days of EPIC Activities</li>
-          <li><span class="li-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M6 20l3-6 2-2.5L14 14l4 6"/><path d="M9 12l2-4 3 1.5 3-1"/></svg></span>Activities 10 Days of EPIC Activities</li>
-          <li><span class="li-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M6 20l3-6 2-2.5L14 14l4 6"/><path d="M9 12l2-4 3 1.5 3-1"/></svg></span>Activities 10 Days of EPIC Activities</li>
-          <li><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M4 3v9a4 4 0 004 4V3"/><path d="M8 3v13"/><path d="M12 3v9a4 4 0 004 4"/><path d="M16 3v20"/></svg></span>11 Meals 9 Breakfasts, 2 Lunch &amp; 1 Dinner</li>
+          <li><span class="li-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M6 20l3-6 2-2.5L14 14l4 6"/><path d="M9 12l2-4 3 1.5 3-1"/></svg></span>10 Days of EPIC Activities</li>
+          <li><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M4 3v9a4 4 0 004 4V3"/><path d="M8 3v13"/><path d="M12 3v9a4 4 0 004 4"/><path d="M16 3v20"/></svg></span>11 Meals: 9 Breakfasts, 2 Lunch &amp; 1 Dinner</li>
         </ul>
       </div>
     </div>
 
     <div class="acc" id="acc2">
       <div class="acc-head" onclick="toggleAcc('acc2')">
-        <span>What's Not Included</span>
-        <span class="chev">▾</span>
+        <span data-ts="tp_acc_heading">What's Not Included</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="acc-body">
-        <div class="acc-body-inner" id="exclusionsList">
+        <div class="acc-body-inner" id="exclusionsList" data-ts="tp_exclusions_list">
           <p class="acc-subhead">Trip Logistics:</p>
           <ul class="acc-bullets">
             <li>7 nights of accommodations in Lecce (2 nights), Matera (1 night), Sorrento (3 nights), and Rome (1 night) (shared twin room with one other traveler, optional private upgrade subject to availability)</li>
@@ -790,14 +1039,14 @@ img{display:block;max-width:100%}
 
     <div class="acc" id="acc3">
       <div class="acc-head" onclick="toggleAcc('acc3')">
-        <span>Accommodation</span>
-        <span class="chev">▾</span>
+        <span data-ts="tp_acc_heading">Accommodation</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="acc-body">
         <div class="acc-body-inner">
           <div class="accom-grid">
             <div class="accom-text">
-              <p id="accomTextEl">We've got 3 &amp; 4 star premium hotels where solo travellers will share a room with a same-gender buddy.</p>
+              <p id="accomTextEl" data-ts="tp_accom_text">We've got 3 &amp; 4 star premium hotels where solo travellers will share a room with a same-gender buddy.</p>
               <ul class="acc-bullets" id="accomHotelList">
                 <li>Tropicana Suites, Manila</li>
                 <li>Kasai Village, Moalboal</li>
@@ -806,10 +1055,10 @@ img{display:block;max-width:100%}
               </ul>
             </div>
             <div class="accom-gallery" id="accomGallery" onclick="openAccomLightbox()">
-              <img id="accomImg" src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80&auto=format&fm=webp&fit=crop" alt="Accommodation photo">
+              <img id="accomImg" src="" alt="Accommodation photo" loading="lazy" decoding="async">
               <button class="gal-arrow gal-prev" onclick="event.stopPropagation();accomNav(-1)" aria-label="Previous photo">‹</button>
               <button class="gal-arrow gal-next" onclick="event.stopPropagation();accomNav(1)" aria-label="Next photo">›</button>
-              <div class="accom-zoom-hint">🔍 Click to enlarge</div>
+              <span class="accom-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/><path d="m3 8 6-6M21 8l-6-6M3 16l6 6M21 16l-6 6"/></svg></span>
             </div>
           </div>
         </div>
@@ -827,15 +1076,16 @@ img{display:block;max-width:100%}
 
   <!-- RIGHT: STICKY SIDEBAR -->
   <aside class="trip-sidebar" id="book">
+    <button type="button" class="tp-modal-close" onclick="closeBookingModal()" aria-label="Close">✕</button>
     <div class="confidence-box">
-      <h3>Book with confidence</h3>
-      <p>With Eureka Trips, your booking, money, and experience are safe, stress-free, and enjoyable.</p>
+      <h3 id="tpConfidenceH" data-ts="tp_confidence_heading">Book with confidence</h3>
+      <p id="tpConfidenceText" data-ts="tp_confidence_text">With Eureka Trips, your booking, money, and experience are safe, stress-free, and enjoyable.</p>
       <a href="#">Learn more →</a>
     </div>
 
-    <div class="form-card">
+    <div class="form-card" id="bookingForm">
       <div class="form-card-head">
-        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=120&q=80&auto=format&fm=webp&fit=crop" alt="Travellers">
+        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=120&q=80&auto=format&fm=webp&fit=crop" alt="Travellers" loading="lazy" decoding="async">
         <span>You're just one step away from your adventure.</span>
       </div>
       <form onsubmit="event.preventDefault();alert('Thanks! We will get back to you shortly.')">
@@ -848,10 +1098,15 @@ img{display:block;max-width:100%}
         </div>
         <textarea class="form-field" rows="3" placeholder="Message" style="resize:vertical"></textarea>
         <label class="form-check">
-          <input type="checkbox" required>
+          <input type="checkbox" checked required>
           <span>I agree to the Privacy Policy and Terms &amp; Conditions.</span>
         </label>
-        <button type="submit" class="form-submit">Send Message</button>
+        <div class="booking-form-actions">
+          <a class="booking-call-btn" href="tel:+919792496457" aria-label="Call Eureka Trips">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <button type="submit" class="form-submit">Send Message</button>
+        </div>
       </form>
     </div>
   </aside>
@@ -862,22 +1117,22 @@ img{display:block;max-width:100%}
 <section class="scroll-gallery" id="scrollGallery">
   <div class="sg-row">
     <div class="sg-track" id="sgTrack1">
-      <img src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 1">
-      <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 2">
-      <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 3">
-      <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 4">
-      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 5">
-      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 6">
+      <img src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 1" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 2" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 3" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 4" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 5" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 6" loading="lazy" decoding="async">
     </div>
   </div>
   <div class="sg-row">
     <div class="sg-track" id="sgTrack2">
-      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 7">
-      <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 8">
-      <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 9">
-      <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 10">
-      <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 11">
-      <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 12">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 7" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 8" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 9" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 10" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 11" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=440&q=80&auto=format&fm=webp&fit=crop" alt="Trip memory 12" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -885,30 +1140,33 @@ img{display:block;max-width:100%}
 <!-- TRIP HIGHLIGHTS -->
 <section class="highlights-sec">
   <div class="highlights-inner">
-    <h2 class="highlights-h2" id="highlightsHEl">Trip Highlights</h2>
-    <p class="highlights-sub" id="highlightsSubEl">Visit iconic waterfalls, explore pristine beaches, snorkel in emerald green waters &amp; more! Let us introduce you to real travel.</p>
+    <h2 class="highlights-h2" id="highlightsHEl" data-ts="tp_highlights_heading"></h2>
+    <p class="highlights-sub" id="highlightsSubEl" data-ts="tp_highlights_sub"></p>
 
-    <div class="day-tabs" id="dayTabs">
-      <button class="day-tab active" onclick="selectDay(0)">DAY 1</button>
-      <button class="day-tab" onclick="selectDay(1)">DAY 2</button>
-      <button class="day-tab" onclick="selectDay(2)">DAY 3</button>
-      <button class="day-tab" onclick="selectDay(3)">DAY 4</button>
+    <div class="day-tabs-wrap">
+      <div class="day-tabs" id="dayTabs">
+        <button class="day-tab active" onclick="selectDay(0)">DAY 1</button>
+        <button class="day-tab" onclick="selectDay(1)">DAY 2</button>
+        <button class="day-tab" onclick="selectDay(2)">DAY 3</button>
+        <button class="day-tab" onclick="selectDay(3)">DAY 4</button>
+      </div>
+      <button class="day-tabs-next" id="dayTabsNext" type="button" aria-label="Show more days" onclick="scrollDayTabs()"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
 
     <div class="day-card">
       <div class="day-text">
-        <div class="day-eyebrow" id="dayEyebrow">DAY 1 – ARRIVAL IN MANILA</div>
-        <h3 class="day-title" id="dayTitle">Bring It On, Philippines!</h3>
+        <div class="day-eyebrow" id="dayEyebrow" data-ts="tp_day_eyebrow">DAY 1 – ARRIVAL IN MANILA</div>
+        <h3 class="day-title" id="dayTitle" data-ts="tp_day_title">Bring It On, Philippines!</h3>
         <div id="dayParas">
-          <p>Touchdown at Manila Airport and without wasting a second – head straight to your hotel in the heart of the traveller's district. Meet up with your travel crew and get excited for the adventure to come.</p>
-          <p>Touchdown at Manila Airport and without wasting a second – head straight to your hotel in the heart of the traveller's district. Meet up with your travel crew and get excited for the adventure to come.</p>
-          <p>Touchdown at Manila Airport and without wasting a second – head straight to your hotel in the heart of the traveller's district. Meet up with your travel crew and get excited for the adventure to come.</p>
+          <p data-ts="tp_day_para">Touchdown at Manila Airport and without wasting a second – head straight to your hotel in the heart of the traveller's district. Meet up with your travel crew and get excited for the adventure to come.</p>
+          <p data-ts="tp_day_para">Touchdown at Manila Airport and without wasting a second – head straight to your hotel in the heart of the traveller's district. Meet up with your travel crew and get excited for the adventure to come.</p>
+          <p data-ts="tp_day_para">Touchdown at Manila Airport and without wasting a second – head straight to your hotel in the heart of the traveller's district. Meet up with your travel crew and get excited for the adventure to come.</p>
         </div>
       </div>
       <div class="day-photos" id="dayPhotos">
-        <img class="dp-tall" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80&auto=format&fm=webp&fit=crop" alt="Day photo main">
-        <img class="dp-a" src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Day photo top">
-        <img class="dp-b" src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Day photo bottom">
+        <img class="dp-tall" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80&auto=format&fm=webp&fit=crop" alt="Day photo main" loading="lazy" decoding="async">
+        <img class="dp-a" src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Day photo top" loading="lazy" decoding="async">
+        <img class="dp-b" src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Day photo bottom" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -928,19 +1186,47 @@ img{display:block;max-width:100%}
     </svg>
 
     <div class="trip-reviews-hdr">
-      <h2>What Our Travellers Say</h2>
+      <h2 id="tpReviewsH" data-ts="tp_reviews_heading">What Our Travellers Say</h2>
       <p>With tens of thousands of 5 star reviews and over 20 years of experience, we know how to show you the best adventure ever!</p>
     </div>
 
     <div class="trip-rev-carousel">
-      <button class="trc-arrow trc-prev" id="trcPrev" onclick="tripRevNav(-1)" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="trc-arrow trc-prev" id="trcPrev" onclick="tripRevPrev()" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="trip-rev-track" id="tripRevTrack"><!-- cards injected by JS --></div>
-      <button class="trc-arrow trc-next" id="trcNext" onclick="tripRevNav(1)" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+      <button class="trc-arrow trc-next" id="trcNext" onclick="tripRevNext()" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+    </div>
+    <div class="trip-rev-dots" id="tripRevDots"></div>
+
+    <div class="reviews-confidence fu">
+      <h3 id="tpStripConfidenceH" data-ts="confidence_heading">Book with confidence</h3>
+      <div class="confidence-marquee" aria-label="Trusted travel and review logos">
+        <div class="confidence-track">
+          <div class="confidence-set">
+            <img class="confidence-logo logo-wide" src="assets/images/book-confidence/clean/google-reviews.png" alt="Google Reviews">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/jnto.png" alt="JNTO">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/incredible-india.png" alt="Incredible India">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/iata.png" alt="IATA">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/visit-indonesia.png" alt="Visit Indonesia">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/tripadvisor.png" alt="Tripadvisor">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/egypt.png" alt="Egypt">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/love-philippines.png" alt="Love The Philippines">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/ministry-tourism-india.png" alt="Ministry of Tourism">
+          </div>
+          <div class="confidence-set" aria-hidden="true">
+            <img class="confidence-logo logo-wide" src="assets/images/book-confidence/clean/google-reviews.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/jnto.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/incredible-india.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/iata.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/visit-indonesia.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/tripadvisor.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/egypt.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/love-philippines.png" alt="">
+            <img class="confidence-logo" src="assets/images/book-confidence/clean/ministry-tourism-india.png" alt="">
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="trip-rev-more">
-      <a href="index.html#reviews" class="trip-rev-more-btn">Read More Reviews</a>
-    </div>
   </div>
 </section>
 
@@ -948,58 +1234,21 @@ img{display:block;max-width:100%}
 <section class="trip-faq-sec" id="faqs">
   <div class="trip-faq-inner">
     <div class="faq-left">
-      <h2>Frequently asked questions</h2>
-      <p>Got questions about this trip? We've gathered the essential details right here to help you plan your adventure.</p>
+      <h2 id="tpFaqH" data-ts="tp_faq_heading">Frequently asked questions</h2>
+      <p id="tpFaqIntro" data-ts="tp_faq_intro">Got questions about this trip? We've gathered the essential details right here to help you plan your adventure.</p>
       <div class="faq-btns">
         <a href="#faqs" class="faq-btn faq-btn-outline">View all FAQs</a>
         <a href="contact-us.html" class="faq-btn faq-btn-solid">Chat With Us</a>
       </div>
     </div>
-    <div class="faq-right" id="faqRight">
-      <div class="faq-item" id="faqItem0">
-        <div class="faq-q" onclick="toggleFaq(0)">
-          <span>Who can join this trip?</span>
-          <span class="faq-plus">+</span>
-        </div>
-        <div class="faq-a">
-          <p>This trip is designed for solo travellers and small groups aged 21-39 who are comfortable with an active, social itinerary. No prior travel experience is needed — just an open mind and a love for adventure.</p>
-        </div>
-      </div>
-      <div class="faq-item" id="faqItem1">
-        <div class="faq-q" onclick="toggleFaq(1)">
-          <span>What's the group size on this trip?</span>
-          <span class="faq-plus">+</span>
-        </div>
-        <div class="faq-a">
-          <p>Our groups typically range from 10 to 16 travellers, kept small enough to feel personal while still giving you a real crew to explore with.</p>
-        </div>
-      </div>
-      <div class="faq-item" id="faqItem2">
-        <div class="faq-q" onclick="toggleFaq(2)">
-          <span>Do I need travel insurance?</span>
-          <span class="faq-plus">+</span>
-        </div>
-        <div class="faq-a">
-          <p>Yes, travel insurance is mandatory for all our trips and is not included in the trip price. We recommend arranging cover as soon as you book.</p>
-        </div>
-      </div>
-      <div class="faq-item" id="faqItem3">
-        <div class="faq-q" onclick="toggleFaq(3)">
-          <span>Can I book a private room?</span>
-          <span class="faq-plus">+</span>
-        </div>
-        <div class="faq-a">
-          <p>Absolutely. Rooms are twin-share by default, but private room upgrades are available for an additional cost, subject to availability.</p>
-        </div>
-      </div>
-    </div>
+    <div class="faq-right" id="faqRight"></div>
   </div>
 </section>
 
 <!-- CHOOSE YOUR TRAVEL TRIBE -->
 <section class="tribe-sec">
   <div class="tribe-inner">
-    <h2 class="tribe-h2">Choose Your Travel Tribe</h2>
+    <h2 class="tribe-h2" id="tpTribeH" data-ts="tp_tribe_heading"></h2>
     <div class="tribe-carousel">
       <button class="tribe-arrow tribe-prev" onclick="tribeNav(-1)" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="tribe-track" id="tribeTrack"><!-- cards injected by JS --></div>
@@ -1011,22 +1260,22 @@ img{display:block;max-width:100%}
 <!-- FINAL CTA -->
 <section class="final-cta-sec">
   <div class="final-cta-inner">
-    <h2 class="final-cta-h2" id="fctaHeadingEl">Interested in learning more about our Philippines Hop &amp; Chill trip?</h2>
+    <h2 class="final-cta-h2" id="fctaHeadingEl" data-ts="tp_fcta_heading"></h2>
     <div class="final-cta-grid">
       <div class="final-cta-img">
-        <img id="fctaImgEl" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800&q=80&auto=format&fm=webp&fit=crop" alt="El Nido Palawan sunset">
+        <img id="fctaImgEl" src="" alt="El Nido Palawan sunset" loading="lazy" decoding="async">
       </div>
       <div class="final-cta-form">
-        <p class="final-cta-lead" id="fctaLeadEl">Get instant travel assistance, best prices &amp; expert planning.</p>
+        <p class="final-cta-lead" id="fctaLeadEl" data-ts="tp_fcta_lead"></p>
         <form onsubmit="event.preventDefault();alert('Thanks! We will get back to you shortly.')">
           <input class="fcta-field" type="text" id="fctaNameInput" placeholder="Your Name" required>
           <input class="fcta-field" type="email" id="fctaEmailInput" placeholder="Enter Your Email" required>
           <input class="fcta-field" type="tel" id="fctaPhoneInput" placeholder="+91-0000-000-000" required>
           <label class="fcta-check">
             <input type="checkbox" checked required>
-            <span id="fctaCheckLabel">By checking this box you are agreeing to the policy.</span>
+            <span id="fctaCheckLabel" data-ts="tp_fcta_checkbox_text">By checking this box you are agreeing to the policy.</span>
           </label>
-          <button type="submit" class="fcta-submit"><span id="fctaBtnTextEl">View Trips</span></button>
+          <button type="submit" class="fcta-submit"><span id="fctaBtnTextEl" data-ts="tp_fcta_button_text">View Trips</span></button>
         </form>
       </div>
     </div>
@@ -1034,14 +1283,43 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- FOOTER -->
-<div class="footer-wrap">
-  <img class="footer-wrap-bg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80&auto=format&fm=webp&fit=crop" alt="Misty green mountain range over a bay" loading="lazy">
+<!-- BOOKING FORM POPUP — appears automatically after the page has been open a while -->
+<div class="booking-popup-overlay" id="bookingPopupOverlay" onclick="if(event.target===this)closeBookingPopup()">
+  <div class="booking-popup-card">
+    <button type="button" class="booking-popup-close" onclick="closeBookingPopup()" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 class="booking-popup-h3">Still planning your trip?</h3>
+    <p class="booking-popup-sub">Leave your details and we'll help you get this adventure booked.</p>
+    <form onsubmit="return submitBookingPopup(event)">
+      <input class="form-field" id="bpName" type="text" placeholder="Full Name*" required>
+      <input class="form-field" id="bpEmail" type="email" placeholder="Email*" required>
+      <input class="form-field" id="bpPhone" type="tel" placeholder="Phone*" required>
+      <div class="form-row2">
+        <input class="form-field" id="bpDate" type="text" placeholder="Travel Date" onfocus="(this.type='date')">
+        <input class="form-field" id="bpTravellers" type="number" min="1" placeholder="No of Travellers">
+      </div>
+      <textarea class="form-field" id="bpMsg" rows="2" placeholder="Message" style="resize:vertical"></textarea>
+      <div class="booking-form-actions">
+        <a class="booking-call-btn" href="tel:+919792496457" aria-label="Call Eureka Trips">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <button type="submit" class="form-submit">Send Message</button>
+      </div>
+    </form>
+  </div>
+</div>
 
+<!-- FOOTER WRAP — full-bleed photo + mission quote + footer -->
+<div class="footer-wrap">
+
+
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <img class="ft-logo-img" src="https://etrips.digitalgrowthtechnology.com/wp-content/uploads/2026/01/Eureka-Logo-1-02-scaled-e1769966688826.png" alt="Eureka Trips" onerror="this.style.display='none'">
-        <p class="ft-mission" style="margin-top:1rem">Our mission is to inspire travel experiences that open your mind, ignite your curiosity, and broaden your horizons so you can discover your own &ldquo;Eureka moment&rdquo;</p>
+        <img class="ft-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips" onerror="this.onerror=null;this.src='assets/images/brand/eureka-logo.png';this.style.display='block'">
+        <p class="ft-mission" id="ftMission" data-ts="ft_mission"></p>
         <div class="ft-social">
           <a href="https://www.instagram.com/eureka.trips" target="_blank" class="fsb" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
           <a href="https://www.google.com/search?q=Eureka+Trips" target="_blank" class="fsb" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.8 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.1 6.8 29.3 5 24 5 13.5 5 5 13.5 5 24s8.5 19 19 19 19-8.5 19-19c0-1.3-.1-2.5-.4-3.9z"/></svg></a>
@@ -1049,60 +1327,54 @@ img{display:block;max-width:100%}
       </div>
 
       <div>
-                <div class="ft-col-h">Company</div>
+                <div class="ft-col-h ft-col-h-toggle" onclick="toggleFooterCol(this)"><span id="ftCol1H" data-ts="ft_col1_heading">Company</span><svg class="ft-col-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
         <div class="ft-col-links">
-          <a href="about-us.html">About Us</a>
-          <a href="index.html#trips">Our Trips</a>
-          <a href="destinations.html">Destinations</a>
-          <a href="whats-included.html">What's Included</a>
-          <a href="index.html#reviews">Reviews</a>
-          <a href="blog.html">Blogs</a>
+          <a href="about-us.html" data-ts="ft_links">About Us</a>
+          <a href="index.html#trips" data-ts="ft_links">Our Trips</a>
+          <a href="destinations.html" data-ts="ft_links">Destinations</a>
+          <a href="whats-included.html" data-ts="ft_links">What's Included</a>
+          <a href="index.html#reviews" data-ts="ft_links">Reviews</a>
+          <a href="blog.html" data-ts="ft_links">Blogs</a>
         </div>
       </div>
 
       <div>
-                <div class="ft-col-h">Explore</div>
+                <div class="ft-col-h ft-col-h-toggle" onclick="toggleFooterCol(this)"><span id="ftCol2H" data-ts="ft_col2_heading">Explore</span><svg class="ft-col-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
         <div class="ft-col-links">
-          <a href="contact-us.html">Contact Us</a>
-          <a href="custom-trips.html">Adventure Planner</a>
-          <a href="group-trip.html">Group Trip</a>
-          <a href="#faqs">FAQ</a>
-          <a href="booking-page.html">Book Your Trip</a>
+          <a href="contact-us.html" data-ts="ft_links">Contact Us</a>
+          <a href="custom-trips.html" data-ts="ft_links">Adventure Planner</a>
+          <a href="group-trip.html" data-ts="ft_links">Group Trip</a>
+          <a href="about-us.html#faqs" data-ts="ft_links">FAQ</a>
+          <a href="booking-page.html" data-ts="ft_links">Book Your Trip</a>
         </div>
       </div>
 
       <div>
-        <div class="ft-col-h">Contact Information</div>
+        <div class="ft-col-h"><span id="ftCol3H" data-ts="ft_col3_heading">Contact Information</span></div>
         <div class="ft-contact-item">
           <div class="ft-contact-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-          <div><div class="ft-contact-lbl">Phone Number</div><div class="ft-contact-val">+91 9792496457</div></div>
+          <div><div class="ft-contact-lbl" data-ts="ft_contact_info">Phone Number</div><div class="ft-contact-val" data-ts="ft_contact_info">+91 9792496457</div></div>
         </div>
         <div class="ft-contact-item">
           <div class="ft-contact-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="M4 6l8 7 8-7"/></svg></div>
-          <div><div class="ft-contact-lbl">Email Address</div><div class="ft-contact-val">hello@eurekatrips.com</div></div>
+          <div><div class="ft-contact-lbl" data-ts="ft_contact_info">Email Address</div><div class="ft-contact-val" data-ts="ft_contact_info">hello@eurekatrips.com</div></div>
         </div>
       </div>
     </div>
 
-    <div class="ft-badges">
-      <img class="ft-badge" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg/200px-Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg.png" alt="Tripadvisor 5.0 stars" loading="lazy">
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">100% Carbon Neutral Tours</span>
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">#SmallChange Sustainable Travel</span>
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">Google 4.9 ★★★★★</span>
-    </div>
-
-    <div class="ft-pay-row">
-      <span style="color:#fff;font-size:12px;font-weight:700;opacity:.85">We accept:</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">MasterCard</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">VISA</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">American Express</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">G Pay</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">Apple Pay</span>
+    <!-- Bottom row: payment methods (left) + certification badges (right) -->
+    <div class="ft-bottom-row">
+      <!-- Payment methods — populated entirely by applyPaymentLogos() from Supabase -->
+      <div class="ft-pay-row">
+        <div id="ftPayLogos" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap"></div>
+      </div>
+      <!-- Certification badges — populated entirely by applyTrustBadges() from Supabase -->
+      <div class="ft-badges" id="ftBadges"></div>
     </div>
 
     <div class="footer-btm">
-      <span class="ft-copy">&copy; 2026 Eureka Trips. All rights reserved.</span>
-            <div class="ft-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></div>
+      <span class="ft-copy" id="ftCopy" data-ts="ft_copyright"></span>
+            <div class="ft-legal"><a href="privacy-policy.html" data-ts="ft_legal_links">Privacy Policy</a><a href="terms-conditions.html" data-ts="ft_legal_links">Terms &amp; Conditions</a></div>
     </div>
   </footer>
 </div>
@@ -1125,20 +1397,115 @@ async function sbGet(table, query) {
   } catch (e) { console.error('Supabase fetch error [' + table + ']', e); return []; }
 }
 function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function setText(id, val) { if (!val) return; var el = document.getElementById(id); if (el) el.innerHTML = val; }
+
+/* ── GENERIC TYPOGRAPHY ENGINE ─────────────────────────────────────────
+   Now powered by the shared TypographyEngine (typography-engine.js) — the
+   exact same code the admin panel uses to preview these styles live, so
+   the two can never silently drift apart again. These are thin aliases so
+   every existing call site below (applyElementTypography,
+   applyAllTaggedTypography, CURRENT_SETTINGS, isMobileViewport, etc.)
+   keeps working unchanged. */
+var CURRENT_SETTINGS = {};
+async function loadTypographyStylesFrontend() { return TypographyEngine.loadStyles(); }
+
+async function applyPaymentLogos() {
+  var rows = await sbGet('payment_logos', 'active=eq.true&order=sort_order.asc');
+  rows = rows.filter(function(r) { return r.image_url; });
+  var wrap = document.getElementById('ftPayLogos');
+  if (!wrap || !rows.length) return;
+  wrap.innerHTML = rows.map(function(r) {
+    return '<img class="ft-pay" src="' + esc(r.image_url) + '" alt="' + esc(r.name || 'Payment method') + '" loading="lazy">';
+  }).join('');
+}
+
+async function applyTrustBadges() {
+  var rows = await sbGet('trust_badges', 'active=eq.true&order=sort_order.asc');
+  rows = rows.filter(function(r) { return r.image_url; });
+  var wrap = document.getElementById('ftBadges');
+  if (!wrap || !rows.length) return;
+  wrap.innerHTML = rows.map(function(r) {
+    var img = '<img class="ft-badge" src="' + esc(r.image_url) + '" alt="' + esc(r.name || 'Trust badge') + '" loading="lazy">';
+    return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + img + '</a>' : img;
+  }).join('');
+}
+
+function toggleFooterCol(el) {
+  el.classList.toggle('open');
+  var links = el.nextElementSibling;
+  if (links) links.classList.toggle('open');
+}
+function isMobileViewport() { return TypographyEngine.isMobileViewport(); }
+function applyElementTypography(el) {
+  TypographyEngine.setCurrentSettings(CURRENT_SETTINGS);
+  return TypographyEngine.applyTagged(el);
+}
+function applyAllTaggedTypography() {
+  TypographyEngine.setCurrentSettings(CURRENT_SETTINGS);
+  TypographyEngine.applyAllTagged();
+  if (window.location.search.indexOf('ts_debug=1') !== -1) TypographyEngine.debug();
+}
+function applyCustomTourCardTypography(s) {
+  var root = document.documentElement.style;
+  var map = {
+    ctc_title_size: '--ctc-title-size', ctc_title_weight: '--ctc-title-weight',
+    ctc_dur_size: '--ctc-dur-size', ctc_dur_weight: '--ctc-dur-weight',
+    ctc_price_size: '--ctc-price-size', ctc_price_weight: '--ctc-price-weight',
+    ctc_pricelbl_size: '--ctc-pricelbl-size',
+    ctc_route_size: '--ctc-route-size', ctc_route_weight: '--ctc-route-weight',
+    ctc_tag_size: '--ctc-tag-size', ctc_tag_weight: '--ctc-tag-weight'
+  };
+  Object.keys(map).forEach(function(key) {
+    if (!s[key]) return;
+    var isWeight = key.indexOf('_weight') !== -1;
+    root.setProperty(map[key], isWeight ? s[key] : (s[key] + 'px'));
+  });
+}
+// Placeholder text can't be styled with inline styles at all (it's rendered via
+// the ::placeholder pseudo-element) — this injects a real CSS rule instead.
+function applyPlaceholderTypography(elId, key) {
+  function declFor(style) {
+    var css = '';
+    if (style.font_family) css += 'font-family:' + style.font_family + ';';
+    if (style.font_size)   css += 'font-size:' + style.font_size + 'px;';
+    if (style.font_weight) css += 'font-weight:' + style.font_weight + ';';
+    if (style.color)       css += 'color:' + style.color + ';';
+    return css;
+  }
+  var dId = CURRENT_SETTINGS[key + '_style_desktop'];
+  var mId = CURRENT_SETTINGS[key + '_style_mobile'];
+  var dStyle = TypographyEngine.getStyle('desktop', dId);
+  var mStyle = TypographyEngine.getStyle('mobile', mId);
+  var css = '';
+  if (dStyle) { var d = declFor(dStyle); if (d) css += '#' + elId + '::placeholder{' + d + '}'; }
+  if (mStyle) { var m = declFor(mStyle); if (m) css += '@media(max-width:768px){#' + elId + '::placeholder{' + m + '}}'; }
+  var tagId = 'ph-style-' + elId;
+  var tag = document.getElementById(tagId);
+  if (!tag) { tag = document.createElement('style'); tag.id = tagId; document.head.appendChild(tag); }
+  tag.textContent = css;
+}
+(function() {
+  var lastIsMobile = isMobileViewport();
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      var nowMobile = isMobileViewport();
+      if (nowMobile !== lastIsMobile) { lastIsMobile = nowMobile; applyAllTaggedTypography(); }
+    }, 150);
+  });
+})();
+
+function stripOuterParagraph(html) {
+  var m = html.match(/^<p>([\s\S]*)<\/p>\s*$/i);
+  return m ? m[1] : html;
+}
+function setText(id, val) { if (!val) return; var el = document.getElementById(id); if (el) { el.innerHTML = stripOuterParagraph(val); applyElementTypography(el); } }
 function setAttr(id, attr, val) { if (!val) return; var el = document.getElementById(id); if (el) el.setAttribute(attr, val); }
 
-/* NAVBAR scroll behavior */
-(function(){
-  var nav=document.getElementById('navbar');
-  var lastY=window.scrollY;
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    if(y>60){nav.classList.add('solid')}else{nav.classList.remove('solid')}
-    if(y>lastY && y>200){nav.classList.add('hide')}else{nav.classList.remove('hide')}
-    lastY=y;
-  },{passive:true});
-})();
+/*
+Navbar solid/hide scroll behavior disabled per design request.
+Original scroll handler is commented out so the white sticky header does not appear.
+*/
 function openDrawer(){
   document.getElementById('hbg').classList.add('open');
   document.getElementById('mobOverlay').classList.add('show');
@@ -1150,21 +1517,120 @@ function closeDrawer(){
   document.getElementById('mobDrawer').classList.remove('show');
 }
 
-/* ACCORDION */
+/* ACCORDION — sized to actual content, not a fixed guess, so lists of any
+   length (inclusions, exclusions, etc.) never get clipped by overflow:hidden */
 function toggleAcc(id){
-  var el=document.getElementById(id);
-  el.classList.toggle('open');
+  var el = document.getElementById(id);
+  var body = el.querySelector('.acc-body');
+  var opening = !el.classList.contains('open');
+  document.querySelectorAll('.acc.open').forEach(function(openEl) {
+    if (openEl === el) return;
+    openEl.classList.remove('open');
+    var openBody = openEl.querySelector('.acc-body');
+    if (openBody) openBody.style.maxHeight = '';
+  });
+  el.classList.toggle('open', opening);
+  if (body) body.style.maxHeight = opening ? (body.scrollHeight + 24) + 'px' : '';
+}
+// If the window is resized (e.g. the grid reflows to fewer columns on mobile,
+// making the list taller) while an accordion is open, re-measure it so it
+// still shows the full content instead of the stale height from before.
+window.addEventListener('resize', debounce(function () {
+  document.querySelectorAll('.acc.open').forEach(function (el) {
+    var body = el.querySelector('.acc-body');
+    if (body) body.style.maxHeight = (body.scrollHeight + 24) + 'px';
+  });
+}, 150));
+function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+function setupMobileInclusionReadMore(){
+  setupPrivateTripInclusionsReadMore();
+  setupMobileListReadMore('exclusionsList',true);
 }
 
-/* ACCOMMODATION IMAGE CAROUSEL */
-var ACCOM_IMGS=[
-  'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80&auto=format&fm=webp&fit=crop',
-  'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80&auto=format&fm=webp&fit=crop',
-  'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80&auto=format&fm=webp&fit=crop',
-  'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fm=webp&fit=crop'
-];
+function updateAccordionHeightFrom(el){
+  var accordion=el?el.closest('.acc'):null;
+  var body=accordion?accordion.querySelector('.acc-body'):null;
+  if(body)body.style.maxHeight=(body.scrollHeight+24)+'px';
+}
+
+function setupPrivateTripInclusionsReadMore(){
+  var list=document.getElementById('inclusionsList');
+  if(!list)return;
+
+  var oldWrap=document.getElementById('tpIncMoreWrap');
+  var wasExpanded=oldWrap && oldWrap.querySelector('.tp-inc-more') && oldWrap.querySelector('.tp-inc-more').textContent==='Show less';
+  if(oldWrap)oldWrap.remove();
+
+  var items=Array.prototype.slice.call(list.children).filter(function(item){return item.tagName==='LI';});
+  items.forEach(function(item){item.classList.remove('tp-list-hidden','mobile-list-hidden');});
+
+  var limit=window.innerWidth<=640?8:16;
+  if(items.length<=limit){
+    updateAccordionHeightFrom(list);
+    return;
+  }
+
+  if(!wasExpanded){
+    items.slice(limit).forEach(function(item){item.classList.add('tp-list-hidden');});
+  }
+
+  var wrap=document.createElement('div');
+  wrap.className='tp-inc-more-wrap';
+  wrap.id='tpIncMoreWrap';
+  var button=document.createElement('button');
+  button.type='button';
+  button.className='tp-inc-more';
+  button.textContent=wasExpanded?'Show less':'Read more';
+  button.addEventListener('click',function(){
+    var expanded=button.textContent==='Read more';
+    items.slice(limit).forEach(function(item){item.classList.toggle('tp-list-hidden',!expanded);});
+    button.textContent=expanded?'Show less':'Read more';
+    updateAccordionHeightFrom(list);
+  });
+  wrap.appendChild(button);
+  list.insertAdjacentElement('afterend',wrap);
+  updateAccordionHeightFrom(list);
+}
+
+function setupMobileListReadMore(listId,hasNestedLists){
+  var list=document.getElementById(listId);
+  if(!list)return;
+
+  list.querySelectorAll('.mobile-list-read-more').forEach(function(btn){btn.remove();});
+  var items=hasNestedLists
+    ? Array.prototype.slice.call(list.querySelectorAll('ul > li'))
+    : Array.prototype.slice.call(list.children).filter(function(item){return item.tagName==='LI';});
+  items.forEach(function(item){item.classList.remove('mobile-list-hidden');});
+  if(window.innerWidth>768)return;
+  if(items.length<=6)return;
+
+  items.slice(6).forEach(function(item){item.classList.add('mobile-list-hidden');});
+  var button=document.createElement('button');
+  button.type='button';
+  button.className='mobile-list-read-more';
+  button.textContent='Read more';
+  button.addEventListener('click',function(){
+    var expanded=button.textContent==='Read more';
+    items.slice(6).forEach(function(item){item.classList.toggle('mobile-list-hidden',!expanded);});
+    button.textContent=expanded?'Show less':'Read more';
+    var accordion=list.closest('.acc');
+    var body=accordion?accordion.querySelector('.acc-body'):null;
+    if(body)body.style.maxHeight=(body.scrollHeight+24)+'px';
+  });
+  list.appendChild(button);
+}
+setupMobileInclusionReadMore();
+window.addEventListener('resize',debounce(setupMobileInclusionReadMore,150));
+
+/* ACCOMMODATION IMAGE CAROUSEL — starts empty; populated entirely from
+   trip.gallery_images once the real trip data loads (see below). No stock
+   placeholder photos here, so nothing fake can ever show, including via
+   the prev/next arrows before real data has arrived. */
+var ACCOM_IMGS=[];
 var accomIdx=0;
 function accomNav(dir){
+  if(!ACCOM_IMGS.length) return;
   accomIdx=(accomIdx+dir+ACCOM_IMGS.length)%ACCOM_IMGS.length;
   var img=document.getElementById('accomImg');
   if(img) img.src=ACCOM_IMGS[accomIdx];
@@ -1174,6 +1640,7 @@ function accomNav(dir){
   }
 }
 function openAccomLightbox(){
+  if(!ACCOM_IMGS.length) return;
   document.getElementById('accomLbImg').src=ACCOM_IMGS[accomIdx];
   document.getElementById('accomLightbox').classList.add('open');
   document.body.style.overflow='hidden';
@@ -1190,56 +1657,104 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowRight') accomNav(1);
 });
 
-/* SCROLL-DRIVEN PHOTO WALL — row 1 moves left, row 2 moves right, speed tied to scroll position */
+/* AUTO-SCROLL PHOTO WALL — native horizontal scroll, so finger swipe works */
+var SCROLL_GALLERY_STATE={raf:0,rows:[],paused:false,lastTs:0};
 function initScrollGallery(){
-  var track1=document.getElementById('sgTrack1');
-  var track2=document.getElementById('sgTrack2');
-  if(!track1||!track2) return;
+  if(SCROLL_GALLERY_STATE.raf) cancelAnimationFrame(SCROLL_GALLERY_STATE.raf);
+  SCROLL_GALLERY_STATE={raf:0,rows:[],paused:false,lastTs:0};
+  var gallery=document.getElementById('scrollGallery');
+  var tracks=[document.getElementById('sgTrack1'),document.getElementById('sgTrack2')].filter(Boolean);
+  if(!gallery||!tracks.length) return;
 
-  var originalCount1=track1.children.length;
-  var originalCount2=track2.children.length;
-
-  /* duplicate each row's images so the loop is seamless */
-  track1.innerHTML += track1.innerHTML;
-  track2.innerHTML += track2.innerHTML;
-
-  var setW1=0, setW2=0;
-  function measure(){
-    var c1=track1.children, c2=track2.children;
-    setW1 = c1[originalCount1].offsetLeft - c1[0].offsetLeft;
-    setW2 = c2[originalCount2].offsetLeft - c2[0].offsetLeft;
+  if(!gallery.dataset.sgHoverBound){
+    gallery.addEventListener('mouseenter',function(){SCROLL_GALLERY_STATE.paused=true;});
+    gallery.addEventListener('mouseleave',function(){SCROLL_GALLERY_STATE.paused=false;});
+    gallery.addEventListener('focusin',function(){SCROLL_GALLERY_STATE.paused=true;});
+    gallery.addEventListener('focusout',function(){SCROLL_GALLERY_STATE.paused=false;});
+    gallery.dataset.sgHoverBound='1';
   }
 
-  function mod(n,m){ return m===0?0:((n%m)+m)%m; }
+  function cleanupTrack(track){
+    Array.prototype.slice.call(track.querySelectorAll('[data-sg-clone="1"]')).forEach(function(node){node.remove();});
+    track.style.transform='';
+  }
+  function bindMouseDrag(row){
+    if(row.el.dataset.sgDragBound) return;
+    var dragging=false,startX=0,startScroll=0;
+    row.el.addEventListener('mousedown',function(e){
+      if(e.button!==0) return;
+      dragging=true;
+      startX=e.pageX;
+      startScroll=row.el.scrollLeft;
+      row.el.classList.add('is-dragging');
+      SCROLL_GALLERY_STATE.paused=true;
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove',function(e){
+      if(!dragging) return;
+      row.el.scrollLeft=startScroll-(e.pageX-startX);
+    });
+    window.addEventListener('mouseup',function(){
+      if(!dragging) return;
+      dragging=false;
+      row.el.classList.remove('is-dragging');
+      setTimeout(function(){SCROLL_GALLERY_STATE.paused=false;},350);
+    });
+    row.el.addEventListener('touchstart',function(){SCROLL_GALLERY_STATE.paused=true;},{passive:true});
+    row.el.addEventListener('touchend',function(){setTimeout(function(){SCROLL_GALLERY_STATE.paused=false;},500);},{passive:true});
+    row.el.addEventListener('touchcancel',function(){setTimeout(function(){SCROLL_GALLERY_STATE.paused=false;},500);},{passive:true});
+    row.el.dataset.sgDragBound='1';
+  }
+  function makeRow(track,index){
+    cleanupTrack(track);
+    var originals=Array.prototype.slice.call(track.children);
+    if(!originals.length) return null;
+    originals.forEach(function(node){
+      var clone=node.cloneNode(true);
+      clone.setAttribute('data-sg-clone','1');
+      clone.setAttribute('aria-hidden','true');
+      track.appendChild(clone);
+    });
+    var rowEl=track.closest('.sg-row')||track.parentElement;
+    var row={el:rowEl,track:track,dir:index%2===0?1:-1,speed:window.innerWidth<=768?22:32,loopWidth:0};
+    row.measure=function(){
+      var children=track.children;
+      row.loopWidth=children.length>originals.length ? children[originals.length].offsetLeft-children[0].offsetLeft : 0;
+      if(row.dir<0&&row.loopWidth&&row.el.scrollLeft<4) row.el.scrollLeft=row.loopWidth;
+    };
+    row.tick=function(dt){
+      if(!row.loopWidth) return;
+      row.el.scrollLeft+=row.dir*row.speed*(dt/1000);
+      if(row.dir>0&&row.el.scrollLeft>=row.loopWidth) row.el.scrollLeft-=row.loopWidth;
+      if(row.dir<0&&row.el.scrollLeft<=0) row.el.scrollLeft+=row.loopWidth;
+    };
+    bindMouseDrag(row);
+    setTimeout(row.measure,50);
+    setTimeout(row.measure,350);
+    return row;
+  }
 
-  var SPEED=0.45; /* px moved per px scrolled */
-  var ticking=false;
+  SCROLL_GALLERY_STATE.rows=tracks.map(makeRow).filter(Boolean);
+  if(!window.__scrollGalleryResizeBound){
+    window.addEventListener('resize',debounce(function(){
+      SCROLL_GALLERY_STATE.rows.forEach(function(row){
+        row.speed=window.innerWidth<=768?22:32;
+        row.measure();
+      });
+    },150));
+    window.__scrollGalleryResizeBound=true;
+  }
 
-  function update(){
-    var y=window.scrollY;
-    if(setW1>0){
-      var off1 = -mod(y*SPEED, setW1);
-      track1.style.transform='translateX('+off1+'px)';
+  function tick(ts){
+    var dt=SCROLL_GALLERY_STATE.lastTs?ts-SCROLL_GALLERY_STATE.lastTs:16;
+    SCROLL_GALLERY_STATE.lastTs=ts;
+    if(!SCROLL_GALLERY_STATE.paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      SCROLL_GALLERY_STATE.rows.forEach(function(row){row.tick(dt);});
     }
-    if(setW2>0){
-      var off2 = -setW2 + mod(y*SPEED, setW2);
-      track2.style.transform='translateX('+off2+'px)';
-    }
-    ticking=false;
+    SCROLL_GALLERY_STATE.raf=requestAnimationFrame(tick);
   }
-
-  function onScroll(){
-    if(!ticking){ requestAnimationFrame(update); ticking=true; }
-  }
-
-  window.addEventListener('load',function(){ measure(); update(); });
-  window.addEventListener('resize',function(){ measure(); update(); });
-  window.addEventListener('scroll', onScroll, {passive:true});
-
-  /* run once immediately in case images are cached / load event already fired */
-  setTimeout(function(){ measure(); update(); }, 300);
+  SCROLL_GALLERY_STATE.raf=requestAnimationFrame(tick);
 }
-
 /* TRIP HIGHLIGHTS — day tab switching */
 var DAYS=[
   {
@@ -1302,10 +1817,15 @@ var DAYS=[
 
 function selectDay(idx){
   var d=DAYS[idx];
-  document.getElementById('dayEyebrow').textContent=d.eyebrow;
-  document.getElementById('dayTitle').innerHTML=d.title;
+  var eyebrowEl=document.getElementById('dayEyebrow');
+  eyebrowEl.textContent=d.eyebrow;
+  applyElementTypography(eyebrowEl);
+  var titleEl=document.getElementById('dayTitle');
+  titleEl.innerHTML=d.title;
+  applyElementTypography(titleEl);
   var parasWrap=document.getElementById('dayParas');
-  parasWrap.innerHTML=d.paras.map(function(p){return '<p>'+p+'</p>';}).join('');
+  parasWrap.innerHTML=d.paras.map(function(p){return '<p data-ts="tp_day_para">'+p+'</p>';}).join('');
+  parasWrap.querySelectorAll('p').forEach(applyElementTypography);
   var photos=document.querySelectorAll('#dayPhotos img');
   photos[0].src=d.photos[0];
   photos[1].src=d.photos[1];
@@ -1315,140 +1835,284 @@ function selectDay(idx){
   tabs.forEach(function(t,i){ t.classList.toggle('active', i===idx); });
 }
 
-/* REVIEWS — render cards + prev/next nav */
-var TRIP_REVIEWS=[
-  {name:'Rohit Dahiya', init:'RD', color:'#F59E0B', ago:'8 months ago', stars:5, verified:true,
-   q:"Did srilanka trip in November 2025. The trip was planned as stated in the itinerary and matched the expectations. In comparison to other srilanka group trips..."},
-  {name:'Namrata Bhan', init:'NB', color:'#EF4444', ago:'8 months ago', stars:4, verified:true,
-   q:"It was a great experience traveling to Sri Lanka with Eureka Trips! Met some amazing people on the trip, and Shubham, our trip lead, did a good job being patien..."},
-  {name:'Ganesh Krishnamoorthy', init:'GK', color:'#3B82F6', ago:'8 months ago', stars:5, verified:true,
-   q:"Travelled with Eureka trips to Srilanka in November. I really had a great time in Srilanka. All arrangements are good from Airport pickup and drop to day tours and..."},
-  {name:'Anusha Ganeshan', init:'AG', color:'#10B981', ago:'8 months ago', stars:5, verified:true,
-   q:"We went on a trip to Srilanka for 9 days and the reason to choose eureka was that their itinerary was great. The group trip was well organized and a local guide wa..."},
-  {name:'Priya Menon', init:'PM', color:'#8B5CF6', ago:'6 months ago', stars:5, verified:true,
-   q:"Our El Nido island-hopping day was the highlight of the whole trip. Eureka's local guides knew exactly which spots to hit before the crowds arrived..."},
-  {name:'Karan Suri', init:'KS', color:'#EC4899', ago:'5 months ago', stars:5, verified:true,
-   q:"Solo travelled and left with a whole new group of friends. The trip leader kept us on schedule but still left room for spontaneous fun."}
-];
+function updateDayTabsArrow(){
+  var tabs=document.getElementById('dayTabs');
+  var arrow=document.getElementById('dayTabsNext');
+  if(!tabs||!arrow)return;
+  var overflow=tabs.scrollWidth-tabs.clientWidth;
+  var hasMore=overflow>46&&tabs.scrollLeft<overflow-2;
+  arrow.classList.toggle('is-hidden',!hasMore);
+}
+function scrollDayTabs(){
+  var tabs=document.getElementById('dayTabs');
+  if(tabs)tabs.scrollBy({left:Math.max(160,tabs.clientWidth*.7),behavior:'smooth'});
+}
+document.getElementById('dayTabs').addEventListener('scroll',updateDayTabsArrow);
+window.addEventListener('resize',debounce(updateDayTabsArrow,150));
+setTimeout(updateDayTabsArrow,0);
+
+/* REVIEWS — render cards + prev/next nav (fetched from Supabase, page_scope=trip-page) */
+var TRIP_REVIEWS=[];
+
+var trevRI=0, trevRT=0, trevAutoTimer=null;
+function trevGetVisible(){
+  var w=window.innerWidth;
+  if(w<600) return 1;
+  if(w<900) return 2;
+  if(w<1300) return 3;
+  return 3;
+}
+function trevCardStep(){
+  var track=document.getElementById('tripRevTrack');
+  if(!track) return 300;
+  var card=track.querySelector('.rc');
+  return card ? card.offsetWidth + (window.innerWidth<600?14:18) : 300;
+}
+function trevScrollTo(idx){
+  var track=document.getElementById('tripRevTrack');
+  if(!track) return;
+  var v=trevGetVisible();
+  trevRI=Math.max(0, Math.min(idx, trevRT-v));
+  track.scrollTo({left:trevRI*trevCardStep(), behavior:'smooth'});
+  trevUpdateArrows(); trevUpdateDots();
+}
+function tripRevNext(){ var v=trevGetVisible(); if(trevRI<trevRT-v) trevScrollTo(trevRI+1); trevStartAuto(); }
+function tripRevPrev(){ if(trevRI>0) trevScrollTo(trevRI-1); trevStartAuto(); }
+function trevUpdateArrows(){
+  var v=trevGetVisible();
+  var prev=document.getElementById('trcPrev');
+  var next=document.getElementById('trcNext');
+  if(prev) prev.classList.toggle('disabled', trevRI<=0);
+  if(next) next.classList.toggle('disabled', trevRI>=trevRT-v);
+}
+function trevUpdateDots(){
+  var dots=document.querySelectorAll('#tripRevDots .cdot');
+  for(var i=0;i<dots.length;i++) dots[i].classList.toggle('active', i===trevRI);
+}
+function trevBuildDots(total){
+  trevRT=total;
+  var v=trevGetVisible();
+  var pages=Math.max(1,total-v+1);
+  var el=document.getElementById('tripRevDots');
+  if(!el) return;
+  var out='';
+  for(var i=0;i<pages;i++) out+='<button class="cdot'+(i===0?' active':'')+'" onclick="trevScrollTo('+i+')" aria-label="Page '+(i+1)+'"></button>';
+  el.innerHTML=out;
+}
+function trevOnScroll(){
+  var track=document.getElementById('tripRevTrack');
+  if(!track) return;
+  var newIdx=Math.round(track.scrollLeft/trevCardStep());
+  if(newIdx!==trevRI){ trevRI=newIdx; trevUpdateArrows(); trevUpdateDots(); }
+}
+function trevSetWidths(){
+  var v=trevGetVisible();
+  var track=document.getElementById('tripRevTrack');
+  if(!track) return;
+  var gap=window.innerWidth<600?14:18;
+  var cardW=Math.floor((track.clientWidth-gap*(v-1))/v);
+  var cards=document.querySelectorAll('#tripRevTrack .rc');
+  for(var i=0;i<cards.length;i++){ cards[i].style.width=cardW+'px'; cards[i].style.minWidth=cardW+'px'; }
+}
+function trevStartAuto(){
+  clearInterval(trevAutoTimer);
+  trevAutoTimer=setInterval(function(){
+    var v=trevGetVisible();
+    if(trevRI>=trevRT-v){ trevScrollTo(0); } else { trevScrollTo(trevRI+1); }
+  }, 4000);
+}
+function trevStopAuto(){ clearInterval(trevAutoTimer); }
+window.addEventListener('resize', function(){ trevSetWidths(); trevBuildDots(trevRT); trevUpdateArrows(); }, {passive:true});
 
 function tripRenderReviews(){
   var track=document.getElementById('tripRevTrack');
   if(!track) return;
+  if(!TRIP_REVIEWS.length){
+    clearInterval(trevAutoTimer);
+    track.innerHTML='<p class="trip-reviews-empty">0 reviews</p>';
+    document.getElementById('tripRevDots').innerHTML='';
+    document.getElementById('trcPrev').style.display='none';
+    document.getElementById('trcNext').style.display='none';
+    return;
+  }
+  document.getElementById('trcPrev').style.display='';
+  document.getElementById('trcNext').style.display='';
   var gIcon='<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
   var verifyIcon='<svg viewBox="0 0 24 24" width="14" height="14" fill="#1d9bf0"><path d="M12 2L9.5 4.5 6 4l-.5 3.5L2 9l1.5 3.5L2 16l3.5 1.5L6 21l3.5-.5L12 23l2.5-2.5 3.5.5.5-3.5L22 16l-1.5-3.5L22 9l-3.5-1.5L18 4l-3.5.5L12 2z"/><path fill="#fff" d="M9.5 12.5l1.8 1.8 3.7-4.1" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function reviewPreview(value) {
+    var text = stripOuterParagraph(value || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    var isLong = text.length > 250;
+    return {
+      text: isLong ? esc(text.slice(0, 250).trim().replace(/[.,;:!?-]+$/,'')) : esc(text),
+      isLong: isLong
+    };
+  }
   var out='';
   for(var i=0;i<TRIP_REVIEWS.length;i++){
     var r=TRIP_REVIEWS[i];
     var stars='';
     for(var s=1;s<=5;s++) stars += (s<=r.stars ? '★' : '☆');
+    var preview = reviewPreview(r.q||'');
+    var avatarHtml = r.photo
+      ? '<img class="rc-av" src="'+esc(r.photo)+'" alt="'+esc(stripOuterParagraph(r.name||'').replace(/<[^>]*>/g,''))+'" loading="lazy" decoding="async">'
+      : '<div class="rc-av" style="background:'+r.color+';display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px">'+r.init+'</div>';
     out+='<div class="rc">';
     out+='<div class="rc-top">';
-    out+='<div class="rc-av" style="background:'+r.color+'">'+r.init+'</div>';
-    out+='<div class="rc-who"><div class="rc-name">'+r.name+'</div><div class="rc-ago">'+r.ago+'</div></div>';
+    out+=avatarHtml;
+    out+='<div class="rc-who"><div class="rc-name">'+stripOuterParagraph(r.name||'')+'</div><div class="rc-ago">'+stripOuterParagraph(r.ago||'')+'</div></div>';
     out+='<div class="rc-gicon">'+gIcon+'</div>';
     out+='</div>';
     out+='<div class="rc-stars-row"><div class="rc-stars">'+stars+'</div>'+(r.verified?'<div class="rc-verified">'+verifyIcon+'</div>':'')+'</div>';
-    out+='<div class="rc-q">'+r.q+'</div>';
-    out+='<a href="https://www.google.com/maps" target="_blank" class="rc-more">Read more</a>';
+    out+='<div class="rc-q">'+preview.text+'</div>';
+    if(preview.isLong) out+='<a href="https://www.google.com/maps" target="_blank" class="rc-more">Read more</a>';
     out+='</div>';
   }
   track.innerHTML=out;
-}
-function tripRevNav(dir){
-  var track=document.getElementById('tripRevTrack');
-  if(!track) return;
-  var card=track.querySelector('.rc');
-  if(!card) return;
-  var step=card.getBoundingClientRect().width + 20;
-  track.scrollBy({left:dir*step*2, behavior:'smooth'});
+  setTimeout(function(){
+    trevSetWidths();
+    trevRT=TRIP_REVIEWS.length;
+    trevBuildDots(trevRT);
+    trevUpdateArrows();
+    trevRI=0; track.scrollLeft=0;
+    track.removeEventListener('scroll', trevOnScroll);
+    track.addEventListener('scroll', trevOnScroll, {passive:true});
+    trevStartAuto();
+    var outer=document.querySelector('.trip-rev-carousel');
+    if(outer){
+      outer.addEventListener('mouseenter', trevStopAuto);
+      outer.addEventListener('mouseleave', trevStartAuto);
+      outer.addEventListener('touchstart', trevStopAuto, {passive:true});
+    }
+  }, 60);
 }
 /* tripRenderReviews() called after Supabase data is applied — see bottom of script */
 
-/* FAQ accordion */
+/* FAQ accordion — also sized to actual content, same fix as the Inclusions/
+   Exclusions accordion above (long answers were getting clipped at 300px). */
 function toggleFaq(idx){
   var el=document.getElementById('faqItem'+idx);
   if(!el) return;
+  var body = el.querySelector('.faq-a');
+  var opening = !el.classList.contains('open');
   el.classList.toggle('open');
+  if (body) body.style.maxHeight = opening ? (body.scrollHeight + 16) + 'px' : '';
+}
+function buildTripFaqItem(f, idx) {
+  return '' +
+  '<div class="faq-item' + (idx===0?' open':'') + '" id="faqItem' + idx + '">' +
+    '<div class="faq-q" onclick="toggleFaq(' + idx + ')">' +
+      '<span>' + stripOuterParagraph(f.question||'') + '</span>' +
+      '<span class="faq-plus">' + (idx===0?'−':'+') + '</span>' +
+    '</div>' +
+    '<div class="faq-a"><p>' + stripOuterParagraph(f.answer||'') + '</p></div>' +
+  '</div>';
 }
 
 /* CHOOSE YOUR TRAVEL TRIBE — homepage card shape, original tribe content */
-var TRIBE_TRIPS=[
-  {img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fm=webp&fit=crop', tags:['Solo','Beach','Hills'], dur:'9 NIGHTS / 10 DAYS', title:'Philippines Hop & Chill', desc:'From stunning beaches to vibrant sunsets, this tour is all about relaxing, exploring, and unforgettable island moments.', price:'₹46,255'},
-  {img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fm=webp&fit=crop', tags:['Solo','Beach','Hills'], dur:'9 NIGHTS / 10 DAYS', title:'Philippines Hop & Chill', desc:'From stunning beaches to vibrant sunsets, this tour is all about relaxing, exploring, and unforgettable island moments.', price:'₹46,255'},
-  {img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fm=webp&fit=crop', tags:['Solo','Beach','Hills'], dur:'9 NIGHTS / 10 DAYS', title:'Philippines Hop & Chill', desc:'From stunning beaches to vibrant sunsets, this tour is all about relaxing, exploring, and unforgettable island moments.', price:'₹46,255'},
-  {img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fm=webp&fit=crop', tags:['Solo','Beach','Hills'], dur:'9 NIGHTS / 10 DAYS', title:'Philippines Hop & Chill', desc:'From stunning beaches to vibrant sunsets, this tour is all about relaxing, exploring, and unforgettable island moments.', price:'₹46,255'},
-  {img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fm=webp&fit=crop', tags:['Solo','Beach','Hills'], dur:'9 NIGHTS / 10 DAYS', title:'Philippines Hop & Chill', desc:'From stunning beaches to vibrant sunsets, this tour is all about relaxing, exploring, and unforgettable island moments.', price:'₹46,255'},
-  {img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fm=webp&fit=crop', tags:['Solo','Beach','Hills'], dur:'9 NIGHTS / 10 DAYS', title:'Philippines Hop & Chill', desc:'From stunning beaches to vibrant sunsets, this tour is all about relaxing, exploring, and unforgettable island moments.', price:'₹46,255'}
-];
+function openWA(msg) { window.open('https://wa.me/919792496457?text=' + encodeURIComponent(msg), '_blank'); }
+
+/* BOOKING FORM POPUP — appears after the page has been open a while. */
+(function(){
+  var POPUP_DELAY = 60 * 1000; // 60 seconds
+  setTimeout(function(){
+    openBookingPopup();
+  }, POPUP_DELAY);
+})();
+function openBookingPopup(context){
+  var overlay = document.getElementById('bookingPopupOverlay');
+  if (!overlay) return;
+  var tripTitle = context && context.tripTitle ? String(context.tripTitle).trim() : '';
+  if (tripTitle) {
+    var msg = document.getElementById('bpMsg');
+    if (msg) msg.value = 'Please call me back about "' + tripTitle + '".';
+  }
+  overlay.classList.add('show');
+}
+function closeBookingPopup(){
+  var overlay = document.getElementById('bookingPopupOverlay');
+  if (overlay) overlay.classList.remove('show');
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeBookingPopup();
+});
+function submitBookingPopup(e){
+  e.preventDefault();
+  var name = document.getElementById('bpName').value.trim();
+  var email = document.getElementById('bpEmail').value.trim();
+  var phone = document.getElementById('bpPhone').value.trim();
+  var date = document.getElementById('bpDate').value.trim();
+  var travellers = document.getElementById('bpTravellers').value.trim();
+  var msg = document.getElementById('bpMsg').value.trim();
+  var waMsg = 'Hi EUREKA Trips! I want to book this trip.\nName: ' + name +
+    (email ? '\nEmail: ' + email : '') + '\nPhone: ' + phone +
+    (date ? '\nTravel Date: ' + date : '') + (travellers ? '\nTravellers: ' + travellers : '') + (msg ? '\nMessage: ' + msg : '');
+  window.eurekaTrack && window.eurekaTrack.lead({ content_name: document.title, source: 'trip_page_popup', user_data: { name: name, email: email, phone: phone } });
+  openWA(waMsg);
+  closeBookingPopup();
+  return false;
+}
+
+// Booking sidebar: on mobile it's hidden from the normal scroll and only opens
+// as a slide-down panel when "Book Now" is tapped in the sticky bottom bar.
+// On desktop the sidebar is just a normal always-visible sticky column, so we
+// let the link's default anchor-scroll happen there instead.
+function openBookingModal() {
+  if (window.matchMedia('(max-width:768px)').matches) {
+    var sidebar = document.getElementById('book');
+    if (sidebar) sidebar.classList.add('tp-modal-open');
+    return false;
+  }
+  return true;
+}
+function closeBookingModal() {
+  var sidebar = document.getElementById('book');
+  if (sidebar) sidebar.classList.remove('tp-modal-open');
+}
+var TRIBE_TRIPS=[];
 function tribeRender(){
   var track=document.getElementById('tribeTrack');
   if(!track) return;
-  var out='';
-  for(var i=0;i<TRIBE_TRIPS.length;i++){
-    var t=TRIBE_TRIPS[i];
-    var tagsHtml='';
-    for(var j=0;j<t.tags.length;j++){ tagsHtml+='<span class="tribe-tag">'+t.tags[j]+'</span>'; }
-    out+='<div class="tribe-card">';
-    out+='<div class="tribe-img"><img src="'+t.img+'" alt="'+t.title+'"></div>';
-    out+='<div class="tribe-body">';
-    out+='<div class="tribe-tags">'+tagsHtml+'</div>';
-    out+='<div class="tribe-dur">'+t.dur+'</div>';
-    out+='<div class="tribe-title">'+t.title+'</div>';
-    out+='<div class="tribe-desc">'+t.desc+'</div>';
-    out+='<div class="tribe-price">'+t.price+' <span>Onwards</span></div>';
-    out+='</div></div>';
-  }
-  track.innerHTML=out;
+  track.innerHTML = TRIBE_TRIPS.map(buildCustomTourCardHTML).join('');
+  setTripPageCustomTourCardWidths(track);
 }
+function tripPageCustomTourVisibleCount() {
+  var w = window.innerWidth;
+  if (w < 600) return 1;
+  if (w < 900) return 2;
+  return 3;
+}
+function setTripPageCustomTourCardWidths(track) {
+  if (!track) return;
+  var cards = track.querySelectorAll('.ctc-card');
+  if (!cards.length) return;
+  var visible = tripPageCustomTourVisibleCount();
+  var gap = window.innerWidth < 600 ? 14 : 20;
+  var scale = window.innerWidth < 600 ? 0.86 : 0.86;
+  var cardW = Math.floor((track.clientWidth - gap * (visible - 1)) / visible * scale);
+  if (cardW <= 0) {
+    setTimeout(function(){ setTripPageCustomTourCardWidths(track); }, 150);
+    return;
+  }
+  cards.forEach(function(card) {
+    card.style.width = cardW + 'px';
+    card.style.minWidth = cardW + 'px';
+  });
+}
+window.addEventListener('resize', function() {
+  clearTimeout(window.__tripPageCustomTourCardsResizeTimer);
+  window.__tripPageCustomTourCardsResizeTimer = setTimeout(function(){
+    setTripPageCustomTourCardWidths(document.getElementById('tribeTrack'));
+  }, 150);
+}, { passive: true });
 function tribeNav(dir){
   var track=document.getElementById('tribeTrack');
   if(!track) return;
-  var card=track.querySelector('.tribe-card');
+  var card=track.querySelector('.ctc-card');
   if(!card) return;
-  var step=card.getBoundingClientRect().width + 24;
+  var step=card.getBoundingClientRect().width + (window.innerWidth < 600 ? 14 : 20);
   track.scrollBy({left:dir*step*2, behavior:'smooth'});
 }
 /* tribeRender() called after Supabase data is applied — see bottom of script */
-
-/* AUTO-SLIDING PHOTO STRIP — moves one image to the left every 1s, seamless loop */
-function initTripSlider(){
-  var track=document.getElementById('tripSliderTrack');
-  var outer=document.getElementById('tripSlider');
-  if(!track||!outer) return;
-
-  /* duplicate the images once for a seamless infinite loop */
-  track.innerHTML += track.innerHTML;
-
-  var paused=false;
-  outer.addEventListener('mouseenter',function(){paused=true});
-  outer.addEventListener('mouseleave',function(){paused=false});
-  outer.addEventListener('touchstart',function(){paused=true},{passive:true});
-  outer.addEventListener('touchend',function(){paused=false});
-
-  var pos=0;
-  function step(){
-    if(!paused){
-      var imgs=track.children;
-      var firstImg=imgs[0];
-      var w=firstImg.getBoundingClientRect().width + 12; /* width + gap */
-      pos -= w;
-      track.style.transition='transform .6s ease';
-      track.style.transform='translateX('+pos+'px)';
-
-      /* once we've scrolled past the first (original) image, reset seamlessly */
-      var halfCount = imgs.length/2;
-      var scrolledCount = Math.round(Math.abs(pos)/w);
-      if(scrolledCount >= halfCount){
-        setTimeout(function(){
-          track.style.transition='none';
-          pos=0;
-          track.style.transform='translateX(0)';
-        },620);
-      }
-    }
-  }
-  setInterval(step,1000);
-}
 
 /* ═════════════════════════════════════════════════════════════
    LOAD & APPLY TRIP DATA FROM SUPABASE
@@ -1456,6 +2120,16 @@ function initTripSlider(){
 async function loadTripFromSupabase() {
   var params = new URLSearchParams(window.location.search);
   var slug = params.get('trip');
+
+  /* ── SITE-WIDE SETTINGS (logo + typography styles) ── */
+  var siteSettingsRows = await sbGet('settings', '');
+  CURRENT_SETTINGS = {};
+  siteSettingsRows.forEach(function(r) { CURRENT_SETTINGS[r.key] = r.value; });
+  applyCustomTourCardTypography(CURRENT_SETTINGS);
+  
+  await loadTypographyStylesFrontend();
+  applyPaymentLogos();
+  applyTrustBadges();
 
   var trip = null;
   if (slug) {
@@ -1494,26 +2168,50 @@ async function loadTripFromSupabase() {
         if (fillEl) fillEl.style.width = pct + '%';
       }
     });
-    if (trip.joy_pics && trip.joy_pics.length) {
-      var jpTrack = document.getElementById('tripSliderTrack');
-      if (jpTrack) jpTrack.innerHTML = trip.joy_pics.map(function(u,i){ return '<img src="'+esc(u)+'" alt="Trip photo '+(i+1)+'">'; }).join('');
-    }
-
     /* ── TRIP ACCORDIONS ── */
+    var tpIncIconHtml = CURRENT_SETTINGS.tp_inclusion_icon
+      ? '<img src="' + esc(CURRENT_SETTINGS.tp_inclusion_icon) + '" alt="">'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>';
+    var tpExclIconHtml = CURRENT_SETTINGS.tp_exclusion_icon
+      ? '<img src="' + esc(CURRENT_SETTINGS.tp_exclusion_icon) + '" alt="">'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>';
     if (trip.inclusions && trip.inclusions.length) {
       var inclEl = document.getElementById('inclusionsList');
-      if (inclEl) inclEl.innerHTML = trip.inclusions.map(function(i){
-        return '<li><span class="li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>' + esc(i) + '</li>';
-      }).join('');
+      if (inclEl) {
+        inclEl.innerHTML = trip.inclusions.map(function(i){
+          return '<li><span class="li-ic">' + tpIncIconHtml + '</span>' + esc(i) + '</li>';
+        }).join('');
+        applyElementTypography(inclEl);
+        setupMobileInclusionReadMore();
+        // "What's Included" (acc1) starts open by default via a hardcoded HTML
+        // class, so it's sized by the page's initial CSS (a fixed 700px cap)
+        // before this content even exists — toggleAcc()'s dynamic height-to-
+        // content fix only runs when a person clicks to toggle it, which never
+        // happens for an accordion that's already open. Re-measuring here,
+        // right after the real (often much longer) content is actually in the
+        // DOM, is what makes the fix apply to the default-open state too.
+        var acc1El = document.getElementById('acc1');
+        var acc1Body = acc1El ? acc1El.querySelector('.acc-body') : null;
+        if (acc1El && acc1Body && acc1El.classList.contains('open')) {
+          acc1Body.style.maxHeight = (acc1Body.scrollHeight + 24) + 'px';
+        }
+      }
     }
     if (trip.exclusions && trip.exclusions.length) {
       var exclEl = document.getElementById('exclusionsList');
-      if (exclEl) exclEl.innerHTML = '<ul class="acc-bullets">' + trip.exclusions.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('') + '</ul>';
+      if (exclEl) { exclEl.innerHTML = '<ul>' + trip.exclusions.map(function(x){ return '<li><span class="li-ic">' + tpExclIconHtml + '</span>' + esc(x) + '</li>'; }).join('') + '</ul>'; applyElementTypography(exclEl); }
     }
     setText('accomTextEl', trip.accommodation_text);
+    var accomTextNode = document.getElementById('accomTextEl');
+    if (accomTextNode) accomTextNode.style.display = accomTextNode.textContent.trim() ? '' : 'none';
+    setText('tpConfidenceH', CURRENT_SETTINGS.tp_confidence_heading);
+    setText('tpConfidenceText', CURRENT_SETTINGS.tp_confidence_text);
+    setText('tpStripConfidenceH', CURRENT_SETTINGS.confidence_heading);
+    setText('tpFaqH', CURRENT_SETTINGS.tp_faq_heading);
+    setText('tpFaqIntro', CURRENT_SETTINGS.tp_faq_intro);
     if (trip.accommodation_list && trip.accommodation_list.length) {
       var hotelEl = document.getElementById('accomHotelList');
-      if (hotelEl) hotelEl.innerHTML = trip.accommodation_list.map(function(h){ return '<li>'+esc(h)+'</li>'; }).join('');
+      if (hotelEl) hotelEl.innerHTML = trip.accommodation_list.map(function(h){ return '<li data-ts="tp_accom_list">'+esc(h)+'</li>'; }).join('');
     }
     if (trip.gallery_images && trip.gallery_images.length) {
       ACCOM_IMGS = trip.gallery_images;
@@ -1525,11 +2223,11 @@ async function loadTripFromSupabase() {
     /* ── REEL ROLL ── */
     if (trip.reelroll_row1 && trip.reelroll_row1.length) {
       var sg1 = document.getElementById('sgTrack1');
-      if (sg1) sg1.innerHTML = trip.reelroll_row1.map(function(u,i){ return '<img src="'+esc(u)+'" alt="Trip memory">'; }).join('');
+      if (sg1) sg1.innerHTML = trip.reelroll_row1.map(function(u,i){ return '<img src="'+esc(u)+'" alt="Trip memory" loading="lazy" decoding="async" draggable="false">'; }).join('');
     }
     if (trip.reelroll_row2 && trip.reelroll_row2.length) {
       var sg2 = document.getElementById('sgTrack2');
-      if (sg2) sg2.innerHTML = trip.reelroll_row2.map(function(u,i){ return '<img src="'+esc(u)+'" alt="Trip memory">'; }).join('');
+      if (sg2) sg2.innerHTML = trip.reelroll_row2.map(function(u,i){ return '<img src="'+esc(u)+'" alt="Trip memory" loading="lazy" decoding="async" draggable="false">'; }).join('');
     }
 
     /* ── TRIP HIGHLIGHTS (itinerary) ── */
@@ -1543,6 +2241,7 @@ async function loadTripFromSupabase() {
       var tabsEl = document.getElementById('dayTabs');
       if (tabsEl) {
         tabsEl.innerHTML = DAYS.map(function(d,i){ return '<button class="day-tab'+(i===0?' active':'')+'" onclick="selectDay('+i+')">DAY '+(i+1)+'</button>'; }).join('');
+        setTimeout(updateDayTabsArrow,0);
       }
       selectDay(0);
     }
@@ -1552,8 +2251,11 @@ async function loadTripFromSupabase() {
     setAttr('fctaImgEl', 'src', trip.fcta_image);
     setText('fctaLeadEl', trip.fcta_lead);
     if (trip.fcta_name_placeholder) document.getElementById('fctaNameInput').placeholder = trip.fcta_name_placeholder;
+    applyPlaceholderTypography('fctaNameInput', 'tp_fcta_name_placeholder');
     if (trip.fcta_email_placeholder) document.getElementById('fctaEmailInput').placeholder = trip.fcta_email_placeholder;
+    applyPlaceholderTypography('fctaEmailInput', 'tp_fcta_email_placeholder');
     if (trip.fcta_phone_placeholder) document.getElementById('fctaPhoneInput').placeholder = trip.fcta_phone_placeholder;
+    applyPlaceholderTypography('fctaPhoneInput', 'tp_fcta_phone_placeholder');
     setText('fctaCheckLabel', trip.fcta_checkbox_text);
     setText('fctaBtnTextEl', trip.fcta_button_text);
 
@@ -1561,26 +2263,58 @@ async function loadTripFromSupabase() {
     var revRows = await sbGet('trip_reviews', 'trip_id=eq.' + encodeURIComponent(trip.id) + '&order=sort_order.asc');
     if (revRows.length) {
       TRIP_REVIEWS = revRows.map(function(r) {
-        return { name: r.name, init: r.initials, color: r.color, ago: r.ago_label, stars: r.stars, verified: r.verified, q: r.quote };
+        return { name: r.name, init: r.initials, color: r.color, ago: r.ago_label, stars: r.stars, verified: r.verified, q: r.quote, photo: r.photo_url || r.photo };
       });
     }
   }
 
-  /* ── CHOOSE YOUR TRAVEL TRIBE (shared across pages) ── */
-  var tribeRows = await sbGet('tribe_cards', 'active=eq.true&order=sort_order.asc');
+  /* ── CHOOSE YOUR TRAVEL TRIBE — now uses the same source as homepage "Build your own adventure" ── */
+  setText('tpTribeH', CURRENT_SETTINGS.tp_tribe_heading || 'Explore more trips');
+  var tribeRows = await sbGet('custom_tour_cards', 'active=eq.true&order=sort_order.asc');
   if (tribeRows.length) {
-    TRIBE_TRIPS = tribeRows.map(function(t) {
-      return { img: t.image_url, tags: t.tags || [], dur: t.duration_label, title: t.title, desc: t.description, price: '₹' + (t.price||0).toLocaleString('en-IN') };
-    });
+    TRIBE_TRIPS = tribeRows;
   }
 
   /* ── Now that all content is finalized, initialize animations/renderers exactly once ── */
+  var faqRows = await sbGet('faqs', 'page_scope=eq.trip-page&order=sort_order.asc');
+  if (faqRows.length) {
+    document.getElementById('faqRight').innerHTML = faqRows.map(buildTripFaqItem).join('');
+  }
   tripRenderReviews();
   tribeRender();
-  initTripSlider();
   initScrollGallery();
+
+  setText('ftMission', CURRENT_SETTINGS.ft_mission);
+  setText('ftCol1H', CURRENT_SETTINGS.ft_col1_heading);
+  setText('ftCol2H', CURRENT_SETTINGS.ft_col2_heading);
+  setText('ftCol3H', CURRENT_SETTINGS.ft_col3_heading);
+  setText('ftCopy', CURRENT_SETTINGS.ft_copyright);
+
+  applyAllTaggedTypography(); // safety net — also covers the static headings (Book with Confidence, FAQ, accordion labels, etc.)
+  setupMobileInclusionReadMore();
 }
 loadTripFromSupabase();
 </script>
+
+<!-- Mobile-only sticky bottom bar — quick jump to Day By Day / Reviews / FAQs, and straight to the booking form -->
+<div class="tp-mobile-bar" id="tpMobileBar">
+  <a href="#itinerary" class="tp-mb-item">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    Day By Day
+  </a>
+  <a href="#reviews" class="tp-mb-item">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.2l7.1-.6z"/></svg>
+    Reviews
+  </a>
+  <a href="#faqs" class="tp-mb-item">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".5" fill="currentColor" stroke="none"/></svg>
+    FAQ's
+  </a>
+  <a href="#bookingForm" class="tp-mb-item tp-mb-book" onclick="return openBookingModal()">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+    Book Now
+  </a>
+</div>
+  <script src="footer-enhancements.js?v=20260917-1" defer></script>
 </body>
 </html>

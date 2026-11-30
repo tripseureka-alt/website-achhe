@@ -16,6 +16,17 @@
   @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
   @font-face{font-family:'Apfel Grotesk';font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Apfel Grotesk';font-weight:500;font-style:normal;font-display:swap}
+/* ── MOBILE FOOTER ACCORDION — Company & Explore collapse to tap-to-expand ──
+   Desktop default: chevron hidden, no collapse behavior — the link lists
+   just render normally as before, exactly as on every other page. ── */
+.ft-col-chev{display:none}
+@media(max-width:768px){
+  .ft-col-h-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+  .ft-col-chev{display:block;width:16px;height:16px;flex-shrink:0;transition:transform .25s ease}
+  .ft-col-h-toggle.open .ft-col-chev{transform:rotate(180deg)}
+  .ft-col-h-toggle ~ .ft-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease;margin-bottom:0}
+  .ft-col-h-toggle.open ~ .ft-col-links{max-height:400px;margin-top:.75rem}
+}
 </style>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap"></noscript>
@@ -60,7 +71,7 @@ img{display:block;max-width:100%}
    NAVBAR
 ───────────────────────────────────────── */
 .navbar{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
+  position:absolute;top:0;left:0;right:0;z-index:1000;
   height:84px;
   background:transparent;
   display:flex;align-items:center;
@@ -73,32 +84,24 @@ img{display:block;max-width:100%}
   background:#fff;height:70px;border-bottom:1px solid #e5e7eb;box-shadow:0 1px 12px rgba(0,0,0,.06);
 }
 .nav-logo{flex-shrink:0;text-decoration:none}
-.nav-logo-img{height:76px;width:auto;object-fit:contain;flex-shrink:0;display:block;transition:height .3s}
-.navbar.solid .nav-logo-img{height:60px}
-.nav-pill{
-  display:flex;align-items:center;justify-content:center;
-  gap:clamp(1rem,2vw,2rem);
-  flex:1;
-  background:rgba(40,50,55,.45);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1.5px solid rgba(255,255,255,.55);
-  border-radius:50px;
-  padding:.75rem clamp(1.5rem,3vw,2.5rem);
-  max-width:760px;margin:0 auto;
-  transition:background .3s,border-color .3s,backdrop-filter .3s;
-}
-.navbar.solid .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;padding:.5rem 0}
-.nav-pill a{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;text-decoration:none;transition:color .2s;letter-spacing:.1px;display:flex;align-items:center;gap:4px}
-.nav-pill a:hover{color:#02A9A2}
-.nav-pill a.active{color:#02A9A2}
+.nav-logo-img{height:82px;width:auto;object-fit:contain;flex-shrink:0;display:block;transition:height .3s}
+.navbar.solid .nav-logo-img{height:66px}
+.nav-pill{display:flex;align-items:center;justify-content:center;gap:clamp(1.1rem,1.8vw,2.15rem);position:absolute;left:50%;transform:translateX(-50%);width:fit-content;min-width:0;flex:none;background:linear-gradient(90deg,rgba(114,106,94,.62),rgba(76,88,101,.62));backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 28px rgba(0,0,0,.18);border-radius:50px;padding:.72rem clamp(1.8rem,2.8vw,3rem);max-width:calc(100vw - 520px);margin:0;transition:background .3s,border-color .3s,backdrop-filter .3s,box-shadow .3s}
+.navbar.solid .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:.5rem 0}
+.nav-pill a{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;text-decoration:none;position:relative;padding:.25rem 0;transition:opacity .2s;letter-spacing:.1px;display:flex;align-items:center;gap:4px}
+.nav-pill a::after{content:"";position:absolute;left:50%;bottom:-5px;width:100%;height:2px;background:currentColor;border-radius:999px;opacity:0;transform:translateX(-50%) scaleX(0);transform-origin:center;transition:transform .24s ease,opacity .18s ease}
+.nav-pill a:hover{color:#fff}
+.nav-pill a.active{color:#fff}
 .navbar.solid .nav-pill a{color:#6B7575}
-.navbar.solid .nav-pill a:hover{color:#02A9A2}
-.navbar.solid .nav-pill a.active{color:#02A9A2}
+.nav-pill a:hover::after{opacity:1;transform:translateX(-50%) scaleX(1)}
+
+.navbar.solid .nav-pill a:hover{color:#6B7575}
+
 .nav-plus{font-size:16px;font-weight:400;opacity:.7}
-.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.nav-soc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;transition:all .25s;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+.nav-soc{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;transition:all .25s;flex-shrink:0}
 .nav-soc:hover{background:rgba(0,0,0,.55)}
-.nav-soc svg{width:16px;height:16px;fill:currentColor}
+.nav-soc svg{width:15px;height:15px;fill:currentColor}
 .navbar.solid .nav-soc{background:#fff;border-color:#e5e7eb;color:#6B7575}
 .navbar.solid .nav-soc:hover{background:#f3f4f6}
 .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0}
@@ -107,6 +110,7 @@ img{display:block;max-width:100%}
 .hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hbg.open span:nth-child(2){opacity:0}
 .hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:1024px){.nav-pill,.nav-soc{display:none}.hbg{display:flex}}
 
 /* Mobile drawer */
 .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -169,32 +173,40 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
    BOOKING PAGE
 ───────────────────────────────────────── */
 .bp-hero{height:85vh;min-height:600px;max-height:880px;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--dark)}
+@media(max-width:768px){
+  .bp-hero{height:59.5vh;min-height:420px;max-height:616px}
+}
 .bp-hero-img{position:absolute;inset:0}
 .bp-hero-img img{width:100%;height:100%;object-fit:cover;display:block}
 .bp-hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.05) 45%,rgba(0,0,0,.55) 100%)}
 .bp-hero-content{position:relative;z-index:2;width:100%;text-align:center}
-.bp-hero-h1{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(34px,5.6vw,56px);color:#fff;font-weight:700;letter-spacing:0.2px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.bp-hero-h1{font-family:'Outfit','Poppins',sans-serif;font-size:60px;color:#FFFFFF;font-weight:600;font-style:normal;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 
 .bp-intro{background:#fff;padding:clamp(2.5rem,5vw,3.5rem) clamp(1.25rem,4vw,3rem);text-align:center}
-.bp-intro-txt{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(19px,2.2vw,24px);font-weight:600;color:#111;line-height:1.5;margin-bottom:clamp(2.5rem,5vw,3.5rem)}
-.choose-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 2rem;max-width:1100px;margin:2rem auto 0}
-.ch{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.125rem}
-.ch-icon{width:80px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:.25rem}
-.ch-icon svg{width:70px;height:70px}
-.ch-ttl{font-family:'Outfit','Poppins',sans-serif;font-size:20px;font-weight:500;color:#027A74;line-height:1.2;letter-spacing:normal}
-.ch-desc{font-family:'Poppins',sans-serif;font-size:15px;color:#6B7575;line-height:1.5;letter-spacing:-0.2px;font-weight:400}
-.ch-desc b{font-weight:700;color:#0a0a0a}
+.bp-intro-txt{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:clamp(2.5rem,5vw,3.5rem)}
+.bp-hiw-title{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:.35rem}
+.bp-hiw-sub{font-family:'Poppins',sans-serif;font-size:16px;line-height:1.5;letter-spacing:-0.2px;color:#454A4A;margin:0 auto clamp(2rem,4vw,3rem);max-width:900px}
+.bp-hiw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1200px;margin:0 auto}
+.bp-hiw-step{padding:0 1.75rem;border-left:1px solid var(--border);text-align:center}
+.bp-hiw-step:first-child{border-left:none}
+.bp-hiw-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#02A9A2}
+.bp-hiw-icon svg{width:44px;height:44px;display:block}
+.bp-hiw-icon img{width:44px;height:44px;object-fit:contain;display:block}
+.bp-hiw-emoji{font-size:34px;line-height:1}
+.bp-hiw-step-lbl{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:#02A9A2;letter-spacing:1px;margin-bottom:.4rem}
+.bp-hiw-step-ttl{font-family:'Outfit','Poppins',sans-serif;font-size:20px;font-weight:500;font-style:normal;color:#3A3B3B;margin:0 auto;line-height:1.12;max-width:260px}
+.bp-hiw-step-desc{font-family:'Poppins',sans-serif;font-size:15px;line-height:1.5;letter-spacing:-0.2px;color:#454A4A;margin:.45rem auto 0;max-width:280px}
 
 /* ─────────────────────────────────────────
    TRAVELLER INFORMATION
 ───────────────────────────────────────── */
 .bp-travel-sec{background:var(--off2);padding:clamp(2.5rem,5vw,4rem) clamp(1.25rem,4vw,3rem)}
 .bp-travel-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
-.bp-travel-h{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(28px,3.2vw,38px);font-weight:700;color:#111;margin-bottom:1.75rem}
+.bp-travel-h{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:1.75rem}
 .bp-form-card{background:#fff;border-radius:20px;padding:clamp(1.75rem,3vw,2.5rem);box-shadow:var(--sh2)}
 .bp-form-label{display:flex;align-items:center;gap:.5rem;font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:15.5px;font-weight:700;color:#111;margin-bottom:1.5rem}
 .bp-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.bp-input{width:100%;padding:.9rem 1.1rem;border-radius:10px;border:1.5px solid var(--border);background:#fafafa;font-family:'Poppins',sans-serif;font-size:13.5px;color:#111}
+.bp-input{width:100%;padding:.9rem 1.1rem;border-radius:10px;border:1.5px solid var(--border);background:#fafafa;font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#111}
 .bp-input::placeholder{color:#9ca3af}
 .bp-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(2,169,162,.15)}
 .bp-photo-card{border-radius:20px;overflow:hidden;box-shadow:var(--sh2);background:#fff}
@@ -207,7 +219,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 ───────────────────────────────────────── */
 .bp-passport-sec{background:var(--off2);padding:clamp(2.5rem,5vw,4rem) clamp(1.25rem,4vw,3rem)}
 .bp-passport-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
-.bp-passport-h{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(30px,3.6vw,42px);font-weight:700;color:#111;margin-bottom:1.75rem}
+.bp-passport-h{font-family:'IT ApfelGrotezk-Regular','Poppins',sans-serif;font-size:42px;font-weight:600;font-style:normal;letter-spacing:0.2px;color:#303535;margin-bottom:1.75rem}
 .bp-form-row-full{grid-template-columns:1fr}
 .bp-send-btn{width:100%;background:#FFA05A;color:#fff;padding:1.1rem;border-radius:10px;font-family:'Apfel Grotesk','Poppins',sans-serif;font-weight:700;font-size:15px;transition:background .2s;margin-top:.5rem}
 .bp-send-btn:hover{background:#F5873A}
@@ -226,11 +238,14 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
    SAY HELLO TO YOUR NEXT TRIP
 ───────────────────────────────────────── */
 .bp-hello-sec{background:#fff;padding:clamp(2.5rem,5vw,4rem) clamp(1.25rem,4vw,3rem)}
-.bp-hello-card{position:relative;border-radius:24px;overflow:hidden;padding:clamp(3rem,7vw,5rem) 2rem;text-align:center;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.08) 0,transparent 45%),radial-gradient(circle at 85% 75%,rgba(255,255,255,.06) 0,transparent 50%),linear-gradient(135deg,#0B4F4A 0%,#02766E 50%,#013D3A 100%)}
-.bp-hello-h{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:700;color:#fff;margin-bottom:1rem}
-.bp-hello-sub{font-family:'Poppins',sans-serif;font-size:clamp(14px,1.3vw,16px);color:rgba(255,255,255,.9);max-width:560px;margin:0 auto 1.75rem;line-height:1.6}
+.bp-hello-card{position:relative;border-radius:24px;overflow:hidden;padding:clamp(3rem,7vw,5rem) 2rem;text-align:center}
+.bp-hello-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bp-hello-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(11,79,74,.88) 0%,rgba(2,118,110,.82) 50%,rgba(1,61,58,.9) 100%)}
+.bp-hello-content{position:relative;z-index:2}
+.bp-hello-h{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#FFFFFF;letter-spacing:-1px;line-height:1.15;margin-bottom:1rem}
+.bp-hello-sub{font-family:'Proxima Nova Light','Poppins',sans-serif;font-size:18px;font-weight:600;font-style:normal;color:rgb(255,255,255);max-width:560px;margin:0 auto 1.75rem;line-height:25px}
 .bp-hello-contact{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
-.bp-hello-item{color:#fff;font-family:'Apfel Grotesk','Poppins',sans-serif;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.bp-hello-item{color:#FFFFFF;font-family:'Poppins',sans-serif;font-weight:400;font-style:normal;font-size:18px;line-height:28px;display:inline-flex;align-items:center;gap:8px}
 @media(max-width:900px){
   .bp-travel-grid{grid-template-columns:1fr}
 }
@@ -238,12 +253,14 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   .bp-form-row{grid-template-columns:1fr}
 }
 @media(max-width:768px){
-  .choose-grid{grid-template-columns:repeat(2,1fr);gap:2.5rem 1.5rem}
+  .bp-intro-txt,.bp-hiw-title{font-size:clamp(30px,8vw,42px)}
+  .bp-hiw-grid{grid-template-columns:repeat(2,1fr);row-gap:2rem}
+  .bp-hiw-step{padding:0 1.5rem}
+  .bp-hiw-step:nth-child(3){border-left:none}
 }
 @media(max-width:480px){
-  .choose-grid{grid-template-columns:1fr;gap:2rem}
-  .ch-icon svg{width:56px;height:56px}
-  .ch-ttl{font-size:18px}
+  .bp-hiw-grid{grid-template-columns:1fr;row-gap:2rem}
+  .bp-hiw-step{border-left:none;padding:0 .5rem}
 }
 
 /* ─────────────────────────────────────────
@@ -282,22 +299,31 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 .cu-form-urgent strong{color:#FF8A66}
 
 /* ─────────────────────────────────────────
-   BOOK WITH CONFIDENCE — trust badges
+   BOOK WITH CONFIDENCE — homepage logo carousel
 ───────────────────────────────────────── */
-.cu-trust-sec{background:#fff;padding:clamp(2.5rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem);text-align:center}
-.cu-trust-h{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(24px,3vw,32px);font-weight:700;color:#111;margin-bottom:clamp(1.75rem,3vw,2.5rem)}
-.cu-trust-logos{display:flex;align-items:center;justify-content:center;gap:clamp(2.5rem,6vw,5rem);flex-wrap:wrap}
-.cu-trust-item{display:flex;flex-direction:column;align-items:center;gap:.35rem}
-.cu-google-word{font-family:Arial,'Poppins',sans-serif;font-size:34px;font-weight:700;letter-spacing:.5px}
-.cu-google-word .g1{color:#4285F4}
-.cu-google-word .r1{color:#EA4335}
-.cu-google-word .y1{color:#FBBC05}
-.cu-google-word .g2{color:#4285F4}
-.cu-google-word .l1{color:#34A853}
-.cu-google-word .r2{color:#EA4335}
-.cu-google-rating{display:flex;align-items:center;gap:6px;font-size:14px;color:#3A3B3B;font-weight:600}
-.cu-stars{color:#FBBC05;font-size:14px;letter-spacing:1px}
-.cu-trust-item img{height:38px;width:auto;display:block}
+.cu-trust-sec{background:#EAF8F8;padding:clamp(2.5rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem);text-align:center;overflow:hidden}
+.cu-trust-h{font-family:'Apfel Grotezk','Poppins',sans-serif;font-size:42px;font-weight:700;color:#3A3B3B;letter-spacing:.2px;line-height:1.15;margin-bottom:.6rem}
+.confidence-marquee{position:relative;max-width:760px;margin:0 auto;padding:.15rem 0;overflow:hidden}
+.confidence-marquee::before,.confidence-marquee::after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
+.confidence-marquee::before{left:0;background:linear-gradient(90deg,#EAF8F8 0%,rgba(234,248,248,0) 100%)}
+.confidence-marquee::after{right:0;background:linear-gradient(270deg,#EAF8F8 0%,rgba(234,248,248,0) 100%)}
+.confidence-track{display:flex;width:max-content;animation:confidence-scroll 34s linear infinite}
+.confidence-marquee:hover .confidence-track{animation-play-state:paused}
+.confidence-set{display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.25rem);padding:0 clamp(.75rem,2vw,1.25rem)}
+.confidence-logo{height:clamp(42px,5vw,62px);width:auto;max-width:160px;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.04))}
+.confidence-logo.logo-wide{max-width:190px}
+.confidence-logo.logo-tall{height:clamp(50px,5.8vw,70px)}
+@keyframes confidence-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.confidence-track{animation:none;transform:none}}
+@media(max-width:768px){
+  .cu-trust-h{font-size:clamp(30px,9vw,38px)}
+  .confidence-marquee{max-width:100%;padding:.1rem 0}
+  .confidence-marquee::before,.confidence-marquee::after{width:34px}
+  .confidence-set{gap:1.15rem;padding:0 .55rem}
+  .confidence-logo{height:42px;max-width:128px}
+  .confidence-logo.logo-wide{max-width:150px}
+  .confidence-logo.logo-tall{height:50px}
+}
 .cu-cards{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(1.5rem,3vw,2rem)}
 .cu-card{background:var(--off2);border-radius:20px;padding:clamp(2rem,3vw,2.5rem) clamp(1.5rem,2.5vw,2rem);text-align:center;display:flex;flex-direction:column;align-items:center}
 .cu-card-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FFC07A,#FF8A4C);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:1.25rem}
@@ -442,7 +468,6 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   -webkit-backdrop-filter:blur(18px) saturate(1.4);
   border-radius:28px 28px 0 0;
   border:1px solid rgba(255,255,255,.08);
-  margin-top:clamp(220px,32vw,380px);
   padding:clamp(2rem,3vw,3rem) clamp(1.25rem,4vw,3rem) 1.5rem;
 }
 .footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -461,7 +486,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 .ft-contact-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8}
 .ft-contact-lbl{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:2px}
 .ft-contact-val{font-size:13.5px;color:#fff;font-weight:500}
-.ft-badges{max-width:1280px;margin:1.5rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
+.ft-badges{max-width:1280px;margin:2.15rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
 .ft-badge{height:38px}
 .ft-pay-row{max-width:1280px;margin:1.25rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
 .footer-btm{max-width:1280px;margin:1.75rem auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
@@ -480,7 +505,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   .faq-row{grid-template-columns:1fr}
   .gal-drag-wrap{height:clamp(320px,60vw,420px)}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .nav-pill{display:none}
+  .nav-pill,.nav-soc{display:none}
   .hbg{display:flex}
   .ab-icon-grid{flex-wrap:wrap;display:grid}
   .ic-card:nth-child(3),.ic-card:nth-child(4){margin-top:0}
@@ -510,22 +535,29 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   .sec-h{font-size:clamp(28px,8vw,36px);font-weight:700;color:#111}
 }
 </style>
+<script src="typography-engine.js"></script>
+<link rel="stylesheet" href="mobile-header.css">
+<link rel="stylesheet" href="heading-spacing.css">
+<!-- Meta Pixel Code -->
+<script src="assets/js/meta-pixel.js"></script>
+<script src="assets/js/eureka-dm-track.js" defer></script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=222456587607172&ev=PageView&noscript=1" alt="" /></noscript>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <a href="index.html" class="nav-logo">
-    <img class="nav-logo-img" src="https://etrips.digitalgrowthtechnology.com/wp-content/uploads/2026/01/Eureka-Logo-1-02-scaled-e1769966688826.png" alt="Eureka Trips" onerror="this.style.display='none'">
+    <img class="nav-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips" onerror="this.onerror=null;this.src='assets/images/brand/eureka-logo.png';this.style.display='block'">
   </a>
     <div class="nav-pill">
     <a href="about-us.html">About Us</a>
-    <a href="index.html#trips">Our Trips <span class="nav-plus">+</span></a>
-    <a href="destinations.html">Destinations</a>
-    <a href="group-trip.html">Group Trip</a>
-    <a href="custom-trips.html">Build Your Adventure</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact-us.html">Contact Us</a>
+    <a href="destinations.html">Group Trips</a>
+    <a href="custom-trips.html">Private Tours</a>
+    <a href="blog.html">Blogs</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="contact-us.html">Contact us</a>
   </div>
 <div class="nav-right">
     <a href="https://www.facebook.com/profile.php?id=61550700038721" target="_blank" class="nav-soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
@@ -538,7 +570,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <div class="mob-overlay" id="mobOverlay" onclick="closeDrawer()"></div>
 <div class="mob-drawer" id="mobDrawer">
   <div class="mob-drawer-head">
-    <span style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#111">eureka! <em style="color:#02A9A2;font-style:italic">trips</em></span>
+    <img class="mob-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips">
     <button class="mob-close" onclick="closeDrawer()">✕</button>
   </div>
     <nav class="mob-links">
@@ -558,47 +590,41 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 
 <!-- BOOKING HERO -->
 <section class="bp-hero" id="home" style="padding:0">
-  <div class="bp-hero-img"><img fetchpriority="high" src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1920&q=85&auto=format&fm=webp&fit=crop" alt="Group of friends wearing life jackets celebrating on a beach"></div>
+  <div class="bp-hero-img"><img fetchpriority="high" id="bpHeroImg" src="" alt="Group of friends wearing life jackets celebrating on a beach"></div>
   <div class="bp-hero-ov"></div>
   <div class="bp-hero-content">
-    <h1 class="bp-hero-h1">Book With Eureka Trips</h1>
+    <h1 class="bp-hero-h1" id="bpHeroH1" data-ts="bp_hero_heading"></h1>
   </div>
 </section>
 
 <!-- BOOKING INTRO -->
 <section class="bp-intro">
-  <div class="container" style="max-width:960px">
-    <p class="bp-intro-txt">Yay! We're thrilled you'll be joining us on one of our epic trips!<br>Now let's get you booked.</p>
-    <div class="choose-grid">
-      <div class="ch fu">
-        <div class="ch-icon"><svg viewBox="0 0 80 80" fill="none" stroke="#FFA43B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="20" r="10"/><path d="M20 60c0-11.046 8.954-20 20-20s20 8.954 20 20"/><circle cx="20" cy="24" r="8"/><path d="M4 60c0-8.837 7.163-16 16-16"/><circle cx="60" cy="24" r="8"/><path d="M76 60c0-8.837-7.163-16-16-16"/></svg></div>
-        <div class="ch-ttl">Solo Travellers of Your Age</div>
-        <div class="ch-desc">Everyone on our trips <b>is aged 21&ndash;39 and 70% sign up alone</b>, meaning you'll be exploring with a crew around your age.</div>
+  <div class="container" style="max-width:1240px">
+    <p class="bp-intro-txt" id="bpIntroTxt" data-ts="bp_intro_text"></p>
+    <div class="bp-hiw-grid">
+      <div class="bp-hiw-step">
+        <div class="bp-hiw-icon bp-hiw-emoji" id="bpStep1Icon" aria-hidden="true">🌳</div>
+        <div class="bp-hiw-step-lbl">STEP 1</div>
+        <div class="bp-hiw-step-ttl" id="bpStep1Ttl" data-ts="bp_step1_title"></div>
+        <div class="bp-hiw-step-desc" id="bpStep1Desc" data-ts="bp_step1_desc"></div>
       </div>
-      <div class="ch fu d1">
-        <div class="ch-icon"><svg viewBox="0 0 80 80" fill="none" stroke="#FFA43B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 30l22-12 22 10 6 34-24-6-26 8z"/>
-          <path d="M40 18l4 44"/>
-          <path d="M22 34l16-6M23 42l16-5M24 50l16-5M48 30l16 6M49 38l16 6M50 46l16 6"/>
-          <g>
-            <path d="M26 4c7.2 0 13 5.7 13 12.8 0 9.6-13 20.7-13 20.7S13 26.4 13 16.8C13 9.7 18.8 4 26 4z" fill="#fff"/>
-            <path d="M26 4c7.2 0 13 5.7 13 12.8 0 9.6-13 20.7-13 20.7S13 26.4 13 16.8C13 9.7 18.8 4 26 4z"/>
-            <circle cx="26" cy="16" r="3.6"/>
-          </g>
-          <path d="M58 12l3 3M65 16l3 3M62 6l2 4" stroke-width="2"/>
-        </svg></div>
-        <div class="ch-ttl">No Planning Required</div>
-        <div class="ch-desc">We've done all the logistics planning and legwork. <b>Get yourself there and we take care of the rest.</b></div>
+      <div class="bp-hiw-step">
+        <div class="bp-hiw-icon" id="bpStep2Icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#02A9A2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5 9 4z"/><path d="M9 4v14M15 6.5v14"/></svg></div>
+        <div class="bp-hiw-step-lbl">STEP 2</div>
+        <div class="bp-hiw-step-ttl" id="bpStep2Ttl" data-ts="bp_step2_title"></div>
+        <div class="bp-hiw-step-desc" id="bpStep2Desc" data-ts="bp_step2_desc"></div>
       </div>
-      <div class="ch fu d2">
-        <div class="ch-icon"><svg viewBox="0 0 80 80" fill="none" stroke="#FFA43B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="36" y1="6" x2="36" y2="56"/><path d="M36 10L20 50h16z"/><path d="M36 16l18 34H36z"/><path d="M14 56h54"/><path d="M14 62h54"/></svg></div>
-        <div class="ch-ttl">Balanced Adventure</div>
-        <div class="ch-desc"><b>Jumping off the boats by day,</b> delicious dinners and clean, comfortable, centrally-located hotels by night.</div>
+      <div class="bp-hiw-step">
+        <div class="bp-hiw-icon" id="bpStep3Icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#02A9A2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 012-2h2a2 2 0 012 2v2"/><path d="M4 13h16"/></svg></div>
+        <div class="bp-hiw-step-lbl">STEP 3</div>
+        <div class="bp-hiw-step-ttl" id="bpStep3Ttl" data-ts="bp_step3_title"></div>
+        <div class="bp-hiw-step-desc" id="bpStep3Desc" data-ts="bp_step3_desc"></div>
       </div>
-      <div class="ch fu d3">
-        <div class="ch-icon"><svg viewBox="0 0 80 80" fill="none" stroke="#FFA43B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="46" r="24"/><path d="M18 46h48"/><path d="M42 22c-7.5 5.5-12 14.5-12 24s4.5 18.5 12 24"/><path d="M42 22c7.5 5.5 12 14.5 12 24s-4.5 18.5-12 24"/><path d="M28 28c4 5 11 6 18 3M28 64c4-5 11-6 18-3"/><path d="M10 22c0-7 6-13 14-13 0 9-6 15-14 13z" fill="#FFA43B" stroke="none"/><path d="M10 22c0-7 6-13 14-13 0 9-6 15-14 13z"/></svg></div>
-        <div class="ch-ttl">Live Local "Make a Difference"</div>
-        <div class="ch-desc">We do our part to travel sustainably and <b>support the local economy.</b></div>
+      <div class="bp-hiw-step">
+        <div class="bp-hiw-icon" id="bpStep4Icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#02A9A2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8 15c1 1.2 2.4 1.8 4 1.8s3-.6 4-1.8"/></svg></div>
+        <div class="bp-hiw-step-lbl">STEP 4</div>
+        <div class="bp-hiw-step-ttl" id="bpStep4Ttl" data-ts="bp_step4_title"></div>
+        <div class="bp-hiw-step-desc" id="bpStep4Desc" data-ts="bp_step4_desc"></div>
       </div>
     </div>
   </div>
@@ -608,9 +634,9 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <section class="bp-travel-sec">
   <div class="container bp-travel-grid">
     <div class="bp-travel-left">
-      <h2 class="bp-travel-h">Traveller information</h2>
+      <h2 class="bp-travel-h" id="bpTravelH" data-ts="bp_travel_heading"></h2>
       <div class="bp-form-card">
-        <div class="bp-form-label">🪪 <span>Traveller details as per passport</span></div>
+        <div class="bp-form-label">🪪 <span id="bpTravelLabel" data-ts="bp_travel_label"></span></div>
         <div class="bp-form-row">
           <input type="text" class="bp-input" placeholder="Full Name*">
           <input type="email" class="bp-input" placeholder="Email*">
@@ -628,7 +654,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 
     <div class="bp-travel-right">
       <div class="bp-photo-card">
-        <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=900&q=85&auto=format&fm=webp&fit=crop" alt="Group of friends waving on a beach beside limestone cliffs">
+        <img id="bpTravelImg" src="" alt="Group of friends waving on a beach beside limestone cliffs">
       </div>
     </div>
   </div>
@@ -636,14 +662,43 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 
 <!-- BOOK WITH CONFIDENCE -->
 <section class="cu-trust-sec">
-  <h2 class="cu-trust-h">Book with confidence</h2>
-  <div class="cu-trust-logos">
-    <div class="cu-trust-item">
-      <div class="cu-google-word"><span class="g1">G</span><span class="r1">o</span><span class="y1">o</span><span class="g2">g</span><span class="l1">l</span><span class="r2">e</span></div>
-      <div class="cu-google-rating">4.9 <span class="cu-stars">★★★★★</span></div>
-    </div>
-    <div class="cu-trust-item">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg/200px-Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg.png" alt="Tripadvisor" loading="lazy">
+  <h2 class="cu-trust-h" id="bpTrustH" data-ts="bp_trust_heading"></h2>
+  <div class="confidence-marquee" aria-label="Trusted travel and review logos">
+    <div class="confidence-track">
+      <div class="confidence-set">
+        <img class="confidence-logo logo-wide" src="assets/images/book-confidence/clean/google-reviews.png" alt="Google Reviews">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/tripadvisor.png" alt="Tripadvisor">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/ministry-tourism-india.png" alt="Ministry of Tourism">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/incredible-india.png" alt="Incredible India">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/iata.png" alt="IATA">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/dubai.png" alt="Dubai">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/germany.png" alt="Germany Simply Inspiring">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/visit-indonesia.png" alt="Visit Indonesia">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/vietnam.png" alt="Vietnam">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/jnto.png" alt="JNTO">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/love-philippines.png" alt="Love The Philippines">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/sri-lanka.png" alt="Sri Lanka">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/egypt.png" alt="Egypt">
+        <img class="confidence-logo logo-tall" src="assets/images/book-confidence/clean/espana.png" alt="Espana">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/russia.png" alt="Russia">
+      </div>
+      <div class="confidence-set" aria-hidden="true">
+        <img class="confidence-logo logo-wide" src="assets/images/book-confidence/clean/google-reviews.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/tripadvisor.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/ministry-tourism-india.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/incredible-india.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/iata.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/dubai.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/germany.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/visit-indonesia.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/vietnam.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/jnto.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/love-philippines.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/sri-lanka.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/egypt.png" alt="">
+        <img class="confidence-logo logo-tall" src="assets/images/book-confidence/clean/espana.png" alt="">
+        <img class="confidence-logo" src="assets/images/book-confidence/clean/russia.png" alt="">
+      </div>
     </div>
   </div>
 </section>
@@ -652,7 +707,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <section class="bp-passport-sec">
   <div class="container bp-passport-grid">
     <div class="bp-passport-left">
-      <h2 class="bp-passport-h">Your Passport To Good Stuff</h2>
+      <h2 class="bp-passport-h" id="bpPassportH" data-ts="bp_passport_heading"></h2>
       <div class="bp-form-card">
         <div class="bp-form-row">
           <input type="text" class="bp-input" id="pp_name" placeholder="Full Name*">
@@ -690,25 +745,31 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <section class="bp-hello-sec">
   <div class="container">
     <div class="bp-hello-card">
-      <h2 class="bp-hello-h">Say Hello To Your Next Trip</h2>
-      <p class="bp-hello-sub">Got a question? Want trip details? Or just feeling the itch to get away? Drop us a line</p>
+      <img class="bp-hello-bg" id="bpHelloImg" src="" alt="Friends walking along a scenic trail at sunset" loading="lazy">
+      <div class="bp-hello-ov"></div>
+      <div class="bp-hello-content">
+      <h2 class="bp-hello-h" id="bpHelloH" data-ts="bp_hello_heading"></h2>
+      <p class="bp-hello-sub" id="bpHelloSub" data-ts="bp_hello_subtext"></p>
       <div class="bp-hello-contact">
         <a href="mailto:hello@eurekatrips.com" class="bp-hello-item">✉️ hello@eurekatrips.com</a>
         <a href="tel:+919792496457" class="bp-hello-item">📱 +91 9792496457</a>
+      </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
+<!-- FOOTER WRAP — full-bleed photo + mission quote + footer -->
 <div class="footer-wrap">
-  <img class="footer-wrap-bg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80&auto=format&fm=webp&fit=crop" alt="Misty green mountain range over a bay" loading="lazy">
 
+
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <img class="ft-logo-img" src="https://etrips.digitalgrowthtechnology.com/wp-content/uploads/2026/01/Eureka-Logo-1-02-scaled-e1769966688826.png" alt="Eureka Trips" onerror="this.style.display='none'">
-        <p class="ft-mission" style="margin-top:1rem">Our mission is to inspire travel experiences that open your mind, ignite your curiosity, and broaden your horizons so you can discover your own &ldquo;Eureka moment&rdquo;</p>
+        <img class="ft-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips" onerror="this.onerror=null;this.src='assets/images/brand/eureka-logo.png';this.style.display='block'">
+        <p class="ft-mission" id="ftMission" data-ts="ft_mission">Our mission is to inspire travel experiences that open your mind, ignite your curiosity, and broaden your horizons so you can discover your own &ldquo;Eureka moment&rdquo;</p>
         <div class="ft-social">
           <a href="https://www.instagram.com/eureka.trips" target="_blank" class="fsb" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
           <a href="https://www.google.com/search?q=Eureka+Trips" target="_blank" class="fsb" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.8 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.1 6.8 29.3 5 24 5 13.5 5 5 13.5 5 24s8.5 19 19 19 19-8.5 19-19c0-1.3-.1-2.5-.4-3.9z"/></svg></a>
@@ -716,65 +777,214 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
       </div>
 
       <div>
-                <div class="ft-col-h">Company</div>
+                <div class="ft-col-h ft-col-h-toggle" onclick="toggleFooterCol(this)"><span id="ftCol1H" data-ts="ft_col1_heading">Company</span><svg class="ft-col-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
         <div class="ft-col-links">
-          <a href="about-us.html">About Us</a>
-          <a href="index.html#trips">Our Trips</a>
-          <a href="destinations.html">Destinations</a>
-          <a href="whats-included.html">What's Included</a>
-          <a href="index.html#reviews">Reviews</a>
-          <a href="blog.html">Blogs</a>
+          <a href="about-us.html" data-ts="ft_links">About Us</a>
+          <a href="index.html#trips" data-ts="ft_links">Our Trips</a>
+          <a href="destinations.html" data-ts="ft_links">Destinations</a>
+          <a href="whats-included.html" data-ts="ft_links">What's Included</a>
+          <a href="index.html#reviews" data-ts="ft_links">Reviews</a>
+          <a href="blog.html" data-ts="ft_links">Blogs</a>
         </div>
       </div>
 
       <div>
-                <div class="ft-col-h">Explore</div>
+                <div class="ft-col-h ft-col-h-toggle" onclick="toggleFooterCol(this)"><span id="ftCol2H" data-ts="ft_col2_heading">Explore</span><svg class="ft-col-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
         <div class="ft-col-links">
-          <a href="contact-us.html">Contact Us</a>
-          <a href="custom-trips.html">Adventure Planner</a>
-          <a href="group-trip.html">Group Trip</a>
-          <a href="about-us.html#faqs">FAQ</a>
-          <a href="booking-page.html">Book Your Trip</a>
+          <a href="contact-us.html" data-ts="ft_links">Contact Us</a>
+          <a href="custom-trips.html" data-ts="ft_links">Adventure Planner</a>
+          <a href="group-trip.html" data-ts="ft_links">Group Trip</a>
+          <a href="about-us.html#faqs" data-ts="ft_links">FAQ</a>
+          <a href="booking-page.html" data-ts="ft_links">Book Your Trip</a>
         </div>
       </div>
 
       <div>
-        <div class="ft-col-h">Contact Information</div>
+        <div class="ft-col-h"><span id="ftCol3H" data-ts="ft_col3_heading">Contact Information</span></div>
         <div class="ft-contact-item">
           <div class="ft-contact-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-          <div><div class="ft-contact-lbl">Phone Number</div><div class="ft-contact-val">+91 9792496457</div></div>
+          <div><div class="ft-contact-lbl" data-ts="ft_contact_info">Phone Number</div><div class="ft-contact-val" data-ts="ft_contact_info">+91 9792496457</div></div>
         </div>
         <div class="ft-contact-item">
           <div class="ft-contact-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="M4 6l8 7 8-7"/></svg></div>
-          <div><div class="ft-contact-lbl">Email Address</div><div class="ft-contact-val">hello@eurekatrips.com</div></div>
+          <div><div class="ft-contact-lbl" data-ts="ft_contact_info">Email Address</div><div class="ft-contact-val" data-ts="ft_contact_info">hello@eurekatrips.com</div></div>
         </div>
       </div>
     </div>
 
-    <div class="ft-badges">
-      <img class="ft-badge" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg/200px-Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg.png" alt="Tripadvisor 5.0 stars" loading="lazy">
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">100% Carbon Neutral Tours</span>
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">#SmallChange Sustainable Travel</span>
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">Google 4.9 ★★★★★</span>
-    </div>
-
-    <div class="ft-pay-row">
-      <span style="color:#fff;font-size:12px;font-weight:700;opacity:.85">We accept:</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">MasterCard</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">VISA</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">American Express</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">G Pay</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">Apple Pay</span>
+    <!-- Bottom row: payment methods (left) + certification badges (right) -->
+    <div class="ft-bottom-row">
+      <!-- Payment methods — populated entirely by applyPaymentLogos() from Supabase -->
+      <div class="ft-pay-row">
+        <div id="ftPayLogos" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap"></div>
+      </div>
+      <!-- Certification badges — populated entirely by applyTrustBadges() from Supabase -->
+      <div class="ft-badges" id="ftBadges"></div>
     </div>
 
     <div class="footer-btm">
-      <span class="ft-copy">&copy; 2026 Eureka Trips. All rights reserved.</span>
-            <div class="ft-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></div>
+      <span class="ft-copy" id="ftCopy" data-ts="ft_copyright">&copy; 2026 Eureka Trips. All rights reserved.</span>
+            <div class="ft-legal"><a href="privacy-policy.html" data-ts="ft_legal_links">Privacy Policy</a><a href="terms-conditions.html" data-ts="ft_legal_links">Terms &amp; Conditions</a></div>
     </div>
   </footer>
 </div>
 
 <script>
+var SB_URL = 'https://caigrloiymgfxubzprbg.supabase.co/rest/v1';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhaWdybG9peW1nZnh1YnpwcmJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzOTM1MjksImV4cCI6MjA5ODk2OTUyOX0.zA5Q1kAAk66fgX_Ertnrbb4TJmM5yPE71zy-alK-yqE';
+async function sbGet(table, query) {
+  try {
+    var r = await fetch(SB_URL + '/' + table + '?' + (query || ''), {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+    });
+    if (!r.ok) return [];
+    var data = await r.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) { console.error('Supabase fetch error [' + table + ']', e); return []; }
+}
+async function sbSettings() {
+  var rows = await sbGet('settings', '');
+  var s = {};
+  rows.forEach(function(r) { s[r.key] = r.value; });
+  return s;
+}
+
+/* ── GENERIC TYPOGRAPHY ENGINE ─────────────────────────────────────────
+   Now powered by the shared TypographyEngine (typography-engine.js) — the
+   exact same code the admin panel uses to preview these styles live, so
+   the two can never silently drift apart again. These are thin aliases so
+   every existing call site below (applyElementTypography,
+   applyAllTaggedTypography, CURRENT_SETTINGS, isMobileViewport, etc.)
+   keeps working unchanged. */
+var CURRENT_SETTINGS = {};
+async function loadTypographyStylesFrontend() { return TypographyEngine.loadStyles(); }
+
+async function applyPaymentLogos() {
+  var rows = await sbGet('payment_logos', 'active=eq.true&order=sort_order.asc');
+  rows = rows.filter(function(r) { return r.image_url; });
+  var wrap = document.getElementById('ftPayLogos');
+  if (!wrap || !rows.length) return;
+  wrap.innerHTML = rows.map(function(r) {
+    return '<img class="ft-pay" src="' + esc(r.image_url) + '" alt="' + esc(r.name || 'Payment method') + '" loading="lazy">';
+  }).join('');
+}
+
+function shuffleConfidenceLogos() {
+  document.querySelectorAll('.confidence-track').forEach(function(track) {
+    if (track.dataset.shuffled === 'true') return;
+    var sets = track.querySelectorAll('.confidence-set');
+    if (!sets.length) return;
+    var logos = Array.prototype.slice.call(sets[0].querySelectorAll('img.confidence-logo'));
+    if (logos.length < 2) return;
+    for (var i = logos.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = logos[i];
+      logos[i] = logos[j];
+      logos[j] = tmp;
+    }
+    sets[0].innerHTML = '';
+    logos.forEach(function(logo) { sets[0].appendChild(logo); });
+    for (var s = 1; s < sets.length; s++) {
+      sets[s].innerHTML = '';
+      logos.forEach(function(logo) {
+        var clone = logo.cloneNode(true);
+        clone.alt = '';
+        sets[s].appendChild(clone);
+      });
+    }
+    track.dataset.shuffled = 'true';
+  });
+}
+
+async function applyTrustBadges() {
+  var rows = await sbGet('trust_badges', 'active=eq.true&order=sort_order.asc');
+  rows = rows.filter(function(r) { return r.image_url; });
+  var wrap = document.getElementById('ftBadges');
+  if (!wrap || !rows.length) return;
+  wrap.innerHTML = rows.map(function(r) {
+    var img = '<img class="ft-badge" src="' + esc(r.image_url) + '" alt="' + esc(r.name || 'Trust badge') + '" loading="lazy">';
+    return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + img + '</a>' : img;
+  }).join('');
+}
+
+function toggleFooterCol(el) {
+  el.classList.toggle('open');
+  var links = el.nextElementSibling;
+  if (links) links.classList.toggle('open');
+}
+function isMobileViewport() { return TypographyEngine.isMobileViewport(); }
+function applyElementTypography(el) {
+  TypographyEngine.setCurrentSettings(CURRENT_SETTINGS);
+  return TypographyEngine.applyTagged(el);
+}
+function applyAllTaggedTypography() {
+  TypographyEngine.setCurrentSettings(CURRENT_SETTINGS);
+  TypographyEngine.applyAllTagged();
+  if (window.location.search.indexOf('ts_debug=1') !== -1) TypographyEngine.debug();
+}
+(function() {
+  var lastIsMobile = isMobileViewport();
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      var nowMobile = isMobileViewport();
+      if (nowMobile !== lastIsMobile) { lastIsMobile = nowMobile; applyAllTaggedTypography(); }
+    }, 150);
+  });
+})();
+function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function stripOuterParagraph(html) {
+  var m = html.match(/^<p>([\s\S]*)<\/p>\s*$/i);
+  return m ? m[1] : html;
+}
+function setText(id, val) { if (!val) return; var el = document.getElementById(id); if (el) { el.innerHTML = stripOuterParagraph(val); applyElementTypography(el); } }
+function setAttr(id, attr, val) { if (!val) return; var el = document.getElementById(id); if (el) el.setAttribute(attr, val); }
+
+async function loadBookingPageFooterTypography() {
+  var s = await sbSettings();
+  CURRENT_SETTINGS = s;
+  await loadTypographyStylesFrontend();
+  shuffleConfidenceLogos();
+  applyPaymentLogos();
+  applyTrustBadges();
+
+  setText('bpHeroH1', s.bp_hero_heading);
+  setAttr('bpHeroImg', 'src', s.bp_hero_image);
+  setText('bpIntroTxt', s.bp_intro_text);
+  setText('bpStep1Ttl', s.bp_step1_title);
+  setText('bpStep1Desc', s.bp_step1_desc);
+  setText('bpStep2Ttl', s.bp_step2_title);
+  setText('bpStep2Desc', s.bp_step2_desc);
+  setText('bpStep3Ttl', s.bp_step3_title);
+  setText('bpStep3Desc', s.bp_step3_desc);
+  setText('bpStep4Ttl', s.bp_step4_title);
+  setText('bpStep4Desc', s.bp_step4_desc);
+  [1, 2, 3, 4].forEach(function(n) {
+    var iconUrl = s['bp_step' + n + '_icon'];
+    if (iconUrl) {
+      var iconEl = document.getElementById('bpStep' + n + 'Icon');
+      if (iconEl) iconEl.innerHTML = '<img src="' + esc(iconUrl) + '" alt="" loading="lazy" decoding="async">';
+    }
+  });
+  setText('bpTravelH', s.bp_travel_heading);
+  setText('bpTravelLabel', s.bp_travel_label);
+  setAttr('bpTravelImg', 'src', s.bp_travel_image);
+  setText('bpTrustH', s.bp_trust_heading);
+  setText('bpPassportH', s.bp_passport_heading);
+  setText('bpHelloH', s.bp_hello_heading);
+  setText('bpHelloSub', s.bp_hello_subtext);
+  setAttr('bpHelloImg', 'src', s.bp_hello_image);
+
+  setText('ftMission', s.ft_mission);
+  setText('ftCol1H', s.ft_col1_heading);
+  setText('ftCol2H', s.ft_col2_heading);
+  setText('ftCol3H', s.ft_col3_heading);
+  setText('ftCopy', s.ft_copyright);
+  applyAllTaggedTypography();
+}
+loadBookingPageFooterTypography();
+
 function openWA(msg){window.open('https://wa.me/919792496457?text='+encodeURIComponent(msg),'_blank');}
 
 function submitContactForm(){
@@ -790,6 +1000,7 @@ function submitContactForm(){
     (t?'\nTrip: '+t:'')+
     (s?'\nSpots to reserve: '+s:'')+
     '\n\nCould you share more details and available dates?';
+  window.eurekaTrack && window.eurekaTrack.lead({source:'contact_form',user_data:{name:n,email:e,phone:p}});
   window.open('https://wa.me/919792496457?text='+encodeURIComponent(msg),'_blank');
 }
 
@@ -807,20 +1018,15 @@ function submitPassportForm(){
     (e?'\nEmail: '+e:'')+
     (d?'\nWhere I\'d like to go: '+d:'')+
     (m?'\nMessage: '+m:'');
+  window.eurekaTrack && window.eurekaTrack.lead({source:'contact_form',user_data:{name:n,email:e,phone:p}});
   window.open('https://wa.me/919792496457?text='+encodeURIComponent(msg),'_blank');
 }
 function closeDrawer(){document.getElementById('hbg').classList.remove('open');document.getElementById('mobDrawer').classList.remove('open');document.getElementById('mobOverlay').classList.remove('show');document.body.style.overflow='';}
 
-var lastScroll=0;
-window.addEventListener('scroll',function(){
-  var nb=document.getElementById('navbar');
-  var hero=document.getElementById('home');
-  var s=window.scrollY;
-  var solidThreshold=hero?hero.offsetHeight-100:window.innerHeight-100;
-  if(s>lastScroll && s>80){nb.classList.add('hide');}else{nb.classList.remove('hide');}
-  nb.classList.toggle('solid', s>solidThreshold);
-  lastScroll=s;
-},{passive:true});
+/*
+Navbar solid/hide scroll behavior disabled per design request.
+Original scroll handler is commented out so the white sticky header does not appear.
+*/
 
 function initObs(){
   var o=new IntersectionObserver(function(entries){
@@ -896,5 +1102,6 @@ window.addEventListener('scroll',function(){
   tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('href')==='#'+current); });
 },{passive:true});
 </script>
+  <script src="footer-enhancements.js?v=20260917-1" defer></script>
 </body>
 </html>

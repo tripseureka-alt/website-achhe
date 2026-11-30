@@ -14,8 +14,20 @@
 <style>
   @import url('https://fonts.cdnfonts.com/css/apfel-grotesk');
   @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
   @font-face{font-family:'Apfel Grotesk';font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Apfel Grotesk';font-weight:500;font-style:normal;font-display:swap}
+/* ── MOBILE FOOTER ACCORDION — Company & Explore collapse to tap-to-expand ──
+   Desktop default: chevron hidden, no collapse behavior — the link lists
+   just render normally as before, exactly as on every other page. ── */
+.ft-col-chev{display:none}
+@media(max-width:768px){
+  .ft-col-h-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+  .ft-col-chev{display:block;width:16px;height:16px;flex-shrink:0;transition:transform .25s ease}
+  .ft-col-h-toggle.open .ft-col-chev{transform:rotate(180deg)}
+  .ft-col-h-toggle ~ .ft-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease;margin-bottom:0}
+  .ft-col-h-toggle.open ~ .ft-col-links{max-height:400px;margin-top:.75rem}
+}
 </style>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap"></noscript>
@@ -54,13 +66,14 @@ img{display:block;max-width:100%}
   --r:8px;--r2:16px;--r3:24px;
   --serif:'Playfair Display',Georgia,serif;
   --sans:'Apfel Grotesk','Poppins',system-ui,sans-serif;
+  --about-title-byline-gap:.35rem;
 }
 
 /* ─────────────────────────────────────────
    NAVBAR
 ───────────────────────────────────────── */
 .navbar{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
+  position:absolute;top:0;left:0;right:0;z-index:1000;
   height:84px;
   background:transparent;
   display:flex;align-items:center;
@@ -73,40 +86,36 @@ img{display:block;max-width:100%}
   background:#fff;height:70px;border-bottom:1px solid #e5e7eb;box-shadow:0 1px 12px rgba(0,0,0,.06);
 }
 .nav-logo{flex-shrink:0;text-decoration:none}
-.nav-logo-img{height:76px;width:auto;object-fit:contain;flex-shrink:0;display:block;transition:height .3s}
-.navbar.solid .nav-logo-img{height:60px}
-.nav-pill{
-  display:flex;align-items:center;justify-content:center;
-  gap:clamp(1rem,2vw,2rem);
-  flex:1;
-  background:rgba(40,50,55,.45);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1.5px solid rgba(255,255,255,.55);
-  border-radius:50px;
-  padding:.75rem clamp(1.5rem,3vw,2.5rem);
-  max-width:760px;margin:0 auto;
-  transition:background .3s,border-color .3s,backdrop-filter .3s;
-}
-.navbar.solid .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;padding:.5rem 0}
-.nav-pill a{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;text-decoration:none;transition:color .2s;letter-spacing:.1px;display:flex;align-items:center;gap:4px}
-.nav-pill a:hover{color:#02A9A2}
-.nav-pill a.active{color:#02A9A2}
+.nav-logo-img{height:82px;width:auto;object-fit:contain;flex-shrink:0;display:block;transition:height .3s}
+.navbar.solid .nav-logo-img{height:66px}
+.nav-pill{display:flex;align-items:center;justify-content:center;gap:clamp(1.1rem,1.8vw,2.15rem);position:absolute;left:50%;transform:translateX(-50%);width:fit-content;min-width:0;flex:none;background:linear-gradient(90deg,rgba(114,106,94,.62),rgba(76,88,101,.62));backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 28px rgba(0,0,0,.18);border-radius:50px;padding:.72rem clamp(1.8rem,2.8vw,3rem);max-width:calc(100vw - 520px);margin:0;transition:background .3s,border-color .3s,backdrop-filter .3s,box-shadow .3s}
+.navbar.solid .nav-pill{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:.5rem 0}
+.nav-pill a{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;text-decoration:none;position:relative;padding:.25rem 0;transition:opacity .2s;letter-spacing:.1px;display:flex;align-items:center;gap:4px}
+.nav-pill a::after{content:"";position:absolute;left:50%;bottom:-5px;width:100%;height:2px;background:currentColor;border-radius:999px;opacity:0;transform:translateX(-50%) scaleX(0);transform-origin:center;transition:transform .24s ease,opacity .18s ease}
+.nav-pill a:hover{color:#fff}
+.nav-pill a.active{color:#fff}
 .navbar.solid .nav-pill a{color:#6B7575}
-.navbar.solid .nav-pill a:hover{color:#02A9A2}
-.navbar.solid .nav-pill a.active{color:#02A9A2}
+.nav-pill a:hover::after{opacity:1;transform:translateX(-50%) scaleX(1)}
+
+.navbar.solid .nav-pill a:hover{color:#6B7575}
+
 .nav-plus{font-size:16px;font-weight:400;opacity:.7}
-.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.nav-soc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;transition:all .25s;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+.nav-soc{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;transition:all .25s;flex-shrink:0}
 .nav-soc:hover{background:rgba(0,0,0,.55)}
-.nav-soc svg{width:16px;height:16px;fill:currentColor}
+.nav-soc svg{width:15px;height:15px;fill:currentColor}
 .navbar.solid .nav-soc{background:#fff;border-color:#e5e7eb;color:#6B7575}
 .navbar.solid .nav-soc:hover{background:#f3f4f6}
+.nav-soc-brand{background:#fff;border-color:#e5e7eb}
+.nav-soc-brand:hover{background:#f3f4f6}
+.nav-soc-brand svg{fill:none}
 .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0}
 .hbg span{display:block;width:22px;height:2px;background:#fff;border-radius:1px;transition:all .28s}
 .navbar.solid .hbg span{background:#111}
 .hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hbg.open span:nth-child(2){opacity:0}
 .hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:1024px){.nav-pill,.nav-soc{display:none}.hbg{display:flex}}
 
 /* Mobile drawer */
 .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -128,11 +137,16 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
 .ey-line{width:28px;height:2px;background:var(--teal);border-radius:1px}
 .ey-txt{font-size:11px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--teal)}
-.sec-h{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(30px,4.2vw,52px);color:#111;font-weight:700;line-height:1.14;letter-spacing:0.2px;margin-bottom:.75rem}
+.sec-h{font-family:'Poppins',sans-serif;font-size:42px;color:#3A3B3B;font-weight:600;line-height:1.15;letter-spacing:-1px;margin-bottom:.75rem}
+.ih-styled{font-weight:400}
+.ih-teal,.ih-orange{font-family:'Caveat',cursive;font-weight:700;font-size:1.25em;line-height:1.2}
+.ih-teal{color:#027A74}
+.ih-orange{color:#FFA43B}
+.ih-amp{font-family:'Apfel Grotesk','Poppins',sans-serif;font-weight:700;color:#111}
 .sec-h em{color:var(--teal);font-style:italic;font-family:var(--serif);font-weight:400}
-.sec-p{font-family:'Poppins',sans-serif;font-size:16px;color:#3A3B3B;line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:560px}
+.sec-p{font-family:'Poppins',sans-serif;font-size:15px;color:#3A3B3B;line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:560px}
 .center{text-align:center;margin-left:auto;margin-right:auto}
-.fu{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.fu{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out;will-change:opacity,transform}
 .fu.in{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.32s}.d4{transition-delay:.44s}.d5{transition-delay:.56s}
 
@@ -140,57 +154,106 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
    ABOUT HERO — coded (own photo), matches reference layout
 ───────────────────────────────────────── */
 .ab-hero{height:80vh;min-height:560px;max-height:860px;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--dark)}
+@media(max-width:768px){
+  .ab-hero{height:56vh;min-height:392px;max-height:602px}
+}
 .ab-hero-img{position:absolute;inset:0}
 .ab-hero-img img{width:100%;height:100%;object-fit:cover;display:block;animation:kz 16s ease-in-out infinite alternate}
 @keyframes kz{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-.ab-hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.5) 100%)}
+.ab-hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.6) 100%)}
 .ab-hero-content{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:0 1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ab-hero-h1{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(32px,5.2vw,52px);color:#fff;line-height:1.15;font-weight:700;letter-spacing:0.2px;margin-bottom:.85rem}
-.ab-hero-sub{font-family:'Poppins',sans-serif;font-size:clamp(14px,1.3vw,17px);color:#fff;max-width:520px;line-height:1.5;letter-spacing:-0.2px;font-weight:400;margin:0 auto;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ab-hero-h1{font-family:'Outfit','Poppins',sans-serif;font-size:60px;color:#FFFFFF;line-height:1.15;font-weight:600;font-style:normal;letter-spacing:0.2px;margin-bottom:var(--about-title-byline-gap)}
+.ab-hero-sub{font-family:'Poppins',sans-serif;font-size:18px;color:#FFFFFF;font-style:normal;max-width:min(900px,calc(100vw - 48px));line-height:1.5;letter-spacing:-0.2px;font-weight:400;margin:0 auto;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+@media(min-width:769px){.ab-hero-sub{white-space:nowrap}}
 
 /* Teal pill tab bar — same look/colors as the reference, own layout */
-.ab-tabs{background:#027A74}
+.ab-tabs{background:#027A74;position:sticky;top:0;z-index:1001}
 .ab-tabs-in{max-width:1280px;margin:0 auto;padding:1.1rem clamp(1.25rem,4vw,3rem);display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
-.ab-tab{padding:.85rem 1.75rem;border-radius:50px;font-family:'Proxima Nova','Poppins',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;background:#fff;color:#111;transition:all .22s}
+.ab-tab{padding:.7rem 1.75rem;border-radius:50px;font-family:'Poppins','Poppins',sans-serif;font-size:14px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;background:#fff;color:#3A3B3B;transition:all .22s}
 .ab-tab:hover{background:#eafaf8}
 .ab-tab.active{background:#eafaf8}
 .ab-tab-cta{background:#FFA43B;color:#fff}
 .ab-tab-cta:hover{background:#F28C13}
+
+/* "Jump to..." dropdown — mobile-only replacement for the pill row above,
+   which gets cramped wrapping into an uneven grid on narrow screens. */
+.ab-tabs-select-wrap{display:none}
+.ab-tabs-select{
+  width:100%;max-width:480px;margin:0 auto;display:block;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A3B3B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 1rem center/16px 16px;
+  color:#3A3B3B;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:.3px;text-transform:uppercase;
+  border:none;border-radius:50px;padding:.85rem 2.75rem .85rem 1.5rem;
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  cursor:pointer;
+}
+@media(max-width:768px){
+  .ab-tabs{padding:8px 20px;background:var(--teal-d)}
+  .ab-tabs-in{display:none}
+  .ab-tabs-select-wrap{display:block;width:100%}
+  .ab-tabs-select{
+    max-width:none;margin:0;border-radius:5px;
+    min-height:36px;padding:.6rem 2.5rem .6rem 1rem;
+    font-size:11px;line-height:1.1;
+    background-position:right .9rem center;background-size:14px 14px;
+  }
+}
 
 /* ─────────────────────────────────────────
    INTRO STATEMENT + 4 ICON CARDS
 ───────────────────────────────────────── */
 .ab-intro{background:var(--white);padding-top:1.25rem}
 .ab-intro-txt{max-width:760px;margin:0 auto 3rem;text-align:center}
-.ab-icon-grid{display:flex;gap:1.5rem;align-items:flex-start}
+.ab-icon-grid{display:flex;gap:1.5rem;align-items:stretch}
 .ic-card{
   flex:1;min-width:0;
   background:linear-gradient(155deg,#0B8A83,#027A74 60%);
   border-radius:22px;padding:2.75rem 1.75rem;
   transition:all .35s cubic-bezier(.22,1,.36,1);
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:.9rem;
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.9rem;
   box-shadow:0 14px 34px rgba(2,122,116,.28);
   position:relative;overflow:hidden;
 }
 .ic-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(2,122,116,.4)}
-.ic-badge{width:56px;height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:.25rem}
+.ic-badge{width:56px;height:56px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:.25rem}
 .ic-badge svg{width:100%;height:100%;stroke:#fff;fill:none;stroke-width:1.4}
-.ic-ttl{font-family:'Outfit','Poppins',sans-serif;font-size:19px;font-weight:600;color:#fff;line-height:1.3;letter-spacing:normal}
-.ic-desc{font-family:'Poppins',sans-serif;font-size:14px;color:rgba(255,255,255,.82);line-height:1.5;letter-spacing:-0.2px;font-weight:400}
+.ic-badge img{width:56px;height:56px;object-fit:contain;display:block}
+.ic-ttl{font-family:'Outfit','Poppins',sans-serif;font-size:24px;font-weight:600;color:#fff;line-height:1.2;letter-spacing:normal}
+.ic-desc{text-align:left;font-family:'Poppins',sans-serif;font-size:15px;color:#FFFFFF;line-height:1.5;letter-spacing:-0.2px;font-weight:400}
 
-/* Belief statement row — text + staggered photo grid */
-.ab-belief-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;margin-bottom:clamp(3rem,6vw,5rem)}
+/* Belief statement row — rotating sticker-style cutout photos + italic pull-quote */
+.ab-belief-row{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:center;
+  margin-bottom:clamp(3rem,6vw,5rem);
+  background:#F7F1E8;border-radius:28px;
+  padding:clamp(2.5rem,5vw,4.5rem) clamp(2rem,4vw,3.5rem);
+}
+.ab-belief-stickers{position:relative;display:flex;align-items:center;justify-content:center;gap:1.25rem;min-height:320px}
+.ab-sticker{flex-shrink:0;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18));transition:transform .3s ease}
+.ab-sticker img{display:block;max-width:100%;height:auto;max-height:340px;width:auto;transition:opacity .3s ease;will-change:opacity}
+.ab-sticker1{transform:rotate(-6deg);z-index:2}
+.ab-sticker2{transform:rotate(4deg) translateY(18px);z-index:1}
+.ab-sticker:hover{transform:scale(1.04) rotate(0deg)}
+.ab-sticker.is-empty{display:none}
+.ab-belief-quote-wrap{text-align:center}
+.ab-belief-quote{
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(24px,2.6vw,34px);line-height:1.5;color:#1c1c1c;
+  max-width:620px;margin:0 auto;
+}
+.ab-belief-quote em{font-style:italic;font-family:'Playfair Display',Georgia,serif}
+
 .ab-belief-txt .sec-h{text-align:left;margin-bottom:1.25rem}
 .ab-belief-txt .sec-p{text-align:left;max-width:520px}
-.ab-photo-grid{position:relative;height:clamp(360px,40vw,500px);width:100%;max-width:520px;margin-left:auto}
-.gc{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.16);transition:transform .3s ease,box-shadow .3s}
-.gc:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(0,0,0,.22);z-index:50!important}
+.gc{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.14);transition:transform .3s ease,box-shadow .3s}
+.gc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.2);z-index:5}
 .gc img{width:100%;height:100%;object-fit:cover;display:block}
-.gc1{left:22.9%;top:7.1%;width:30.2%;height:32.7%;z-index:1}
-.gc2{left:55.2%;top:15.3%;width:31.25%;height:45.9%;z-index:2}
-.gc3{left:41.7%;top:42.9%;width:43.75%;height:36.7%;z-index:5}
-.gc4{left:12.5%;top:59.2%;width:37.5%;height:40.8%;z-index:1}
-.gc5{left:57.3%;top:72.4%;width:42.7%;height:27.6%;z-index:3}
+
+@media(max-width:860px){
+  .ab-belief-row{grid-template-columns:1fr}
+  .ab-belief-stickers{min-height:220px}
+  .ab-sticker img{max-height:200px}
+}
 
 /* ─────────────────────────────────────────
    ALTERNATING FEATURE BLOCKS
@@ -199,24 +262,25 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
    MORE ABOUT EUREKA TRIPS — icon grid, 2x2
 ───────────────────────────────────────── */
 .ab-more{background:#F1F9F9}
-.ma-title{text-align:center;font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(30px,4vw,42px);font-weight:700;color:#111;letter-spacing:0.2px;margin-bottom:clamp(2.5rem,5vw,4rem)}
-.ma-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,5rem) clamp(2rem,5vw,4rem)}
+.ma-title{text-align:center;font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.ma-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3rem) clamp(2rem,5vw,4rem)}
 .ma-item{text-align:center;display:flex;flex-direction:column;align-items:center}
-.ma-badge{width:88px;height:88px;border-radius:20px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.ma-badge{width:88px;height:88px;border-radius:20px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;overflow:hidden}
+.ma-badge img{width:100%;height:100%;object-fit:cover}
 .ma-badge svg{width:36px;height:36px;stroke:var(--dark);fill:none;stroke-width:1.5}
-.ma-item h3{font-family:'Outfit','Poppins',sans-serif;font-size:clamp(23px,3vw,29px);font-weight:600;color:var(--dark);margin-bottom:1rem;letter-spacing:normal}
-.ma-item p{font-family:'Poppins',sans-serif;font-size:15px;color:var(--body);line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:520px;margin:0 auto .9rem}
+.ma-item h3{font-family:'Poppins',sans-serif;font-size:36px;font-weight:600;font-style:normal;letter-spacing:0.2px;color:#3A3B3B;margin-bottom:1rem}
+.ma-item p{text-align:center;font-family:'Poppins',sans-serif;font-size:15px;color:#3A3B3B;line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:520px;margin:0 auto .9rem}
 
 /* ─────────────────────────────────────────
    GALLERY STRIP
 ───────────────────────────────────────── */
 .ab-gallery{background:var(--white)}
-.gal-title{text-align:center;font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(30px,4vw,42px);font-weight:700;color:#111;letter-spacing:0.2px;margin-bottom:.85rem}
-.gal-sub{text-align:center;font-family:'Poppins',sans-serif;font-size:15px;color:var(--body);line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:640px;margin:0 auto clamp(2rem,4vw,3rem)}
+.gal-title{text-align:center;font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:var(--about-title-byline-gap)}
+.gal-sub{text-align:center;font-family:'Poppins',sans-serif;font-size:16px;color:#454A4A;line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:640px;margin:0 auto clamp(2rem,4vw,3rem)}
 .ab-gallery{background:var(--white)}
-.gal-scrolldrive{position:relative;height:240vh}
-.gal-drag-wrap{position:sticky;top:100px;height:clamp(420px,55vw,620px);overflow:hidden;border-radius:var(--r3);background:#F1F9F9}
-.gal-canvas{position:absolute;top:0;left:0;width:1600px;height:900px;will-change:transform}
+.gal-scrolldrive{position:relative}
+.gal-drag-wrap{position:relative;height:clamp(420px,55vw,620px);overflow:hidden;border-radius:var(--r3);background:#F1F9F9}
+.gal-canvas{position:absolute;top:0;left:0;width:1880px;height:900px;will-change:transform}
 .gal-photo{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.16);pointer-events:none}
 .gal-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .gal-hint{position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);padding:.6rem 1.1rem;border-radius:50px;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;color:var(--dark);box-shadow:var(--sh2);pointer-events:none;opacity:1;transition:opacity .5s}
@@ -230,45 +294,72 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
    WHY EUREKA — 4 value cards
 ───────────────────────────────────────── */
 .ab-why{background:#fff}
-.why-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,5vw,4rem);align-items:center}
-.why-txt h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(28px,3.4vw,38px);font-weight:700;color:var(--dark);margin-bottom:1.1rem;letter-spacing:0.2px}
-.why-txt p{font-family:'Poppins',sans-serif;font-size:15px;color:var(--body);line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:400px}
+.why-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,5vw,4rem);align-items:start}
+.why-txt h2{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:var(--about-title-byline-gap)}
+.why-txt p{font-family:'Poppins',sans-serif;font-size:16px;color:#454A4A;line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:400px}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
-.wv-card{background:#027A74;border-radius:var(--r2);padding:2.25rem 1.75rem;transition:all .3s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px}
+.why-arrows,.why-dots{display:none}
+.wv-card{background:#027A74;border-radius:var(--r2);padding:2.25rem 1.75rem;transition:all .3s;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:280px}
 .wv-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(2,122,116,.35)}
-.wv-head{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1rem}
+.wv-head{display:flex;align-items:center;justify-content:flex-start;gap:.6rem;margin-bottom:1rem}
 .wv-head svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.6;flex-shrink:0}
-.wv-ttl{font-family:'Outfit','Poppins',sans-serif;font-size:19px;font-weight:600;color:#fff;letter-spacing:normal}
-.wv-desc{font-family:'Poppins',sans-serif;font-size:14px;line-height:1.5;letter-spacing:-0.2px;color:rgba(255,255,255,.85);font-weight:400;max-width:260px}
+.wv-head img{width:34px;height:34px;object-fit:contain;display:block;flex-shrink:0}
+.wv-ttl{font-family:'Outfit','Poppins',sans-serif;font-size:26px;font-weight:600;color:#fff;letter-spacing:normal}
+.wv-desc{font-family:'Poppins',sans-serif;font-size:15px;line-height:1.5;letter-spacing:-0.2px;color:#FFFFFF;font-weight:400;width:100%;max-width:none}
 
 /* ─────────────────────────────────────────
    OUR STORY
 ───────────────────────────────────────── */
-.ab-story{background:#E8F8F8}
-.story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,5vw,5rem);align-items:center}
-.story-img{border-radius:var(--r3);overflow:hidden;aspect-ratio:5/4.5;box-shadow:var(--sh2)}
+.ab-story{background:#fff;padding:clamp(2rem,4vw,3.75rem) clamp(1.25rem,4vw,3rem)}
+.story-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);grid-template-areas:"text image";gap:clamp(2rem,4vw,4rem);align-items:stretch;max-width:1280px;margin:0 auto;padding:clamp(1.75rem,3vw,2.75rem);background:#E8F8F8;border:1.5px solid rgba(2,122,116,.42);border-radius:22px;box-shadow:0 20px 55px rgba(2,122,116,.12)}
+.story-img{grid-area:image;border-radius:18px;overflow:hidden;aspect-ratio:1/1;box-shadow:none;align-self:center}
 .story-img img{width:100%;height:100%;object-fit:cover}
-.story-txt h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(28px,3.4vw,38px);font-weight:700;color:var(--dark);margin-bottom:1.25rem;letter-spacing:0.2px}
-.story-txt p{font-family:'Poppins',sans-serif;font-size:15px;color:var(--body);line-height:1.5;letter-spacing:-0.2px;font-weight:400;margin-bottom:1.1rem}
+.story-txt{grid-area:text;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.story-txt h2{order:1;margin:0 0 1.25rem;font-family:'Poppins',sans-serif;font-size:clamp(30px,2.25vw,38px);font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15}
+.story-h-line1{display:block;font:inherit;color:inherit;letter-spacing:inherit;max-width:none;white-space:nowrap}
+.story-h-line2{display:block;font-family:'Holiday','Caveat',cursive;font-size:1.05em;font-weight:400;color:#00897B;line-height:1.05;margin-top:.45rem}
+.story-body-wrap{order:2;max-width:680px}
+.story-txt p{text-align:start;font-family:'Poppins',sans-serif!important;font-size:16px!important;color:#202B2B!important;line-height:1.55!important;letter-spacing:0!important;font-weight:400!important;margin-bottom:.85rem}
+.story-body-wrap > span,.story-body-wrap p{font-weight:400!important}
+.story-body-wrap p:nth-of-type(1),.story-body-wrap p:nth-of-type(2){font-weight:700!important}
+.story-body-wrap strong,.story-body-wrap strong *{font-weight:700!important}
+.story-body-wrap em{font-style:italic!important}
+.story-care-card{order:3;display:grid;grid-template-columns:48px 1px 1fr;align-items:center;gap:.9rem;width:min(100%,640px);background:#FBF4E9;border:1.5px solid rgba(2,122,116,.46);border-radius:18px;padding:.82rem 1rem;margin-top:.45rem;color:#202B2B}
+.story-care-icon{width:48px;height:48px;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;color:#F39F8C}
+.story-care-icon svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.65}
+.story-care-divider{width:1px;height:42px;background:rgba(21,25,26,.28)}
+.story-care-copy{font-family:'Poppins',sans-serif;font-size:15.05px;line-height:1.28;color:#202B2B}
+.story-care-copy strong{display:block;font-family:'Outfit','Poppins',sans-serif;font-size:27.28px;font-weight:700;line-height:1.05;color:#15191A}
+.story-notes{order:5;display:flex;align-items:center;gap:1.35rem;margin-top:1.05rem;padding-top:0}
+.story-note{display:flex;gap:.65rem;align-items:flex-start}
+.story-note svg{width:26px;height:26px;flex-shrink:0;stroke:#15191A;fill:none;stroke-width:1.6}
+.story-note strong{display:block;font-family:'Outfit','Poppins',sans-serif;font-size:14px;font-weight:600;line-height:1.15;color:#4F5A5A}
+.story-note span{display:block;font-family:'Poppins',sans-serif;font-size:9px;line-height:1.35;color:#7A8585;margin-top:.2rem}
+.story-note + .story-note{border-left:1px solid rgba(21,25,26,.18);padding-left:1.35rem}
+.story-signature-wrap{order:4;width:min(100%,640px);display:flex;align-items:center;justify-content:center;position:relative;margin-top:.95rem;padding:.05rem 1rem .5rem}
+.story-signature-wrap::after{content:"";position:absolute;left:27%;right:27%;bottom:0;height:1px;background:rgba(21,25,26,.46)}
+.story-signature{font-family:'Caveat','Holiday',cursive!important;font-size:24px!important;font-weight:400!important;color:#15191A!important;display:block;line-height:.95!important;letter-spacing:0!important;text-align:center;white-space:nowrap;transform:rotate(-2deg)}
 
 /* ─────────────────────────────────────────
    FAQ ACCORDION
 ───────────────────────────────────────── */
 .ab-faq{background:#fff}
 .faq-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,5vw,4rem);align-items:start}
-.faq-txt h2{font-family:'Apfel Grotesk','Poppins',sans-serif;font-size:clamp(28px,3.4vw,38px);font-weight:700;color:var(--dark);margin-bottom:1rem;letter-spacing:0.2px}
-.faq-txt p{font-family:'Poppins',sans-serif;font-size:15px;color:var(--body);line-height:1.5;letter-spacing:-0.2px;font-weight:400;max-width:420px;margin-bottom:1.75rem}
+.faq-txt h2{font-family:'Poppins',sans-serif;font-size:42px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:var(--about-title-byline-gap)}
+.faq-txt p{font-family:'Poppins',sans-serif;font-size:15px;color:#454A4A;line-height:1.5;letter-spacing:-0.1px;font-weight:400;max-width:420px;margin-bottom:1.75rem}
 .faq-btns{display:flex;gap:.9rem;flex-wrap:wrap}
-.faq-btn-outline{padding:.85rem 1.75rem;border-radius:50px;border:1.5px solid var(--teal);color:var(--teal);font-family:'Proxima Nova','Poppins',sans-serif;font-size:14px;font-weight:600;background:#fff;transition:all .22s}
+.faq-btn-outline{padding:15px 25px;border-radius:50px;border:1px solid #02A9A2;color:#02A9A2;font-family:'Poppins',sans-serif;font-size:15px;font-weight:500;line-height:1;background:#fff;transition:all .22s}
 .faq-btn-outline:hover{background:var(--teal-l)}
-.faq-btn-solid{padding:.85rem 1.75rem;border-radius:50px;border:none;background:var(--teal);color:#fff;font-family:'Proxima Nova','Poppins',sans-serif;font-size:14px;font-weight:600;transition:all .22s}
+.faq-btn-solid{padding:15px 25px;border-radius:50px;border:none;background:#02A9A2;color:#FFFFFF;font-family:'Poppins',sans-serif;font-size:15px;font-weight:500;line-height:1;transition:all .22s}
 .faq-btn-solid:hover{background:var(--teal-d)}
 .faq-list{display:flex;flex-direction:column;gap:.9rem}
 .faq-item{background:transparent}
-.faq-q{background:#F1F9F9;border-radius:50px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.75rem;cursor:pointer;font-family:'Outfit','Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--dark)}
+.faq-q{background:#F1F9F9;border-radius:50px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.75rem;cursor:pointer;font-family:'Proxima Nova Light','Outfit','Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--dark)}
 .faq-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:400;color:var(--dark)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a-in{padding:.85rem 1.75rem 0;font-family:'Poppins',sans-serif;font-size:14px;color:var(--body);line-height:1.5;letter-spacing:-0.2px;font-weight:400}
+.faq-a-in{padding:.85rem 1.75rem 0;font-family:'Poppins',sans-serif;font-size:15px;color:#454A4A;line-height:1.5;letter-spacing:-0.2px;font-weight:400}
+.faq-a-in a{color:#02A9A2;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(2,169,162,.35)}
+.faq-a-in a:hover{color:#027A74;border-bottom-color:#027A74}
 .faq-more{text-align:center;margin-top:2rem}
 .faq-more a{display:inline-flex;align-items:center;gap:8px;color:var(--teal-d);font-weight:600;font-size:14px;border-bottom:1.5px solid var(--teal);padding-bottom:2px}
 
@@ -284,7 +375,6 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   -webkit-backdrop-filter:blur(18px) saturate(1.4);
   border-radius:28px 28px 0 0;
   border:1px solid rgba(255,255,255,.08);
-  margin-top:clamp(220px,32vw,380px);
   padding:clamp(2rem,3vw,3rem) clamp(1.25rem,4vw,3rem) 1.5rem;
 }
 .footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -303,7 +393,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 .ft-contact-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8}
 .ft-contact-lbl{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:2px}
 .ft-contact-val{font-size:13.5px;color:#fff;font-weight:500}
-.ft-badges{max-width:1280px;margin:1.5rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
+.ft-badges{max-width:1280px;margin:2.15rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
 .ft-badge{height:38px}
 .ft-pay-row{max-width:1280px;margin:1.25rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
 .footer-btm{max-width:1280px;margin:1.75rem auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
@@ -320,54 +410,178 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   .ab-icon-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
   .why-row{grid-template-columns:1fr}
   .faq-row{grid-template-columns:1fr}
+  .story-h-line1{white-space:normal}
   .gal-drag-wrap{height:clamp(320px,60vw,420px)}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .nav-pill{display:none}
+  .nav-pill,.nav-soc{display:none}
   .hbg{display:flex}
   .ab-icon-grid{flex-wrap:wrap;display:grid}
   .ic-card:nth-child(3),.ic-card:nth-child(4){margin-top:0}
 }
 @media(max-width:768px){
   .ma-grid{grid-template-columns:1fr}
-  .story-grid{grid-template-columns:1fr}
+  .ab-story{padding:clamp(2rem,7vw,3rem) clamp(1rem,4vw,1.5rem)}
+  .story-grid{grid-template-columns:1fr;grid-template-areas:"heading" "image" "body" "care" "notes" "signature";gap:0;max-width:620px;padding:1.25rem 1.15rem 1.35rem;border-radius:16px;box-shadow:none}
+  .story-txt{display:contents}
+  .story-txt h2{grid-area:heading;margin:0 0 .95rem}
+  .story-h-line1{font-size:clamp(22px,5.8vw,28px);line-height:1.12;white-space:normal}
+  .story-h-line2{display:none}
+  .story-img{grid-area:image;aspect-ratio:1.42/1;margin-bottom:1.05rem;border-radius:14px;align-self:stretch}
+  .story-body-wrap{grid-area:body;max-width:none}
+  .story-txt p,.story-body-wrap p,.story-body-wrap div,.story-body-wrap span{font-size:13px!important;line-height:1.45!important;margin-bottom:.65rem!important}
+  .story-care-card{grid-area:care;grid-template-columns:34px 1px 1fr;gap:.55rem;width:100%;margin:.35rem 0 .85rem;padding:.5rem .65rem;border-radius:12px}
+  .story-care-icon{width:34px;height:34px;border-radius:10px}
+  .story-care-icon svg{width:24px;height:24px}
+  .story-care-divider{height:32px}
+  .story-care-copy{font-size:11.76px;line-height:1.22}
+  .story-care-copy strong{font-size:18.82px}
+  .story-notes{grid-area:notes;display:flex!important;visibility:visible!important;opacity:1!important;flex-direction:column;align-items:flex-start;gap:.75rem;margin-top:.15rem;padding-top:0;width:100%}
+  .story-note{gap:.55rem}
+  .story-note svg{width:24px;height:24px}
+  .story-note strong{font-size:12.5px;line-height:1.12}
+  .story-note span{font-size:8px;line-height:1.25;margin-top:.08rem}
+  .story-note + .story-note{border-left:none;padding-left:0}
+  .story-signature-wrap{grid-area:signature;width:100%;justify-content:flex-end;margin-top:.45rem;padding:.05rem clamp(.25rem,7vw,3.5rem) .35rem 1rem}
+  .story-signature-wrap::after{left:auto;right:clamp(.25rem,7vw,3.5rem);width:min(160px,42vw)}
+  .story-signature{white-space:nowrap;font-size:14px!important;line-height:1!important}
   .ab-hero-h1{font-size:clamp(30px,8vw,44px)}
   .ab-belief-row{grid-template-columns:1fr;gap:2.5rem}
-  .ab-photo-grid{margin:0 auto;max-width:420px;height:clamp(320px,90vw,420px)}
+  .wv-desc{width:100%;max-width:none}
+  /* Why Eureka value cards — on mobile, show one at a time with prev/next
+     arrows (same "single item + arrows" pattern as other sliders on the
+     site), instead of stacking all 4 one under another. The card itself
+     (.wv-card) keeps its exact existing size/padding/layout — only which
+     one is visible changes. */
+  .why-grid{display:block;position:relative}
+  .wv-card{display:none}
+  .wv-card.why-active{display:flex}
+  .why-arrows{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem}
+  .why-arrow{width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid var(--border,#e5e7eb);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .why-arrow svg{width:18px;height:18px;stroke:var(--dark,#3A3B3B);fill:none;stroke-width:2.2}
+  .why-dots{display:flex;align-items:center;gap:6px}
+  .why-dot{width:7px;height:7px;border-radius:50%;background:#d1d5db;transition:all .2s}
+  .why-dot.why-active{width:18px;border-radius:4px;background:var(--teal-d,#027A74);display:block}
 }
 @media(max-width:560px){
   .gal-drag-wrap{height:300px;border-radius:16px}
   .footer-grid{grid-template-columns:1fr}
 }
+
+@media(max-width:768px){
+  /* Photo pan is now driven by the box's own natural scroll-through-viewport
+     position (see the JS), so it needs no tall spacer at all on any screen
+     size — that's what eliminated the empty scroll space entirely. Only the
+     box's own height still needs a mobile-appropriate value. */
+  .gal-drag-wrap{height:300px;border-radius:16px}
+}
 @media(max-width:480px){
-  .ab-icon-grid,.why-grid{grid-template-columns:1fr}
+  .ab-icon-grid{grid-template-columns:1fr}
   .ic-card,.wv-card{min-height:0}
   .why-txt p,.ab-belief-txt .sec-p{max-width:100%}
   .ab-hero-sub{padding:0 .5rem}
   .faq-btns{width:100%}
   .faq-btn-outline,.faq-btn-solid{flex:1;text-align:center}
-  .sec-h{font-size:clamp(28px,8vw,36px);font-weight:700;color:#111}
+  .sec-h{font-size:clamp(28px,8vw,36px);font-weight:600;color:#3A3B3B}
+}
+.wwd-sec{padding:clamp(2.5rem,5vw,4rem) clamp(1.25rem,4vw,3rem)}
+.wwd-hdr{text-align:center;max-width:640px;margin:0 auto clamp(2rem,4vw,2.75rem)}
+.wwd-title{font-family:'Poppins',sans-serif;font-size:36px;font-weight:600;color:#3A3B3B;letter-spacing:-1px;line-height:1.15;margin-bottom:var(--about-title-byline-gap)}
+.wwd-byline{font-family:'Poppins',sans-serif;font-size:16px;color:#6b7280;font-weight:400;line-height:1.5}
+.wwd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:1280px;margin:0 auto}
+.wwd-card{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .3s ease,box-shadow .3s}
+.wwd-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.wwd-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.wwd-card:hover img{transform:scale(1.06)}
+.wwd-ov{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.65) 0%, rgba(0,0,0,.1) 45%, rgba(0,0,0,0) 70%)}
+.wwd-lbl{position:absolute;left:1.25rem;bottom:1.25rem;right:1.25rem;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+@media(max-width:1024px){
+  .wwd-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .wwd-grid{
+    display:flex;grid-template-columns:unset;
+    overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;
+    max-width:100%;padding-bottom:.25rem;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .wwd-grid::-webkit-scrollbar{display:none}
+  .wwd-card{flex:0 0 82%;width:82%;scroll-snap-align:center}
+}
+
+/* ─────────────────────────────────────────
+   MOBILE TYPOGRAPHY — from About Us Page Typography Client Review (CR)
+   Desktop styles above are untouched; these only apply at ≤768px.
+───────────────────────────────────────── */
+@media(max-width:768px){
+  /* 3. About Hero */
+  .ab-hero-h1{font-size:33px;line-height:33px}
+  .ab-hero-sub{font-size:16px;line-height:16px;max-width:520px;white-space:normal}
+
+  /* 5. About Eureka (belief quote) */
+  .ab-belief-quote{font-size:32px;line-height:35px}
+
+  /* 6. More About Eureka */
+  #abMoreHeading{font-size:32px;line-height:35px}
+  .ma-item h3{font-size:26px;line-height:29px}
+  .ma-item p{font-size:15px;line-height:22px}
+
+  /* 7. Gallery — same heading text as #6, kept in sync per CR note */
+  #abGalHeading{font-size:32px;line-height:35px}
+  .gal-sub{font-size:16px;line-height:24px}
+
+  /* 9. Why Eureka */
+  .why-txt h2{font-size:32px;line-height:35px}
+  .why-txt p{font-size:16px;line-height:24px}
+  .wv-ttl{font-size:30px;line-height:23px}
+  .wv-desc{font-size:14px;line-height:22px}
+
+  /* 10. Our Story */
+  .story-h-line1{font-size:clamp(22px,5.8vw,28px)!important;line-height:1.12!important}
+  .story-txt p,.story-body-wrap p,.story-body-wrap div,.story-body-wrap span{font-size:13px!important;line-height:1.45!important}
+
+  /* 11. FAQ */
+  .faq-txt h2{font-size:32px;line-height:35px}
+  .faq-txt p{font-size:15px;line-height:23px}
+  .faq-btn-outline,.faq-btn-solid{font-size:16px;line-height:16px}
+  .faq-q{font-size:18px;line-height:23px}
+  .faq-a-in{font-size:15px;line-height:23px}
+
+  /* 12. Footer — matched to Home page's mobile footer values for consistency, per CR note */
+  .ft-col-h{font-size:18px;line-height:22px}
+  .ft-col-links a{font-size:16px;line-height:16px}
+  .ft-contact-lbl{font-size:18px;line-height:18px}
+  .ft-contact-val{font-size:15px;line-height:23px}
+  .ft-copy{font-size:16px;line-height:22px}
+  .ft-legal a{font-size:16px;line-height:16px}
 }
 </style>
+<script src="typography-engine.js"></script>
+<link rel="stylesheet" href="mobile-header.css">
+<link rel="stylesheet" href="heading-spacing.css">
+<!-- Meta Pixel Code -->
+<script src="assets/js/meta-pixel.js"></script>
+<script src="assets/js/eureka-dm-track.js" defer></script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=222456587607172&ev=PageView&noscript=1" alt="" /></noscript>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <a href="index.html" class="nav-logo">
-    <img class="nav-logo-img" src="https://etrips.digitalgrowthtechnology.com/wp-content/uploads/2026/01/Eureka-Logo-1-02-scaled-e1769966688826.png" alt="Eureka Trips" onerror="this.style.display='none'">
+    <img class="nav-logo-img" id="navLogoImg" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips" onerror="this.onerror=null;this.src='assets/images/brand/eureka-logo.png';this.style.display='block'">
   </a>
     <div class="nav-pill">
     <a href="about-us.html" class="active">About Us</a>
-    <a href="index.html#trips">Our Trips <span class="nav-plus">+</span></a>
-    <a href="destinations.html">Destinations</a>
-    <a href="group-trip.html">Group Trip</a>
-    <a href="custom-trips.html">Build Your Adventure</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact-us.html">Contact Us</a>
+    <a href="destinations.html">Group Trips</a>
+    <a href="custom-trips.html">Private Tours</a>
+    <a href="blog.html">Blogs</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="contact-us.html">Contact us</a>
   </div>
 <div class="nav-right">
-    <a href="https://www.facebook.com/profile.php?id=61550700038721" target="_blank" class="nav-soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-    <a href="https://www.instagram.com/eureka.trips" target="_blank" class="nav-soc" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61550700038721" target="_blank" rel="noopener" class="nav-soc nav-soc-brand" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+    <a href="https://www.instagram.com/eureka.trips" target="_blank" rel="noopener" class="nav-soc nav-soc-brand" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><radialGradient id="igGradAboutNav" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#igGradAboutNav)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
     <div class="hbg" id="hbg" onclick="openDrawer()"><span></span><span></span><span></span></div>
   </div>
 </nav>
@@ -376,7 +590,7 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <div class="mob-overlay" id="mobOverlay" onclick="closeDrawer()"></div>
 <div class="mob-drawer" id="mobDrawer">
   <div class="mob-drawer-head">
-    <span style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#111">eureka! <em style="color:#02A9A2;font-style:italic">trips</em></span>
+    <img class="mob-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips">
     <button class="mob-close" onclick="closeDrawer()">✕</button>
   </div>
     <nav class="mob-links">
@@ -396,11 +610,11 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 
 <!-- ABOUT HERO -->
 <section class="ab-hero" id="home" style="padding:0">
-  <div class="ab-hero-img"><img fetchpriority="high" id="abHeroImg" src="https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=1920&q=85&auto=format&fm=webp&fit=crop" alt="Group of young travellers celebrating together on a boat"></div>
+  <div class="ab-hero-img"><img fetchpriority="high" id="abHeroImg" src="" alt="Group of young travellers celebrating together on a boat"></div>
   <div class="ab-hero-ov"></div>
   <div class="ab-hero-content">
-    <h1 class="ab-hero-h1" id="abHeroH1">We're Eureka Trips</h1>
-    <p class="ab-hero-sub" id="abHeroSub">There are no strangers here, only Friends you haven't met yet.</p>
+    <h1 class="ab-hero-h1" id="abHeroH1" data-ts="about_hero_h1"></h1>
+    <p class="ab-hero-sub" id="abHeroSub" data-ts="about_hero_subtext"></p>
   </div>
 </section>
 
@@ -408,10 +622,22 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <div class="ab-tabs">
   <div class="ab-tabs-in">
     <a href="#about-eureka" class="ab-tab">About Eureka</a>
+    <a href="#what-we-do" class="ab-tab">What We Do</a>
     <a href="#why-us" class="ab-tab">Why Us</a>
     <a href="#our-story" class="ab-tab">Our Story</a>
     <a href="#faqs" class="ab-tab">FAQ's</a>
-    <a href="custom-trips.html" class="ab-tab ab-tab-cta">Get Started</a>
+    <a href="https://wa.me/919792496457?text=Hi%20EUREKA%20Trips!%20I%20want%20to%20get%20started%20with%20planning%20a%20trip." target="_blank" rel="noopener" class="ab-tab ab-tab-cta">Get Started</a>
+  </div>
+  <div class="ab-tabs-select-wrap">
+    <select class="ab-tabs-select" id="abTabsSelect" onchange="abTabsJump(this)">
+      <option value="" selected>Jump to...</option>
+      <option value="#about-eureka">About Eureka</option>
+      <option value="#what-we-do">What We Do</option>
+      <option value="#why-us">Why Us</option>
+      <option value="#our-story">Our Story</option>
+      <option value="#faqs">FAQ's</option>
+      <option value="https://wa.me/919792496457?text=Hi%20EUREKA%20Trips!%20I%20want%20to%20get%20started%20with%20planning%20a%20trip.">Get Started</option>
+    </select>
   </div>
 </div>
 
@@ -419,39 +645,35 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <section class="ab-intro" id="about-eureka">
   <div class="container">
     <div class="ab-belief-row">
-      <div class="ab-belief-txt fu">
-        <h2 class="sec-h" id="abIntroHeading">We Believe Travel Changes You & It Changes The World Around You!</h2>
-        <p class="sec-p" id="abIntroPara">At Eureka Trips, we create travel experiences with a unique twist, designed exclusively For Cool Adults, Only! Our trips are crafted for those eager to explore new cultures, make connections, and create lifelong memories. We specialize in transformational travel for conscious travelers who share a common goal: to see the world differently.</p>
+      <div class="ab-belief-stickers fu">
+        <div class="ab-sticker ab-sticker1 is-empty"><img id="abStickerSlot1" src="" alt="" loading="eager" decoding="async"></div>
+        <div class="ab-sticker ab-sticker2 is-empty"><img id="abStickerSlot2" src="" alt="" loading="eager" decoding="async"></div>
       </div>
-      <div class="ab-photo-grid fu d1">
-        <div class="gc gc1 fr"><img id="abIntroImg1" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Group of friends celebrating on a trip" loading="lazy"></div>
-        <div class="gc gc2 fr d1"><img id="abIntroImg2" src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Traveller exploring a temple" loading="lazy"></div>
-        <div class="gc gc3 fr d2"><img id="abIntroImg3" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80&auto=format&fm=webp&fit=crop" alt="Group of travellers posing together" loading="lazy"></div>
-        <div class="gc gc4 fr d3"><img id="abIntroImg4" src="https://images.unsplash.com/photo-1499678329028-101435549a4e?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Solo traveller enjoying a scenic coastal view" loading="lazy"></div>
-        <div class="gc gc5 fr d4"><img id="abIntroImg5" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80&auto=format&fm=webp&fit=crop" alt="Friends relaxing together on the beach" loading="lazy"></div>
+      <div class="ab-belief-quote-wrap fu d1">
+        <p class="ab-belief-quote" id="abBeliefQuote" data-ts="about_belief_quote"></p>
       </div>
     </div>
 
     <div class="ab-icon-grid">
       <div class="ic-card fu">
-        <div class="ic-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10a4 4 0 118 0c0 2-2 2.5-2.5 4"/><circle cx="13.5" cy="17" r=".6" fill="#fff" stroke="none"/><circle cx="6" cy="7" r="1.4"/><circle cx="18.5" cy="8" r="1.1"/><circle cx="17" cy="4.5" r=".7"/></svg></div>
-        <div class="ic-ttl" id="abIcon1Ttl">Why Us?</div>
-        <div class="ic-desc" id="abIcon1Desc">A travel experience that exceeds expectations — crafting each moment to inspire and create lifelong memories.</div>
+        <div class="ic-badge"><img src="assets/images/about-icons/about-icon-1-transparent.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="ic-ttl" id="abIcon1Ttl" data-ts="about_icon1_title"></div>
+        <div class="ic-desc" id="abIcon1Desc" data-ts="about_icon1_desc"></div>
       </div>
       <div class="ic-card fu d1">
-        <div class="ic-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10a4 4 0 118 0c0 2-2 2.5-2.5 4"/><circle cx="13.5" cy="17" r=".6" fill="#fff" stroke="none"/><circle cx="6" cy="7" r="1.4"/><circle cx="18.5" cy="8" r="1.1"/><circle cx="17" cy="4.5" r=".7"/></svg></div>
-        <div class="ic-ttl" id="abIcon2Ttl">The Journey</div>
-        <div class="ic-desc" id="abIcon2Desc">Eureka Trips was born when two travel-loving friends united by their profound belief in transformative journeys.</div>
+        <div class="ic-badge"><img src="assets/images/about-icons/about-icon-2-transparent.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="ic-ttl" id="abIcon2Ttl" data-ts="about_icon2_title"></div>
+        <div class="ic-desc" id="abIcon2Desc" data-ts="about_icon2_desc"></div>
       </div>
       <div class="ic-card fu d2">
-        <div class="ic-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.5-5 6-5s6 2 6 5"/><path d="M12 20c0-3 2.5-5 6-5s4 2 4 5"/></svg></div>
-        <div class="ic-ttl" id="abIcon3Ttl">Why Group?</div>
-        <div class="ic-desc" id="abIcon3Desc">Whether you join solo, with a friend, a partner, or a sibling — at Eureka Trips, we celebrate the power of togetherness.</div>
+        <div class="ic-badge"><img src="assets/images/about-icons/about-icon-3-transparent.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="ic-ttl" id="abIcon3Ttl" data-ts="about_icon3_title"></div>
+        <div class="ic-desc" id="abIcon3Desc" data-ts="about_icon3_desc"></div>
       </div>
       <div class="ic-card fu d3">
-        <div class="ic-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/></svg></div>
-        <div class="ic-ttl" id="abIcon4Ttl">How It Works?</div>
-        <div class="ic-desc" id="abIcon4Desc">Confused about how to proceed, or how to book the trip you like? Don't worry — it's even simpler than you think.</div>
+        <div class="ic-badge"><img src="assets/images/about-icons/about-icon-4-transparent.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="ic-ttl" id="abIcon4Ttl" data-ts="about_icon4_title"></div>
+        <div class="ic-desc" id="abIcon4Desc" data-ts="about_icon4_desc"></div>
       </div>
     </div>
   </div>
@@ -460,33 +682,33 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <!-- MORE ABOUT EUREKA — ALTERNATING BLOCKS -->
 <section class="ab-more" id="more-about">
   <div class="container">
-    <h2 class="ma-title fu" id="abMoreHeading">More About Eureka Trips</h2>
+    <h2 class="ma-title fu" id="abMoreHeading" data-ts="about_more_heading"></h2>
     <div class="ma-grid">
       <div class="ma-item fu">
-        <div class="ma-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8"/><path d="M3 12h16M11 4c2.5 2.2 2.5 13.8 0 16M11 4c-2.5 2.2-2.5 13.8 0 16"/><path d="M17 6l4-2v3l-3 1.5 3 1.5v3l-4-2"/></svg></div>
-        <h3 id="abMore1Ttl">Our Trips</h3>
-        <div id="abMore1Body"><p>We offer 35+ meticulously curated adventures across the globe, each one thoughtfully designed with the solo traveler in mind and continually improved based on traveler feedback.</p>
+        <div class="ma-badge" id="abMore1Icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8"/><path d="M3 12h16M11 4c2.5 2.2 2.5 13.8 0 16M11 4c-2.5 2.2-2.5 13.8 0 16"/><path d="M17 6l4-2v3l-3 1.5 3 1.5v3l-4-2"/></svg></div>
+        <h3 id="abMore1Ttl" data-ts="about_more1_title"></h3>
+        <div id="abMore1Body" data-ts="about_more1_body">
         <p>Whether you're chasing sunsets in the Mediterranean, hiking in South America, or wine tasting in Europe, there's a trip for every type of traveler and every kind of bucket list. Our diverse collection means you'll always find the perfect fit – whether you're a foodie, thrill-seeker, cultural explorer, or beach lover.</p></div>
       </div>
 
       <div class="ma-item fu d1">
-        <div class="ma-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M4 20c0-3 2-5.5 5-5.5S14 17 14 20"/><path d="M17 4c1.7.3 3 1.9 3 3.7 0 1.9-1.5 3.5-3.4 3.7M22 20c-.2-2.6-1.7-4.6-4-5.2"/></svg></div>
-        <h3 id="abMore2Ttl">Our Travelers</h3>
-        <div id="abMore2Body"><p>Through our trips, we've built a community of more than 8,000 travelers. The people who join our trips are young professionals, entrepreneurs, and creatives who are curious about the world, open to new experiences, and genuinely fun to be around.</p>
+        <div class="ma-badge" id="abMore2Icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M4 20c0-3 2-5.5 5-5.5S14 17 14 20"/><path d="M17 4c1.7.3 3 1.9 3 3.7 0 1.9-1.5 3.5-3.4 3.7M22 20c-.2-2.6-1.7-4.6-4-5.2"/></svg></div>
+        <h3 id="abMore2Ttl" data-ts="about_more2_title"></h3>
+        <div id="abMore2Body" data-ts="about_more2_body">
         <p>Whether you show up solo or with a friend, you'll be surrounded by like-minded people who are just as excited as you are to explore, connect, and share the journey.</p></div>
       </div>
 
       <div class="ma-item fu d2">
-        <div class="ma-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 3 3 3-3 4 4"/><path d="M3 12v3a2 2 0 002 2h1M21 12v3a2 2 0 01-2 2h-1"/><path d="M8 17v1a2 2 0 002 2h4a2 2 0 002-2v-1"/></svg></div>
-        <h3 id="abMore3Ttl">Our Local Partners</h3>
-        <div id="abMore3Body"><p>We offer 35+ meticulously curated adventures across the globe, each one thoughtfully designed with the solo traveler in mind and continually improved based on traveler feedback.</p>
+        <div class="ma-badge" id="abMore3Icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l4-4 3 3 3-3 4 4"/><path d="M3 12v3a2 2 0 002 2h1M21 12v3a2 2 0 01-2 2h-1"/><path d="M8 17v1a2 2 0 002 2h4a2 2 0 002-2v-1"/></svg></div>
+        <h3 id="abMore3Ttl" data-ts="about_more3_title"></h3>
+        <div id="abMore3Body" data-ts="about_more3_body">
         <p>Whether you're chasing sunsets in the Mediterranean, hiking in South America, or wine tasting in Europe, there's a trip for every type of traveler and every kind of bucket list. Our diverse collection means you'll always find the perfect fit – whether you're a foodie, thrill-seeker, cultural explorer, or beach lover.</p></div>
       </div>
 
       <div class="ma-item fu d3">
-        <div class="ma-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.3"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><path d="M12 9.5c2 0 3.5 1.7 3.5 4v1h-7v-1c0-2.3 1.5-4 3.5-4z"/><path d="M6 11.5c1.5 0 2.6 1.3 2.6 3v.8H3.4V14.5c0-1.7 1.1-3 2.6-3zM18 11.5c1.5 0 2.6 1.3 2.6 3v.8h-5.2V14.5c0-1.7 1.1-3 2.6-3z"/></svg></div>
-        <h3 id="abMore4Ttl">Our Trip Leaders</h3>
-        <div id="abMore4Body"><p>Through our trips, we've built a community of more than 8,000 travelers. The people who join our trips are young professionals, entrepreneurs, and creatives who are curious about the world, open to new experiences, and genuinely fun to be around.</p>
+        <div class="ma-badge" id="abMore4Icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.3"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><path d="M12 9.5c2 0 3.5 1.7 3.5 4v1h-7v-1c0-2.3 1.5-4 3.5-4z"/><path d="M6 11.5c1.5 0 2.6 1.3 2.6 3v.8H3.4V14.5c0-1.7 1.1-3 2.6-3zM18 11.5c1.5 0 2.6 1.3 2.6 3v.8h-5.2V14.5c0-1.7 1.1-3 2.6-3z"/></svg></div>
+        <h3 id="abMore4Ttl" data-ts="about_more4_title">Our Trip Leaders</h3>
+        <div id="abMore4Body" data-ts="about_more4_body"><p>Through our trips, we've built a community of more than 8,000 travelers. The people who join our trips are young professionals, entrepreneurs, and creatives who are curious about the world, open to new experiences, and genuinely fun to be around.</p>
         <p>Whether you show up solo or with a friend, you'll be surrounded by like-minded people who are just as excited as you are to explore, connect, and share the journey.</p></div>
       </div>
     </div>
@@ -494,24 +716,53 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 </section>
 
 <!-- GALLERY -->
-<section class="ab-gallery">
+<section class="ab-gallery" id="gallery">
   <div class="container">
-    <h2 class="gal-title fu" id="abGalHeading">More About Eureka Trips</h2>
-    <p class="gal-sub fu" id="abGalSub">From sunset sails and pasta-making classes to spontaneous dance parties and late-night laughs – this is what happens when you say yes to adventure (and a few new friends).</p>
+    <h2 class="gal-title fu" id="abGalHeading" data-ts="about_gallery_heading"></h2>
+    <p class="gal-sub fu" id="abGalSub" data-ts="about_gallery_subtitle"></p>
     <div class="gal-scrolldrive" id="galScrollDrive">
     <div class="gal-drag-wrap fu" id="galDragWrap">
       <div class="gal-canvas" id="galCanvas">
-        <div class="gal-photo" style="top:20px;left:20px;width:280px;height:340px"><img id="galPhoto1" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 1" loading="lazy"></div>
-        <div class="gal-photo" style="top:60px;left:330px;width:300px;height:220px"><img id="galPhoto2" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 2" loading="lazy"></div>
-        <div class="gal-photo" style="top:300px;left:330px;width:300px;height:260px"><img id="galPhoto3" src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 3" loading="lazy"></div>
-        <div class="gal-photo" style="top:20px;left:660px;width:260px;height:520px"><img id="galPhoto4" src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=500&q=90&auto=format&fm=webp&fit=crop" alt="Gallery photo 4" loading="lazy"></div>
-        <div class="gal-photo" style="top:60px;left:950px;width:260px;height:250px"><img id="galPhoto5" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 5" loading="lazy"></div>
-        <div class="gal-photo" style="top:330px;left:950px;width:260px;height:230px"><img id="galPhoto6" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 6" loading="lazy"></div>
-        <div class="gal-photo" style="top:20px;left:1240px;width:280px;height:300px"><img id="galPhoto7" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 7" loading="lazy"></div>
-        <div class="gal-photo" style="top:350px;left:1240px;width:280px;height:220px"><img id="galPhoto8" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=500&q=80&auto=format&fm=webp&fit=crop" alt="Gallery photo 8" loading="lazy"></div>
+        <div class="gal-photo" style="top:20px;left:20px;width:280px;height:340px"><img id="galPhoto1" src="assets/images/about-wild/wild-01-fort-group.jpg" alt="Eureka travellers exploring a historic fort" loading="lazy"></div>
+        <div class="gal-photo" style="top:60px;left:330px;width:300px;height:220px"><img id="galPhoto2" src="assets/images/about-wild/wild-02-waterfall-yoga.jpg" alt="Waterfall adventure with Eureka Trips" loading="lazy"></div>
+        <div class="gal-photo" style="top:300px;left:330px;width:300px;height:260px"><img id="galPhoto3" src="assets/images/about-wild/wild-03-temple-pool.jpg" alt="Cultural stop on a Eureka trip" loading="lazy"></div>
+        <div class="gal-photo" style="top:20px;left:660px;width:260px;height:520px"><img id="galPhoto4" src="assets/images/about-wild/wild-04-airport-smiles.jpg" alt="Travellers smiling before a flight" loading="lazy"></div>
+        <div class="gal-photo" style="top:60px;left:950px;width:260px;height:250px"><img id="galPhoto5" src="assets/images/about-wild/wild-07-dive-pool.jpg" alt="Dive pool moment on a Eureka trip" loading="lazy"></div>
+        <div class="gal-photo" style="top:330px;left:950px;width:260px;height:230px"><img id="galPhoto6" src="assets/images/about-wild/wild-08-scuba.jpg" alt="Underwater adventure moment" loading="lazy"></div>
+        <div class="gal-photo" style="top:20px;left:1240px;width:280px;height:300px"><img id="galPhoto7" src="assets/images/about-wild/wild-09-pyramids.jpg" alt="Eureka traveller visiting the pyramids" loading="lazy"></div>
+        <div class="gal-photo" style="top:350px;left:1240px;width:280px;height:220px"><img id="galPhoto8" src="assets/images/about-wild/wild-10-overlook.jpg" alt="Viewpoint moment on a Eureka trip" loading="lazy"></div>
+        <div class="gal-photo" style="top:60px;left:1550px;width:300px;height:220px"><img id="galPhoto9" src="assets/images/about-wild/wild-05-beach-ride.jpg" alt="Beach ride adventure" loading="lazy"></div>
+        <div class="gal-photo" style="top:300px;left:1550px;width:300px;height:260px"><img id="galPhoto10" src="assets/images/about-wild/wild-06-waterfall-swim.jpg" alt="Waterfall swim on a group trip" loading="lazy"></div>
       </div>
-      <div class="gal-hint" id="galHint"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Keep scrolling</div>
+      <div class="gal-hint" id="galHint"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span id="galHintText" data-ts="about_gallery_hint"></span></div>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO GALLERY -->
+<section class="wwd-sec" id="what-we-do">
+  <div class="container">
+    <div class="wwd-hdr fu">
+      <h2 class="wwd-title" id="wwdTitle" data-ts="wwd_heading"></h2>
+      <p class="wwd-byline" id="wwdByline" data-ts="wwd_byline"></p>
+    </div>
+    <div class="wwd-grid" id="wwdGrid">
+      <a href="group-trip.html" class="wwd-card">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700&q=80&auto=format&fm=webp&fit=crop" alt="Social Group Trips" loading="lazy">
+        <div class="wwd-ov"></div>
+        <span class="wwd-lbl">Social Group Trips</span>
+      </a>
+      <a href="custom-trips.html#tribe" class="wwd-card">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80&auto=format&fm=webp&fit=crop" alt="Honeymoon &amp; Couples" loading="lazy">
+        <div class="wwd-ov"></div>
+        <span class="wwd-lbl">Honeymoon &amp; Couples</span>
+      </a>
+      <a href="custom-trips.html#tribe" class="wwd-card">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=700&q=80&auto=format&fm=webp&fit=crop" alt="Custom Trips" loading="lazy">
+        <div class="wwd-ov"></div>
+        <span class="wwd-lbl">Custom Trips</span>
+      </a>
     </div>
   </div>
 </section>
@@ -521,27 +772,32 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   <div class="container">
     <div class="why-row">
       <div class="why-txt fu">
-        <h2 id="abWhyHeading">Why Eureka</h2>
-        <p id="abWhyIntro">At Eureka, we're all about connection – to people, places, and new perspectives. We believe travel should expand your world through authentic experiences, meaningful adventures, and real friendships.</p>
+        <h2 id="abWhyHeading" data-ts="about_why_heading"></h2>
+        <p id="abWhyIntro" data-ts="about_why_intro"></p>
       </div>
 
       <div class="why-grid">
-        <div class="wv-card fu">
-          <div class="wv-head"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11.5V6a1.5 1.5 0 013 0v7M8 12l-1.5-1.3a1.4 1.4 0 00-2 2L8 16.5C9 19 10.5 20 13 20c3.5 0 6-2.5 6-6.5V9"/></svg><span class="wv-ttl" id="abWhy1Ttl">Come Together</span></div>
-          <div class="wv-desc" id="abWhy1Desc">Travel experience that exceeds expectations, crafting each moment to inspire and create lifelong memories.</div>
+        <div class="wv-card fu why-active" data-why-idx="0">
+          <div class="wv-head"><img src="assets/images/eureka-way-icons/eureka-way-1-transparent.png" alt="" loading="lazy" decoding="async"><span class="wv-ttl" id="abWhy1Ttl" data-ts="about_why1_title"></span></div>
+          <div class="wv-desc" id="abWhy1Desc" data-ts="about_why1_desc"></div>
         </div>
-        <div class="wv-card fu d1">
-          <div class="wv-head"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".5" fill="#fff" stroke="none"/></svg><span class="wv-ttl" id="abWhy2Ttl">Travel Mindfully</span></div>
-          <div class="wv-desc" id="abWhy2Desc">Travel experience that exceeds expectations, crafting each moment to inspire and create lifelong memories.</div>
+        <div class="wv-card fu d1" data-why-idx="1">
+          <div class="wv-head"><img src="assets/images/eureka-way-icons/eureka-way-2-transparent.png" alt="" loading="lazy" decoding="async"><span class="wv-ttl" id="abWhy2Ttl" data-ts="about_why2_title"></span></div>
+          <div class="wv-desc" id="abWhy2Desc" data-ts="about_why2_desc"></div>
         </div>
-        <div class="wv-card fu d2">
-          <div class="wv-head"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.2 2 2.2 15 0 17M12 3.5c-2.2 2-2.2 15 0 17"/></svg><span class="wv-ttl" id="abWhy3Ttl">Support Local</span></div>
-          <div class="wv-desc" id="abWhy3Desc">Travel experience that exceeds expectations, crafting each moment to inspire and create lifelong memories.</div>
+        <div class="wv-card fu d2" data-why-idx="2">
+          <div class="wv-head"><img src="assets/images/eureka-way-icons/eureka-way-3-transparent.png" alt="" loading="lazy" decoding="async"><span class="wv-ttl" id="abWhy3Ttl" data-ts="about_why3_title"></span></div>
+          <div class="wv-desc" id="abWhy3Desc" data-ts="about_why3_desc"></div>
         </div>
-        <div class="wv-card fu d3">
-          <div class="wv-head"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.5-9A5 5 0 0112 6.5 5 5 0 0121.5 11.5c-2.5 4.6-9.5 9-9.5 9z"/></svg><span class="wv-ttl" id="abWhy4Ttl">Share the Love</span></div>
-          <div class="wv-desc" id="abWhy4Desc">Travel experience that exceeds expectations, crafting each moment to inspire and create lifelong memories.</div>
+        <div class="wv-card fu d3" data-why-idx="3">
+          <div class="wv-head"><img src="assets/images/eureka-way-icons/eureka-way-4-transparent.png" alt="" loading="lazy" decoding="async"><span class="wv-ttl" id="abWhy4Ttl" data-ts="about_why4_title">Share the Love</span></div>
+          <div class="wv-desc" id="abWhy4Desc" data-ts="about_why4_desc">Travel experience that exceeds expectations, crafting each moment to inspire and create lifelong memories.</div>
         </div>
+      </div>
+      <div class="why-arrows" id="whyArrows">
+        <button type="button" class="why-arrow" aria-label="Previous" onclick="whyCarouselGo(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="why-dots" id="whyDots"></div>
+        <button type="button" class="why-arrow" aria-label="Next" onclick="whyCarouselGo(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
   </div>
@@ -551,12 +807,30 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 <section class="ab-story" id="our-story">
   <div class="container">
     <div class="story-grid">
-      <div class="story-img fu"><img id="abStoryImg" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=900&q=80&auto=format&fm=webp&fit=crop" alt="Group of friends on an off-road adventure jeep"></div>
+      <div class="story-img fu"><img id="abStoryImg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=85&auto=format&fm=webp&fit=crop" alt="Group of friends on an off-road adventure jeep"></div>
       <div class="story-txt fu d1">
-        <h2 id="abStoryHeading">Our Story</h2>
-        <div id="abStoryBody"><p>At Eureka Trips, we create travel experiences with a unique twist, designed exclusively for Cool Adults, Only! Our trips are crafted for those eager to explore new cultures, make connections, and create lifelong memories. We specialise in transformational travel for conscious travellers who share a common goal: to see the world differently.</p>
-        <p>From adrenaline-pumping adventures to deep cultural dives, we take you to exciting destinations and connect you with a community of like-minded individuals. Whether you're an adventure-seeker, a backpacker, or someone looking to discover some of the world's most beautiful and culturally rich destinations, we've got you covered.</p>
-        <p>Our mission is to inspire travel experiences that open your mind, ignite your curiosity, and broaden your horizons so you can discover your own "Eureka moment"</p></div>
+        <h2 id="abStoryHeading"><span class="story-h-line1" id="abStoryH1" data-ts="about_story_heading"></span><span class="story-h-line2" id="abStoryH2" data-ts="about_story_heading"></span></h2>
+        <div class="story-body-wrap" id="abStoryBody" data-ts="about_story_body">
+          <p>Somewhere along the way, it became too planned, too predictable and a little too much like everyone was taking the same trip. Eureka was born from a love of travel and a desire to shake things up.</p>
+          <p><strong><em>Great places, local experiences, the right people and enough room for the unexpected.</em></strong></p>
+          <p>About every itinerary, every destination, every traveller and every Trip Leader. We're a small team, and we stay closely involved in every trip that carries the Eureka name.</p>
+        </div>
+        <div class="story-care-card">
+          <div class="story-care-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.2-4.5-9.4-9.1A5.1 5.1 0 0112 6.6a5.1 5.1 0 019.4 4.8C19.2 16 12 20.5 12 20.5z"/></svg></div>
+          <div class="story-care-divider" aria-hidden="true"></div>
+          <div class="story-care-copy">Because what sets Eureka apart is simple,<strong>We care.</strong></div>
+        </div>
+        <div class="story-notes" aria-label="Eureka story prompts">
+          <div class="story-note">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 18-7.5-4-7.5 4L12 3z"/><path d="M12 3v14"/></svg>
+            <div><strong>Already travelled with us?</strong><span>Thanks for being part of it.</span></div>
+          </div>
+          <div class="story-note">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.2 2.2 4.9-5.4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>
+            <div><strong>Thinking about your first Eureka?</strong><span>Come see what all the fuss is about.</span></div>
+          </div>
+        </div>
+        <div class="story-signature-wrap"><div class="story-signature" id="abStorySignature">Curated by the founders. Approved by the community.</div></div>
       </div>
     </div>
   </div>
@@ -567,8 +841,8 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
   <div class="container">
     <div class="faq-row">
       <div class="faq-txt fu">
-        <h2 id="abFaqHeading">Frequently asked questions</h2>
-        <p id="abFaqIntro">Got questions about this trip? We've gathered the essential details right here to help you plan your adventure.</p>
+        <h2 id="abFaqHeading" data-ts="about_faq_heading"></h2>
+        <p id="abFaqIntro" data-ts="about_faq_intro"></p>
         <div class="faq-btns">
           <a href="#faqs" class="faq-btn-outline">View all FAQs</a>
           <a href="contact-us.html" class="faq-btn-solid">Chat With Us</a>
@@ -577,20 +851,40 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 
       <div class="faq-list fu d1" id="abFaqList">
         <div class="faq-item open">
-          <div class="faq-q" onclick="toggleFaq(this)">Who can join this trip?<span class="faq-icon">−</span></div>
-          <div class="faq-a" style="max-height:200px"><div class="faq-a-in">Anyone aged between 21-39 can join this trip. You can join solo, with a friend/partner or in a group. Regardless of your preference, our trips allow you to have an unforgettable experience with young travellers like you.</div></div>
+          <div class="faq-q" onclick="toggleFaq(this)">What does Eureka mean?<span class="faq-icon">−</span></div>
+          <div class="faq-a" style="max-height:600px"><div class="faq-a-in">"Eureka" is that moment when you feel like shouting, "I found it!" - when something suddenly clicks. We think travel is full of them: discovering a place you didn't expect to love, seeing something differently or meeting someone who changes the trip completely. We call those Eureka moments.</div></div>
         </div>
         <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">Who can join this trip?<span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-in">Anyone aged between 21-39 can join this trip. You can join solo, with a friend/partner or in a group. Regardless of your preference, our trips allow you to have an unforgettable experience with young travellers like you.</div></div>
+          <div class="faq-q" onclick="toggleFaq(this)">What exactly do we do?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Eureka creates social group trips for like-minded travellers. We sort the stays, transport and experiences, bring together a great crew and have an awesome Trip Leader along for the ride. You just show up ready to explore.<br><br>Want something more personal? We also create custom journeys through <a href="custom-trips.html">Eureka Select</a>.</div></div>
         </div>
         <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">Who can join this trip?<span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-in">Anyone aged between 21-39 can join this trip. You can join solo, with a friend/partner or in a group. Regardless of your preference, our trips allow you to have an unforgettable experience with young travellers like you.</div></div>
+          <div class="faq-q" onclick="toggleFaq(this)">Who joins our group trips?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Curious travellers in their 20s and 30s who want more than the usual group trip. Different cities, careers and backgrounds. Some come for the adventure, some for the culture, some for the people - most want a bit of everything.<br><br>You don't need to be an experienced traveller. You just need to be up for it.</div></div>
         </div>
         <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">Who can join this trip?<span class="faq-icon">+</span></div>
-          <div class="faq-a"><div class="faq-a-in">Anyone aged between 21-39 can join this trip. You can join solo, with a friend/partner or in a group. Regardless of your preference, our trips allow you to have an unforgettable experience with young travellers like you.</div></div>
+          <div class="faq-q" onclick="toggleFaq(this)">Can I join a Eureka trip solo?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Absolutely. Around 70% of our travellers join solo, so showing up without knowing anyone is completely normal here. Your Trip Leader knows exactly what they've signed up for - breaking the ice is part of the job.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Can I join with a friend or partner?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Of course. Bring your best friend, sibling or partner. We usually keep friend groups to 3-4 people max, so the trip stays social and everyone mixes in.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Why only ages 21-39?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Because who you travel with can change the whole trip. Keeping everyone within a similar age group helps us get the pace, experiences, free time and nights out right. If you've travelled with us before, you probably already get it.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">I'm over 39. Can I still travel with Eureka?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Absolutely. The 21-39 age limit only applies to our social group trips. With <a href="custom-trips.html">Eureka Select</a>, we create custom journeys around your dates, destination, travel style and who you're travelling with - with no group-trip age limit.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What is Eureka Select?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in"><a href="custom-trips.html">Eureka Select</a> is our personalised side of travel. It's for couples, honeymoons, families, friends and private groups who want something made for them. No fixed dates. No fixed itineraries. Just your trip, your way.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Where does Eureka travel?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-in">Across India and around the world. From island hopping in the Philippines and Full Moon nights in Thailand to Nile cruises in Egypt, cafe-hopping through Europe and chasing the Northern Lights in the Arctic - we've been there, planned it and probably have a story from it. Take your pick, or let us <a href="destination-guide.html">inspire you</a>.</div></div>
         </div>
       </div>
     </div>
@@ -598,14 +892,16 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
 </section>
 
 <!-- FOOTER -->
+<!-- FOOTER WRAP — full-bleed photo + mission quote + footer -->
 <div class="footer-wrap">
-  <img class="footer-wrap-bg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80&auto=format&fm=webp&fit=crop" alt="Misty green mountain range over a bay" loading="lazy">
 
+
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <img class="ft-logo-img" src="https://etrips.digitalgrowthtechnology.com/wp-content/uploads/2026/01/Eureka-Logo-1-02-scaled-e1769966688826.png" alt="Eureka Trips" onerror="this.style.display='none'">
-        <p class="ft-mission" style="margin-top:1rem">Our mission is to inspire travel experiences that open your mind, ignite your curiosity, and broaden your horizons so you can discover your own &ldquo;Eureka moment&rdquo;</p>
+        <img class="ft-logo-img" src="assets/images/brand/eureka-logo.png" alt="Eureka Trips" onerror="this.onerror=null;this.src='assets/images/brand/eureka-logo.png';this.style.display='block'">
+        <p class="ft-mission" id="ftMission" data-ts="ft_mission"></p>
         <div class="ft-social">
           <a href="https://www.instagram.com/eureka.trips" target="_blank" class="fsb" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
           <a href="https://www.google.com/search?q=Eureka+Trips" target="_blank" class="fsb" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.8 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.1 6.8 29.3 5 24 5 13.5 5 5 13.5 5 24s8.5 19 19 19 19-8.5 19-19c0-1.3-.1-2.5-.4-3.9z"/></svg></a>
@@ -613,60 +909,54 @@ section{padding:clamp(2rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem)}
       </div>
 
       <div>
-                <div class="ft-col-h">Company</div>
+                <div class="ft-col-h ft-col-h-toggle" onclick="toggleFooterCol(this)"><span id="ftCol1H" data-ts="ft_col1_heading"></span><svg class="ft-col-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
         <div class="ft-col-links">
-          <a href="about-us.html">About Us</a>
-          <a href="index.html#trips">Our Trips</a>
-          <a href="destinations.html">Destinations</a>
-          <a href="whats-included.html">What's Included</a>
-          <a href="index.html#reviews">Reviews</a>
-          <a href="blog.html">Blogs</a>
+          <a href="about-us.html" data-ts="ft_links">About Us</a>
+          <a href="index.html#trips" data-ts="ft_links">Our Trips</a>
+          <a href="destinations.html" data-ts="ft_links">Destinations</a>
+          <a href="whats-included.html" data-ts="ft_links">What's Included</a>
+          <a href="index.html#reviews" data-ts="ft_links">Reviews</a>
+          <a href="blog.html" data-ts="ft_links">Blogs</a>
         </div>
       </div>
 
       <div>
-                <div class="ft-col-h">Explore</div>
+                <div class="ft-col-h ft-col-h-toggle" onclick="toggleFooterCol(this)"><span id="ftCol2H" data-ts="ft_col2_heading"></span><svg class="ft-col-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
         <div class="ft-col-links">
-          <a href="contact-us.html">Contact Us</a>
-          <a href="custom-trips.html">Adventure Planner</a>
-          <a href="group-trip.html">Group Trip</a>
-          <a href="#faqs">FAQ</a>
-          <a href="booking-page.html">Book Your Trip</a>
+          <a href="contact-us.html" data-ts="ft_links">Contact Us</a>
+          <a href="custom-trips.html" data-ts="ft_links">Adventure Planner</a>
+          <a href="group-trip.html" data-ts="ft_links">Group Trip</a>
+          <a href="about-us.html#faqs" data-ts="ft_links">FAQ</a>
+          <a href="booking-page.html" data-ts="ft_links">Book Your Trip</a>
         </div>
       </div>
 
       <div>
-        <div class="ft-col-h">Contact Information</div>
+        <div class="ft-col-h"><span id="ftCol3H" data-ts="ft_col3_heading"></span></div>
         <div class="ft-contact-item">
           <div class="ft-contact-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-          <div><div class="ft-contact-lbl">Phone Number</div><div class="ft-contact-val">+91 9792496457</div></div>
+          <div><div class="ft-contact-lbl" data-ts="ft_contact_info">Phone Number</div><div class="ft-contact-val" data-ts="ft_contact_info">+91 9792496457</div></div>
         </div>
         <div class="ft-contact-item">
           <div class="ft-contact-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="M4 6l8 7 8-7"/></svg></div>
-          <div><div class="ft-contact-lbl">Email Address</div><div class="ft-contact-val">hello@eurekatrips.com</div></div>
+          <div><div class="ft-contact-lbl" data-ts="ft_contact_info">Email Address</div><div class="ft-contact-val" data-ts="ft_contact_info">hello@eurekatrips.com</div></div>
         </div>
       </div>
     </div>
 
-    <div class="ft-badges">
-      <img class="ft-badge" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg/200px-Tripadvisor_Logo_circle-green_vertical-lockup_registered_RGB.svg.png" alt="Tripadvisor 5.0 stars" loading="lazy">
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">100% Carbon Neutral Tours</span>
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">#SmallChange Sustainable Travel</span>
-      <span style="color:#fff;font-size:13px;font-weight:700;opacity:.9">Google 4.9 ★★★★★</span>
-    </div>
-
-    <div class="ft-pay-row">
-      <span style="color:#fff;font-size:12px;font-weight:700;opacity:.85">We accept:</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">MasterCard</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">VISA</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">American Express</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">G Pay</span>
-      <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">Apple Pay</span>
+    <!-- Bottom row: payment methods (left) + certification badges (right) -->
+    <div class="ft-bottom-row">
+      <!-- Payment methods — populated entirely by applyPaymentLogos() from Supabase -->
+      <div class="ft-pay-row">
+        <div id="ftPayLogos" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap"></div>
+      </div>
+      <!-- Certification badges — populated entirely by applyTrustBadges() from Supabase -->
+      <div class="ft-badges" id="ftBadges"></div>
     </div>
 
     <div class="footer-btm">
-      <span class="ft-copy">&copy; 2026 Eureka Trips. All rights reserved.</span>
-            <div class="ft-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a></div>
+      <span class="ft-copy" id="ftCopy" data-ts="ft_copyright"></span>
+            <div class="ft-legal"><a href="privacy-policy.html" data-ts="ft_legal_links">Privacy Policy</a><a href="terms-conditions.html" data-ts="ft_legal_links">Terms &amp; Conditions</a></div>
     </div>
   </footer>
 </div>
@@ -695,24 +985,109 @@ async function sbSettings() {
   return s;
 }
 function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function setText(id, val) { if (!val) return; var el = document.getElementById(id); if (el) el.innerHTML = val; }
+
+/* ── GENERIC TYPOGRAPHY ENGINE ─────────────────────────────────────────
+   Now powered by the shared TypographyEngine (typography-engine.js) — the
+   exact same code the admin panel uses to preview these styles live, so
+   the two can never silently drift apart again. These are thin aliases so
+   every existing call site below (applyElementTypography,
+   applyAllTaggedTypography, CURRENT_SETTINGS, isMobileViewport, etc.)
+   keeps working unchanged. */
+var CURRENT_SETTINGS = {};
+async function loadTypographyStylesFrontend() { return TypographyEngine.loadStyles(); }
+
+async function applyPaymentLogos() {
+  var rows = await sbGet('payment_logos', 'active=eq.true&order=sort_order.asc');
+  rows = rows.filter(function(r) { return r.image_url; });
+  var wrap = document.getElementById('ftPayLogos');
+  if (!wrap || !rows.length) return;
+  wrap.innerHTML = rows.map(function(r) {
+    return '<img class="ft-pay" src="' + esc(r.image_url) + '" alt="' + esc(r.name || 'Payment method') + '" loading="lazy">';
+  }).join('');
+}
+
+async function applyTrustBadges() {
+  var rows = await sbGet('trust_badges', 'active=eq.true&order=sort_order.asc');
+  rows = rows.filter(function(r) { return r.image_url; });
+  var wrap = document.getElementById('ftBadges');
+  if (!wrap || !rows.length) return;
+  wrap.innerHTML = rows.map(function(r) {
+    var img = '<img class="ft-badge" src="' + esc(r.image_url) + '" alt="' + esc(r.name || 'Trust badge') + '" loading="lazy">';
+    return r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + img + '</a>' : img;
+  }).join('');
+}
+
+function toggleFooterCol(el) {
+  el.classList.toggle('open');
+  var links = el.nextElementSibling;
+  if (links) links.classList.toggle('open');
+}
+function isMobileViewport() { return TypographyEngine.isMobileViewport(); }
+function applyElementTypography(el) {
+  TypographyEngine.setCurrentSettings(CURRENT_SETTINGS);
+  return TypographyEngine.applyTagged(el);
+}
+function applyAllTaggedTypography() {
+  TypographyEngine.setCurrentSettings(CURRENT_SETTINGS);
+  TypographyEngine.applyAllTagged();
+  if (window.location.search.indexOf('ts_debug=1') !== -1) TypographyEngine.debug();
+}
+(function() {
+  var lastIsMobile = isMobileViewport();
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      var nowMobile = isMobileViewport();
+      if (nowMobile !== lastIsMobile) { lastIsMobile = nowMobile; applyAllTaggedTypography(); }
+    }, 150);
+  });
+})();
+
+function stripOuterParagraph(html) {
+  var m = html.match(/^<p>([\s\S]*)<\/p>\s*$/i);
+  return m ? m[1] : html;
+}
+function stripTrailingEmptyBlocks(html) {
+  var wrap = document.createElement('div');
+  wrap.innerHTML = html || '';
+  while (wrap.lastElementChild && wrap.lastElementChild.textContent.replace(/\u00a0/g, ' ').trim() === '') {
+    wrap.removeChild(wrap.lastElementChild);
+  }
+  return wrap.innerHTML;
+}
+function setText(id, val) { if (!val) return; var el = document.getElementById(id); if (el) { el.innerHTML = stripOuterParagraph(val); applyElementTypography(el); } }
 function setAttr(id, attr, val) { if (!val) return; var el = document.getElementById(id); if (el) el.setAttribute(attr, val); }
+function refineAboutStoryBody(hasSignatureSetting) {
+  var body = document.getElementById('abStoryBody');
+  var signature = document.getElementById('abStorySignature');
+  if (!body) return;
+  var signatureText = '';
+  Array.from(body.childNodes).forEach(function(node) {
+    var text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) { node.remove(); return; }
+    if (/Curated by the founders/i.test(text)) { signatureText = text; node.remove(); return; }
+    if (/What sets Eureka apart/i.test(text)) { node.remove(); return; }
+    if (/Already travelled with us/i.test(text)) { node.remove(); return; }
+    if (/Thinking about your first Eureka/i.test(text)) { node.remove(); }
+  });
+  body.querySelectorAll('strong,b').forEach(function(node) {
+    var text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+    if (/Great places|local experiences|unexpected/i.test(text)) return;
+    node.replaceWith(document.createTextNode(node.textContent || ''));
+  });
+  if (signature && !hasSignatureSetting) signature.textContent = signatureText || 'Curated by the founders. Approved by the community.';
+}
 
 function openWA(msg){window.open('https://wa.me/919792496457?text='+encodeURIComponent(msg),'_blank');}
 
 function openDrawer(){document.getElementById('hbg').classList.add('open');document.getElementById('mobDrawer').classList.add('open');document.getElementById('mobOverlay').classList.add('show');document.body.style.overflow='hidden';}
 function closeDrawer(){document.getElementById('hbg').classList.remove('open');document.getElementById('mobDrawer').classList.remove('open');document.getElementById('mobOverlay').classList.remove('show');document.body.style.overflow='';}
 
-var lastScroll=0;
-window.addEventListener('scroll',function(){
-  var nb=document.getElementById('navbar');
-  var hero=document.getElementById('home');
-  var s=window.scrollY;
-  var solidThreshold=hero?hero.offsetHeight-100:window.innerHeight-100;
-  if(s>lastScroll && s>80){nb.classList.add('hide');}else{nb.classList.remove('hide');}
-  nb.classList.toggle('solid', s>solidThreshold);
-  lastScroll=s;
-},{passive:true});
+/*
+Navbar solid/hide scroll behavior disabled per design request.
+Original scroll handler is commented out so the white sticky header does not appear.
+*/
 
 function initObs(){
   var o=new IntersectionObserver(function(entries){
@@ -725,13 +1100,15 @@ function initObs(){
         });
       }
     });
-  },{threshold:.08});
+  },{threshold:0, rootMargin:'0px 0px 150px 0px'});
   var els=document.querySelectorAll('.fu:not(.in), .fr:not(.in)');
   for(var i=0;i<els.length;i++)o.observe(els[i]);
 }
 initObs();
 
-/* Scroll-driven photo-wall gallery — horizontal pan tied to vertical page scroll */
+/* Scroll-driven photo-wall gallery — horizontal pan tied to vertical page scroll,
+   on every screen size including mobile (see the mobile CSS block below for the
+   shorter scroll distance used there, so it doesn't feel like empty scrolling). */
 (function(){
   var section=document.getElementById('galScrollDrive');
   var wrap=document.getElementById('galDragWrap');
@@ -740,18 +1117,25 @@ initObs();
   if(!section||!wrap||!canvas) return;
 
   function update(){
-    var rect=section.getBoundingClientRect();
-    var wrapH=wrap.offsetHeight;
-    var scrollable=rect.height-wrapH;
-    if(scrollable<=0) return;
-    var progress=(-rect.top)/scrollable;
+    var rect=wrap.getBoundingClientRect();
+    var vh=window.innerHeight;
+    // Progress ties directly to the photo box's own natural position as it
+    // scrolls through the viewport — 0 when its top just enters at the
+    // bottom edge, 1 when its bottom just exits at the top edge. No extra
+    // spacer height is needed for this: the pan happens entirely across the
+    // distance the box would scroll through anyway, so there's no leftover
+    // "dead" scroll space before or after it like the old tall-wrapper
+    // version had.
+    var total=vh+rect.height;
+    var scrolled=vh-rect.top;
+    var progress=scrolled/total;
     progress=Math.max(0, Math.min(1, progress));
 
     var maxX=Math.min(0, wrap.clientWidth-canvas.offsetWidth);
     canvas.style.transform='translateX('+(maxX*progress)+'px)';
 
     if(hint){
-      if(progress>0.05) hint.classList.add('hide');
+      if(progress>0.15) hint.classList.add('hide');
       else hint.classList.remove('hide');
     }
   }
@@ -759,6 +1143,63 @@ initObs();
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update);
   update();
+})();
+
+/* Why Eureka value cards — mobile "one at a time + arrows" carousel.
+   Desktop is unaffected (.why-arrows/.why-dots stay display:none there,
+   and .wv-card keeps its normal always-visible grid layout). */
+(function() {
+  var whyCards = document.querySelectorAll('.wv-card[data-why-idx]');
+  var whyIndex = 0;
+  var dotsEl = document.getElementById('whyDots');
+  var arrowsEl = document.getElementById('whyArrows');
+  var autoTimer = null;
+  var resumeTimer = null;
+  if (!whyCards.length || !dotsEl) return;
+  dotsEl.innerHTML = Array.prototype.map.call(whyCards, function() { return '<span class="why-dot"></span>'; }).join('');
+  var dots = dotsEl.querySelectorAll('.why-dot');
+  var mobileMq = window.matchMedia('(max-width:768px)');
+  var reduceMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function render() {
+    whyCards.forEach(function(c, i) { c.classList.toggle('why-active', i === whyIndex); });
+    dots.forEach(function(d, i) { d.classList.toggle('why-active', i === whyIndex); });
+  }
+  function go(dir) {
+    whyIndex = (whyIndex + dir + whyCards.length) % whyCards.length;
+    render();
+  }
+  function stopAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = null;
+  }
+  function startAuto() {
+    stopAuto();
+    if (!mobileMq.matches || reduceMotionMq.matches || whyCards.length < 2) return;
+    autoTimer = setInterval(function() {
+      if (!document.hidden && mobileMq.matches) go(1);
+    }, 3200);
+  }
+  function pauseThenResume() {
+    stopAuto();
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(startAuto, 4500);
+  }
+  window.whyCarouselGo = function(dir) {
+    go(dir);
+    pauseThenResume();
+  };
+  [document.querySelector('.why-grid'), arrowsEl].forEach(function(el) {
+    if (!el) return;
+    el.addEventListener('touchstart', pauseThenResume, {passive:true});
+    el.addEventListener('pointerdown', pauseThenResume);
+  });
+  mobileMq.addEventListener ? mobileMq.addEventListener('change', startAuto) : mobileMq.addListener(startAuto);
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
+  render();
+  startAuto();
 })();
 
 function toggleFaq(q){
@@ -779,14 +1220,31 @@ function toggleFaq(q){
 }
 
 /* active tab highlight on scroll */
-var tabSections=['about-eureka','why-us','our-story','faqs'].map(function(id){return document.getElementById(id);});
+var tabSections=['about-eureka','what-we-do','why-us','our-story','faqs'].map(function(id){return document.getElementById(id);});
 var tabs=document.querySelectorAll('.ab-tab');
+var tabsSelect=document.getElementById('abTabsSelect');
 window.addEventListener('scroll',function(){
   var pos=window.scrollY+180;
   var current='';
   tabSections.forEach(function(sec){ if(sec && pos>=sec.offsetTop) current=sec.id; });
   tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('href')==='#'+current); });
+  if (tabsSelect && current) tabsSelect.value = '#' + current;
 },{passive:true});
+
+/* "Jump to..." dropdown (mobile) — same destinations as the pill links above,
+   just picked from a select instead of tapping a pill. */
+function abTabsJump(sel) {
+  var val = sel.value;
+  if (!val) return;
+  if (val.charAt(0) === '#') {
+    var target = document.querySelector(val);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  } else if (/^https?:\/\//i.test(val)) {
+    window.open(val, '_blank', 'noopener');
+  } else {
+    window.location.href = val;
+  }
+}
 
 /* ═════════════════════════════════════════════════════════════
    LOAD & APPLY ABOUT US PAGE DATA FROM SUPABASE
@@ -794,23 +1252,98 @@ window.addEventListener('scroll',function(){
 function buildFaqItem(f, idx) {
   return '' +
   '<div class="faq-item' + (idx===0?' open':'') + '">' +
-    '<div class="faq-q" onclick="toggleFaq(this)">' + esc(f.question) + '<span class="faq-icon">' + (idx===0?'−':'+') + '</span></div>' +
-    '<div class="faq-a"' + (idx===0?' style="max-height:600px"':'') + '><div class="faq-a-in">' + (f.answer||'') + '</div></div>' +
+    '<div class="faq-q" onclick="toggleFaq(this)">' + stripOuterParagraph(f.question||'') + '<span class="faq-icon">' + (idx===0?'−':'+') + '</span></div>' +
+    '<div class="faq-a"' + (idx===0?' style="max-height:600px"':'') + '><div class="faq-a-in">' + stripOuterParagraph(f.answer||'') + '</div></div>' +
   '</div>';
 }
 
 async function loadAboutUsPageData() {
   var s = await sbSettings();
+  CURRENT_SETTINGS = s;
+  await loadTypographyStylesFrontend();
+  applyPaymentLogos();
+  applyTrustBadges();
+
+  
 
   /* ── HERO ── */
   setAttr('abHeroImg', 'src', s.about_hero_image);
   setText('abHeroH1', s.about_hero_h1);
   setText('abHeroSub', s.about_hero_subtext);
 
-  /* ── ABOUT EUREKA ── */
-  setText('abIntroHeading', s.about_intro_heading);
-  setText('abIntroPara', s.about_intro_para);
-  [1,2,3,4,5].forEach(function(n){ setAttr('abIntroImg'+n, 'src', s['about_intro_img'+n]); });
+  /* ── ABOUT EUREKA — belief quote + auto-rotating sticker photos ── */
+  setText('abBeliefQuote', s.about_belief_quote);
+  (function(){
+    var stickers = [];
+    try { stickers = JSON.parse(s.about_belief_stickers || '[]'); } catch(e) { stickers = []; }
+    stickers = (stickers || []).filter(Boolean);
+    // Guard against the same photo appearing in both slots at once. A plain
+    // exact-string check isn't enough: image hosts/CDNs often hand back a
+    // slightly different URL for the very same uploaded photo (different
+    // size/format query params, a cache-busting token, etc.), so the same
+    // picture can end up in this list twice under two technically-different
+    // URLs. Comparing just the file path — everything before the "?" —
+    // catches that case too, not just byte-for-byte identical strings.
+    function stickerKey(url) { return String(url).split('?')[0].split('#')[0]; }
+    var seenStickerKeys = {};
+    stickers = stickers.filter(function(url) {
+      var key = stickerKey(url);
+      if (seenStickerKeys[key]) return false;
+      seenStickerKeys[key] = true;
+      return true;
+    });
+    var slot1 = document.getElementById('abStickerSlot1');
+    var slot2 = document.getElementById('abStickerSlot2');
+    if (!stickers.length) { return; } // both slots stay hidden (is-empty default in markup)
+    slot1.parentElement.classList.remove('is-empty');
+    if (stickers.length > 1) slot2.parentElement.classList.remove('is-empty');
+
+    var preloadCache = {};
+    function preloadSticker(url) {
+      if (preloadCache[url]) return preloadCache[url];
+      preloadCache[url] = new Promise(function(resolve) {
+        var pre = new Image();
+        pre.onload = function() {
+          if (pre.decode) {
+            pre.decode().then(resolve).catch(resolve);
+          } else {
+            resolve();
+          }
+        };
+        pre.onerror = resolve;
+        pre.src = url;
+      });
+      return preloadCache[url];
+    }
+    stickers.forEach(preloadSticker);
+
+    var idx = 0;
+    var rotationToken = 0;
+    function showPair() {
+      var img1 = stickers[idx % stickers.length];
+      var img2 = stickers[(idx + 1) % stickers.length];
+      crossfadePair(img1, img2);
+    }
+    function crossfadePair(src1, src2) {
+      var token = ++rotationToken;
+      var ready = stickers.length > 1 ? [preloadSticker(src1), preloadSticker(src2)] : [preloadSticker(src1)];
+      Promise.all(ready).then(function() {
+        if (token !== rotationToken) return;
+        if (slot1.getAttribute('src') === src1 && (!slot2 || stickers.length < 2 || slot2.getAttribute('src') === src2)) return;
+        requestAnimationFrame(function(){
+          if (token !== rotationToken) return;
+          slot1.src = src1;
+          if (stickers.length > 1) slot2.src = src2;
+          slot1.style.opacity = 1;
+          if (stickers.length > 1) slot2.style.opacity = 1;
+        });
+      });
+    }
+    showPair();
+    if (stickers.length > 2) {
+      setInterval(function(){ idx = (idx + 2) % stickers.length; showPair(); }, 2500);
+    }
+  })();
   [1,2,3,4].forEach(function(n){
     setText('abIcon'+n+'Ttl', s['about_icon'+n+'_title']);
     setText('abIcon'+n+'Desc', s['about_icon'+n+'_desc']);
@@ -821,14 +1354,45 @@ async function loadAboutUsPageData() {
   [1,2,3,4].forEach(function(n){
     setText('abMore'+n+'Ttl', s['about_more'+n+'_title']);
     setText('abMore'+n+'Body', s['about_more'+n+'_body']);
+    var iconUrl = s['about_more'+n+'_icon'];
+    if (iconUrl) {
+      var badgeEl = document.getElementById('abMore'+n+'Icon');
+      if (badgeEl) badgeEl.innerHTML = '<img src="' + esc(iconUrl) + '" alt="">';
+    }
   });
 
   /* ── GALLERY ── */
   setText('abGalHeading', s.about_gallery_heading);
   setText('abGalSub', s.about_gallery_subtitle);
-  var galRows = await sbGet('page_galleries', 'page_key=eq.about&order=sort_order.asc');
-  if (galRows.length) {
-    galRows.slice(0, 8).forEach(function(g, i){ setAttr('galPhoto'+(i+1), 'src', g.image_url); });
+  setText('galHintText', s.about_gallery_hint);
+  [
+    'assets/images/about-wild/wild-01-fort-group.jpg',
+    'assets/images/about-wild/wild-02-waterfall-yoga.jpg',
+    'assets/images/about-wild/wild-03-temple-pool.jpg',
+    'assets/images/about-wild/wild-04-airport-smiles.jpg',
+    'assets/images/about-wild/wild-07-dive-pool.jpg',
+    'assets/images/about-wild/wild-08-scuba.jpg',
+    'assets/images/about-wild/wild-09-pyramids.jpg',
+    'assets/images/about-wild/wild-10-overlook.jpg',
+    'assets/images/about-wild/wild-05-beach-ride.jpg',
+    'assets/images/about-wild/wild-06-waterfall-swim.jpg'
+  ].forEach(function(src, i){ setAttr('galPhoto'+(i+1), 'src', src); });
+
+  /* ── WHAT WE DO GALLERY ── */
+  setText('wwdTitle', s.wwd_heading);
+  setText('wwdByline', s.wwd_byline);
+  var wwdRows = await sbGet('wwd_cards', 'active=eq.true&order=sort_order.asc');
+  if (wwdRows.length) {
+    var wwdGrid = document.getElementById('wwdGrid');
+    if (wwdGrid) {
+      wwdGrid.innerHTML = wwdRows.map(function(c){
+        return '<a href="' + esc(c.link || '#') + '" class="wwd-card">' +
+          '<img src="' + esc(c.image_url || '') + '" alt="' + esc(c.label || '') + '" loading="lazy">' +
+          '<div class="wwd-ov"></div>' +
+          '<span class="wwd-lbl">' + stripOuterParagraph(c.label || '') + '</span>' +
+        '</a>';
+      }).join('');
+    }
   }
 
   /* ── WHY EUREKA ── */
@@ -841,8 +1405,37 @@ async function loadAboutUsPageData() {
 
   /* ── OUR STORY ── */
   setAttr('abStoryImg', 'src', s.about_story_image);
-  setText('abStoryHeading', s.about_story_heading);
-  setText('abStoryBody', s.about_story_body);
+  (function(){
+    var raw = s.about_story_heading;
+    if (!raw) return;
+    var parts = raw.split('|');
+    if (parts.length === 2) {
+      setText('abStoryH1', parts[0].trim());
+      setText('abStoryH2', parts[1].trim());
+    } else {
+      setText('abStoryH1', raw);
+      var h2 = document.getElementById('abStoryH2');
+      if (h2) h2.style.display = 'none';
+    }
+  })();
+  (function() {
+    // Not routed through setText() here — that function always applies
+    // stripOuterParagraph(), which is correct for single-line rich-text
+    // fields (removing Quill's automatic <p> wrapper around one line) but
+    // actively corrupts this field: since this content both starts with
+    // <p> and ends with </p> (multiple real paragraphs), that regex treats
+    // the whole thing as "one outer wrapper" and strips the first
+    // paragraph's <p> tag specifically — silently destroying its structure
+    // and any formatting applied to it, while leaving every other
+    // paragraph untouched. This field's content is used as-is instead.
+    var val = stripTrailingEmptyBlocks(s.about_story_body);
+    if (val) {
+      var bodyEl = document.getElementById('abStoryBody');
+      if (bodyEl) { bodyEl.innerHTML = val; applyElementTypography(bodyEl); }
+    }
+  })();
+  setText('abStorySignature', s.about_story_signature);
+  refineAboutStoryBody(((s.about_story_signature || '').replace(/[.\s]/g, '')).length > 2);
 
   /* ── FAQ ── */
   setText('abFaqHeading', s.about_faq_heading);
@@ -851,8 +1444,17 @@ async function loadAboutUsPageData() {
   if (faqRows.length) {
     document.getElementById('abFaqList').innerHTML = faqRows.map(buildFaqItem).join('');
   }
+
+  setText('ftMission', s.ft_mission);
+  setText('ftCol1H', s.ft_col1_heading);
+  setText('ftCol2H', s.ft_col2_heading);
+  setText('ftCol3H', s.ft_col3_heading);
+  setText('ftCopy', s.ft_copyright);
+
+  applyAllTaggedTypography(); // safety net — re-applies to every tagged element in case any were missed above
 }
 loadAboutUsPageData();
 </script>
+  <script src="footer-enhancements.js?v=20260917-1" defer></script>
 </body>
 </html>
